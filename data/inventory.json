@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-01",
   "source": "source",
-  "features": 814,
-  "cases": 1555,
-  "specs": 115,
-  "areas": 16,
-  "featuresWithSteps": 814,
-  "steps": 3973,
+  "features": 833,
+  "cases": 1578,
+  "specs": 119,
+  "areas": 17,
+  "featuresWithSteps": 833,
+  "steps": 4108,
   "byType": {
-    "CRUD": 253,
-    "Validation": 223,
-    "Workflow": 155,
+    "CRUD": 257,
+    "Validation": 229,
+    "Workflow": 159,
     "Query": 104,
-    "Other": 64,
+    "Other": 69,
     "E2E": 15
   },
   "rows": [
@@ -27269,6 +27269,90 @@
     },
     {
       "area": "Segment",
+      "spec": "SegmentsProgrammaticOriginTestSteps",
+      "name": "Default origin audience rejects segment groups with their own totals and refills every group when the audience total changes",
+      "type": "Validation",
+      "tags": [
+        "SEGMENTS",
+        "VALIDATION",
+        "E2E"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Segments - Programmatic Origin Segment Quotas",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsProgrammaticOriginTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "The same uneven gender and age segment quotas on a default origin audience"
+        },
+        {
+          "phase": "when",
+          "label": "The segment quotas are saved"
+        },
+        {
+          "phase": "then",
+          "label": "The request is rejected because a group does not add up to the audience total"
+        },
+        {
+          "phase": "and",
+          "label": "The saved segment quotas are unchanged"
+        },
+        {
+          "phase": "when",
+          "label": "The audience total is changed"
+        },
+        {
+          "phase": "then",
+          "label": "Every segment group is refilled to the new total"
+        }
+      ]
+    },
+    {
+      "area": "Segment",
+      "spec": "SegmentsProgrammaticOriginTestSteps",
+      "name": "Programmatic audience saves segment groups with their own totals and keeps them when the audience total changes",
+      "type": "Other",
+      "tags": [
+        "SEGMENTS",
+        "VALIDATION",
+        "E2E"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Segments - Programmatic Origin Segment Quotas",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsProgrammaticOriginTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "Gender and age segment quotas whose group totals differ from each other and from the audience total"
+        },
+        {
+          "phase": "when",
+          "label": "The segment quotas are saved"
+        },
+        {
+          "phase": "then",
+          "label": "Every segment keeps its quota and each group keeps its own total"
+        },
+        {
+          "phase": "and",
+          "label": "The audience total is not changed by the segment quotas"
+        },
+        {
+          "phase": "when",
+          "label": "The audience total is changed"
+        },
+        {
+          "phase": "then",
+          "label": "The saved segment quotas are not refilled to the new total"
+        }
+      ]
+    },
+    {
+      "area": "Segment",
       "spec": "SegmentsQuotaDistributionWorkflowTestSteps",
       "name": "Change quota distribution mode",
       "type": "Workflow",
@@ -30696,6 +30780,807 @@
         }
       ],
       "paramNote": "4 runs across exception.message.toLowerCase().contains(\"name\")"
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerArtifactPropagationTestSteps",
+      "name": "Project exclusion assignment links and unlinks matching audiences and skips missing rules and audiences",
+      "type": "Other",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "EXCLUSION_RULES"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Surveys and project exclusions",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A project exclusion of the source wave that already exists in every destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The project exclusion is assigned to the source audience and the assignment is propagated"
+        },
+        {
+          "phase": "then",
+          "label": "Every destination copy of the project exclusion applies to the audience copy"
+        },
+        {
+          "phase": "when",
+          "label": "The project exclusion no longer applies to the source audience and the assignment is propagated"
+        },
+        {
+          "phase": "then",
+          "label": "Every destination copy of the project exclusion stops applying to the audience copy"
+        },
+        {
+          "phase": "when",
+          "label": "The source audience gets a project exclusion that was never propagated and a source-only audience is added"
+        },
+        {
+          "phase": "and",
+          "label": "The project exclusion assignment of both audiences is propagated"
+        },
+        {
+          "phase": "then",
+          "label": "The audience whose project exclusion is missing from the destination waves is skipped"
+        },
+        {
+          "phase": "and",
+          "label": "The audience missing from the destination waves is skipped"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerArtifactPropagationTestSteps",
+      "name": "Project exclusion is created in every destination wave without selected audiences, then updated in place",
+      "type": "CRUD",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "EXCLUSION_RULES"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Surveys and project exclusions",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A project exclusion of the source wave"
+        },
+        {
+          "phase": "when",
+          "label": "The project exclusion propagation is previewed"
+        },
+        {
+          "phase": "then",
+          "label": "The project exclusion would be created in every destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The project exclusion is propagated"
+        },
+        {
+          "phase": "then",
+          "label": "Every destination wave gets exactly one copy with the excluded project and statuses"
+        },
+        {
+          "phase": "when",
+          "label": "The source project exclusion gets a new name and statuses and a second project exclusion is added"
+        },
+        {
+          "phase": "and",
+          "label": "Both project exclusions are previewed and propagated"
+        },
+        {
+          "phase": "then",
+          "label": "The existing project exclusion is an update and the new one a creation in every destination wave"
+        },
+        {
+          "phase": "and",
+          "label": "The existing copies are updated in place and the new project exclusion is copied once"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerArtifactPropagationTestSteps",
+      "name": "Source wave content lists show its audiences by audience group, its surveys with status and its project exclusions",
+      "type": "Other",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "SURVEY",
+        "EXCLUSION_RULES"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Surveys and project exclusions",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A survey and a project exclusion of the source wave"
+        },
+        {
+          "phase": "when",
+          "label": "The audience, survey and project exclusion lists of the source wave are read"
+        },
+        {
+          "phase": "then",
+          "label": "The inherited audience is listed under its own audience group"
+        },
+        {
+          "phase": "and",
+          "label": "The survey is listed with its status and the project exclusion is listed"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerArtifactPropagationTestSteps",
+      "name": "Survey assignment links matching audiences and skips missing target surveys, source surveys and target audiences",
+      "type": "Other",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "SURVEY"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Surveys and project exclusions",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A new survey of the source wave assigned to the inherited source audience"
+        },
+        {
+          "phase": "when",
+          "label": "The survey and its assignment are propagated in the same run"
+        },
+        {
+          "phase": "then",
+          "label": "The survey is created and assigned in every destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The source audience is assigned to a survey that was never propagated"
+        },
+        {
+          "phase": "and",
+          "label": "Only the survey assignment is propagated"
+        },
+        {
+          "phase": "then",
+          "label": "The assignment is skipped because the destination waves lack the survey"
+        },
+        {
+          "phase": "and",
+          "label": "The destination audiences keep their previous survey"
+        },
+        {
+          "phase": "when",
+          "label": "The source audience loses its survey and a source-only audience is added"
+        },
+        {
+          "phase": "and",
+          "label": "The survey assignment of both audiences is propagated"
+        },
+        {
+          "phase": "then",
+          "label": "The audience without a source survey is skipped"
+        },
+        {
+          "phase": "and",
+          "label": "The audience missing from the destination waves is skipped"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerArtifactPropagationTestSteps",
+      "name": "Survey is created in every destination wave, then updated in place, without touching survey assignments",
+      "type": "CRUD",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "SURVEY"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Surveys and project exclusions",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A survey of the source wave assigned to the inherited source audience"
+        },
+        {
+          "phase": "and",
+          "label": "The survey assignments of the audience copies in the destination waves"
+        },
+        {
+          "phase": "when",
+          "label": "The survey propagation is previewed"
+        },
+        {
+          "phase": "then",
+          "label": "The survey would be created in every destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The survey is propagated"
+        },
+        {
+          "phase": "then",
+          "label": "Every destination wave gets exactly one copy with the source name, URL and prescreener"
+        },
+        {
+          "phase": "and",
+          "label": "The survey assignments of the destination audiences are untouched"
+        },
+        {
+          "phase": "when",
+          "label": "The source survey gets a new name, URL and prescreener"
+        },
+        {
+          "phase": "and",
+          "label": "The survey is previewed and propagated again"
+        },
+        {
+          "phase": "then",
+          "label": "The survey is an update in every destination wave"
+        },
+        {
+          "phase": "and",
+          "label": "The existing copies are updated in place with the new name, URL and prescreener"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerArtifactPropagationTestSteps",
+      "name": "Survey with uploaded URLs is skipped while a single URL survey clears the unused uploaded URLs of its copy",
+      "type": "Other",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "SURVEY",
+        "UPLOAD_URLS"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Surveys and project exclusions",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A source survey with uploaded URLs and a single URL source survey"
+        },
+        {
+          "phase": "and",
+          "label": "The single URL survey already has a copy with unused uploaded URLs in the destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "Both surveys and the inherited audience are propagated to the destination wave in one run"
+        },
+        {
+          "phase": "then",
+          "label": "The survey with uploaded URLs is skipped and not copied"
+        },
+        {
+          "phase": "and",
+          "label": "The single URL survey copy is updated and its unused uploaded URLs are removed"
+        },
+        {
+          "phase": "and",
+          "label": "The skipped survey does not block the audience propagated in the same run"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationValidationTestSteps",
+      "name": "Closed destination wave is not eligible and is rejected without blocking the other destination wave",
+      "type": "Validation",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "VALIDATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Validation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "when",
+          "label": "One destination wave is closed"
+        },
+        {
+          "phase": "and",
+          "label": "The waves of the tracker are listed"
+        },
+        {
+          "phase": "then",
+          "label": "The closed wave is listed but not eligible as destination"
+        },
+        {
+          "phase": "when",
+          "label": "A propagation to the closed wave and the open destination wave is started"
+        },
+        {
+          "phase": "then",
+          "label": "The request is not rejected as a whole"
+        },
+        {
+          "phase": "when",
+          "label": "The propagation finishes"
+        },
+        {
+          "phase": "then",
+          "label": "The open wave is updated while the closed wave fails with a reason"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationValidationTestSteps",
+      "name": "Only one propagation can run at a time for a tracker",
+      "type": "Validation",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "VALIDATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Validation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A valid audience propagation to both open destination waves"
+        },
+        {
+          "phase": "when",
+          "label": "The propagation is started twice in a row"
+        },
+        {
+          "phase": "and",
+          "label": "The second start arrives while the first one is still running"
+        },
+        {
+          "phase": "then",
+          "label": "The second start is rejected"
+        },
+        {
+          "phase": "when",
+          "label": "The first propagation finishes"
+        },
+        {
+          "phase": "and",
+          "label": "The propagation is started again"
+        },
+        {
+          "phase": "then",
+          "label": "Both propagations finish successfully"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationValidationTestSteps",
+      "name": "Propagation is rejected when it has #reason",
+      "type": "Validation",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "VALIDATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Validation",
+      "cases": 5,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A propagation request from the source wave"
+        },
+        {
+          "phase": "when",
+          "label": "The propagation is started"
+        },
+        {
+          "phase": "then",
+          "label": "The request is rejected with the reason"
+        }
+      ],
+      "paramNote": "5 runs across reason"
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationValidationTestSteps",
+      "name": "Propagation status is not found before the first propagation of the tracker",
+      "type": "Validation",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "VALIDATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Validation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "when",
+          "label": "The propagation status of a tracker that never propagated is read"
+        },
+        {
+          "phase": "then",
+          "label": "No propagation is found"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationValidationTestSteps",
+      "name": "Source wave cannot be its own destination and does not block the other destination wave",
+      "type": "Validation",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "VALIDATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation - Validation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "The source wave is chosen as destination next to an open destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The propagation is started"
+        },
+        {
+          "phase": "then",
+          "label": "The request is not rejected as a whole"
+        },
+        {
+          "phase": "when",
+          "label": "The propagation finishes"
+        },
+        {
+          "phase": "then",
+          "label": "The open wave is updated while the source wave fails as destination with a reason"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationWorkflowTestSteps",
+      "name": "Configuration + Metrics carries Sample Criteria, Brand Exclusion and Days in Field with the standard audience copy",
+      "type": "Workflow",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "D365"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "The audience the source wave inherited from the quote and its copy in every destination wave"
+        },
+        {
+          "phase": "and",
+          "label": "The source audience gets new sample criteria, brand exclusion and days in field"
+        },
+        {
+          "phase": "when",
+          "label": "Configuration + Metrics is propagated to the destination waves"
+        },
+        {
+          "phase": "and",
+          "label": "The propagation finishes"
+        },
+        {
+          "phase": "then",
+          "label": "Every destination wave differed from the source in each of these settings before the run"
+        },
+        {
+          "phase": "and",
+          "label": "The audience is propagated successfully"
+        },
+        {
+          "phase": "and",
+          "label": "The destination copies take over the sample criteria, brand exclusion and days in field of the source"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationWorkflowTestSteps",
+      "name": "Configuration + Metrics copies the audience definition in place and keeps the survey assignment of every destination wave",
+      "type": "Workflow",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "D365"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "The audience the source wave inherited from the quote and its copy in every destination wave"
+        },
+        {
+          "phase": "and",
+          "label": "Every destination copy is linked to a survey of its own wave"
+        },
+        {
+          "phase": "and",
+          "label": "The source audience gets new N, IR, LOI, languages, segments and channel distribution"
+        },
+        {
+          "phase": "when",
+          "label": "Configuration + Metrics is propagated to the destination waves"
+        },
+        {
+          "phase": "and",
+          "label": "The propagation finishes"
+        },
+        {
+          "phase": "then",
+          "label": "Every destination wave differed from the source in every copied setting before the run"
+        },
+        {
+          "phase": "and",
+          "label": "The propagation finishes successfully in every destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The audience copies of the destination waves are read"
+        },
+        {
+          "phase": "then",
+          "label": "Every destination wave keeps its single copy, updated in place"
+        },
+        {
+          "phase": "and",
+          "label": "Every copy carries the source N, IR, LOI, languages, segments and channel distribution"
+        },
+        {
+          "phase": "and",
+          "label": "Every copy is still linked to the survey of its own wave"
+        },
+        {
+          "phase": "and",
+          "label": "The result stays available after the run"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationWorkflowTestSteps",
+      "name": "Launched destination audience is skipped while the other destination wave is still updated",
+      "type": "Workflow",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "D365"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "The inherited audience is launched in one destination wave"
+        },
+        {
+          "phase": "and",
+          "label": "The source audience gets new N, IR and LOI"
+        },
+        {
+          "phase": "when",
+          "label": "Configuration + Metrics is propagated to both destination waves"
+        },
+        {
+          "phase": "and",
+          "label": "The propagation finishes"
+        },
+        {
+          "phase": "then",
+          "label": "The launched audience is skipped because it is no longer editable"
+        },
+        {
+          "phase": "and",
+          "label": "The other destination wave is still updated while the launched audience keeps its settings"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationWorkflowTestSteps",
+      "name": "New audience is created only in selected destination waves that allow creation, then updated or skipped as a wildcard audience",
+      "type": "CRUD",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "D365"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A new audience in a new audience group of the source wave"
+        },
+        {
+          "phase": "and",
+          "label": "The settings of the unselected inherited audience in the destination waves"
+        },
+        {
+          "phase": "when",
+          "label": "Creating the audience in every destination wave is previewed"
+        },
+        {
+          "phase": "then",
+          "label": "The audience would be created in every destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The audience is propagated with creation to one destination wave only"
+        },
+        {
+          "phase": "and",
+          "label": "The propagation finishes"
+        },
+        {
+          "phase": "then",
+          "label": "Only the selected destination wave gets exactly one copy"
+        },
+        {
+          "phase": "and",
+          "label": "The copy has the source configuration, channel distribution and audience group name"
+        },
+        {
+          "phase": "and",
+          "label": "The unselected inherited audience is unchanged in every destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The now wildcard audience and the inherited audience are propagated to every destination wave without creation"
+        },
+        {
+          "phase": "and",
+          "label": "The propagation finishes"
+        },
+        {
+          "phase": "then",
+          "label": "The wave holding the audience is updated while the other wave is skipped"
+        },
+        {
+          "phase": "and",
+          "label": "The skipped wildcard audience does not block the inherited audience in any destination wave"
+        },
+        {
+          "phase": "when",
+          "label": "The propagation is previewed again"
+        },
+        {
+          "phase": "then",
+          "label": "The audience is an update in the wave holding it and a creation in the other wave"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationWorkflowTestSteps",
+      "name": "Preview marks the existing audience as an update in every destination wave",
+      "type": "CRUD",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "D365"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "The audience the source wave inherited from the quote"
+        },
+        {
+          "phase": "when",
+          "label": "Propagating that audience to the destination waves is previewed"
+        },
+        {
+          "phase": "then",
+          "label": "Each destination wave gets exactly one item for the audience"
+        },
+        {
+          "phase": "and",
+          "label": "The matching audience of every destination wave is updated"
+        }
+      ]
+    },
+    {
+      "area": "Tracker",
+      "spec": "TrackerPropagationWorkflowTestSteps",
+      "name": "Tracker quote lists every wave with its name and ORD as a propagation destination",
+      "type": "Workflow",
+      "tags": [
+        "TRACKER",
+        "PROPAGATION",
+        "D365"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Tracker - Wave propagation",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "when",
+          "label": "The overview of every wave and the waves of its tracker are read"
+        },
+        {
+          "phase": "then",
+          "label": "Every wave points to its tracker quote, which is flagged as a tracker"
+        },
+        {
+          "phase": "and",
+          "label": "The tracker lists exactly the accepted waves"
+        },
+        {
+          "phase": "and",
+          "label": "Every destination wave can receive a propagation"
+        },
+        {
+          "phase": "and",
+          "label": "Every wave shows its name and ORD"
+        }
+      ]
     }
   ]
 }
