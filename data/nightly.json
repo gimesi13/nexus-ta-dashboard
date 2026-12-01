@@ -1838,31 +1838,28 @@
     "TrackerArtifactPropagationTestSteps::Project exclusion assignment links and unlinks matching audiences and skips missing rules and audiences": "passed"
   },
   "nutshell": {
-    "headline": "12 new failures \u2014 mainly Communication, Tracker",
+    "headline": "12 new failures: 9 Communication (backend 400 'contents must not be empty') plus 3 Tracker propagation test assertions.",
     "tone": "bad",
     "severity": "high",
-    "cause": "code_change",
-    "causeText": "Possibly NXS-14300 by gergely.gimesi \u2014 touches Tracker (3 overlapping new fails). Correlation only. NOTE: 3 service(s) were deployed to QA in this window (CommunicationRestJ21, SettingRestJ21, DemandApi) and were not evaluated against the failing endpoints \u2014 a backend regression cannot be ruled out (a TA-module path match is not proof of a product cause).",
-    "investigation": "New fails: 7\u00d7 other (no dominant signature yet); 5\u00d7 assertion Condition not satisfied. Likely related to NXS-14300 gergely.gimesi `1fdcfd4a9286` (Tracker, 3 new fails in overlap).",
+    "cause": "mixed",
+    "causeText": "Mixed. All 9 Communication fails hit POST /u1/nexus/projects/communications and the backend dk-project-communication-rest returns HTTP 400 'contents must not be empty/null' \u2014 a backend validation/contract regression, not infra; CommunicationRest was deployed to QA in-window under NXS-13845 'EOS - MS - Call Hermes' by david.nagy, which rewrote ProjectCommunicationsApiImpl and the Communication model. The 3 Tracker fails are Spock assertion/fixture errors (incl. 409 'Project is readonly!') in gergely.gimesi's new propagation tests (NXS-14300 1fdcfd4a9286 / NXS-13727 f8dfff21f382), a test/data issue.",
+    "investigation": "9 Communication fails are backend HTTP 400 'contents must not be empty' from the CommunicationRest QA deploy (NXS-13845, david.nagy), not infra. 3 Tracker fails are assertion/fixture errors in gergely.gimesi's new propagation tests (NXS-14300 / NXS-13727).",
     "bullets": [
-      "7\u00d7 other \u2014 contents must not be empty",
-      "5\u00d7 assertion Condition not satisfied \u2014 contents must not be empty",
-      "Change NXS-14300: gergely.gimesi \u00b7 Tracker \u00b7 3 overlapping new fails",
-      "Change NXS-14300: gergely.gimesi \u00b7 Tracker \u00b7 3 overlapping new fails"
+      "9\u00d7 Communication \u2192 POST /projects/communications HTTP 400 'contents must not be empty/null' \u2014 CommunicationRest backend deploy NXS-13845 (david.nagy)",
+      "3\u00d7 Tracker \u2192 Spock assertions incl. 409 'Project is readonly!' in gergely.gimesi propagation tests NXS-14300 / NXS-13727 (test/data)",
+      "Separate lane: contract drift on 3 endpoints (endlinkSecurity, quotaGroups/search) returning undefined 500s"
     ],
     "detail": {
-      "investigation": "12 of 12 unmuted failures are new since the prior build (#3.0.2779, 0 fails). Failure types (new-first): (1) 7\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 5\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). Hot areas among new fails: Communication (9), Tracker (3). Build changes that touch the same packages as new fails (best-effort path match \u2014 not proof of blame): 3 service(s) (40 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Communication: Communication is rejected when the project does not support communications [assertion Condition not satisfied]; Communication: Saved communication is listed with its quota group and copy [other]; Communication: Communication without a schedule receives a near-future schedule [other]; Communication: Updated communication keeps the new name, template, schedule, and copy [other].",
+      "investigation": "All 12 unmuted failures are new since the prior green build (#3.0.2779, 0 fails) and split into two independent causes. (1) Communication (9 of 12, dominant): every failure hits POST https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications and the backend dk-project-communication-rest returns HTTP 400 'contents must not be empty' (or 'contents must not be null'). This is a real backend response change, not a QA timeout/502/504, so it is not infra. CommunicationRest was deployed to QA in the window (28 commits, latest 2026-11-30 18:32Z); the bulk is NXS-13845 'EOS - MS - Call Hermes' by david.nagy, which rewrote ProjectCommunicationsApiImpl, the Communication/QuotaGroupCommunication model and HermesRequestAssembler. The TA module's own commits do not touch Communication, so the new mandatory 'contents' validation points at this backend deploy (NXS-13845, david.nagy) \u2014 a breaking contract change or regression. The coarse clusters ('7\u00d7 other', '5\u00d7 assertion') are misleading: all 9 share the same backend 400 root cause. (2) Tracker (3 of 12): Spock assertion/fixture failures in TrackerPropagationValidationTestSteps and TrackerPropagationWorkflowTestSteps \u2014 one returns 409 'Project is readonly!', the others are propagation-status and audience-settings comparisons. These steps were newly added/modified by gergely.gimesi under NXS-14300 (1fdcfd4a9286) and NXS-13727 (f8dfff21f382), TA-module commits, so this is a test/data issue in the new propagation coverage, not a product fault. Separately, contract drift flags 3 endpoints (PATCH endlinkSecurity, POST quotaGroups/search/ids and /labels) returning undefined 500s vs the OpenAPI contract \u2014 unrelated to the failures above.",
       "bullets": [
-        "7\u00d7 other \u2014 contents must not be empty",
-        "5\u00d7 assertion Condition not satisfied \u2014 contents must not be empty",
-        "Change NXS-14300: gergely.gimesi \u00b7 Tracker \u00b7 3 overlapping new fails",
-        "Change NXS-14300: gergely.gimesi \u00b7 Tracker \u00b7 3 overlapping new fails",
-        "NXS-14300 1fdcfd4a9286 by gergely.gimesi \u2192 areas Tracker (3 new fails) \u00b7 TrackerPropagationHelper.groovy, TrackerPropagationValidationTestSteps.groovy, TrackerPropagationWorkflowTestSteps.groovy",
-        "NXS-14300 a14adad96357 by gergely.gimesi \u2192 areas Tracker (3 new fails) \u00b7 NEXUS_API_REGRESSION_TESTS.md, SourcesHelper.groovy, TrackerPropagationHelper.groovy, UrlPoolHelper.groovy, BosTestHelper.java, TrackerArtifactPropagationTestSteps.groovy",
-        "NXS-14300 e1654815b218 by gergely.gimesi \u2192 areas Tracker (3 new fails) \u00b7 NEXUS_API_REGRESSION_TESTS.md, TrackerPropagationHelper.groovy, TestTag.java, BosTestHelper.java, TestFeigns.java, TrackerFeignClient.java",
-        "NXS-13727 f8dfff21f382 by gergely.gimesi \u2192 areas Tracker (3 new fails) \u00b7 TrackerPropagationHelper.groovy, TrackerArtifactPropagationTestSteps.groovy, TrackerPropagationValidationTestSteps.groovy, TrackerPropagationWorkflowTestSteps.groovy",
-        "[QA deploy: CommunicationRestJ21]  (28 commits) \u2014 enable access logs in prod",
-        "[QA deploy: SettingRestJ21] NXS-14587 (9 commits) \u2014 [NXS-14587] - SettingRest - ProjectSettings endpoints"
+        "9\u00d7 Communication \u2192 POST /u1/nexus/projects/communications \u2192 HTTP 400 'contents must not be empty / not be null' from dk-project-communication-rest (backend)",
+        "Root cause (Communication): CommunicationRest QA deploy NXS-13845 'Call Hermes' by david.nagy \u2014 rewrote ProjectCommunicationsApiImpl, Communication model, HermesRequestAssembler (new mandatory 'contents')",
+        "Not infra: these are backend 400 validation responses, not timeouts/502/504",
+        "TA-module commits do not touch Communication, so blame is the backend deploy, not the test repo",
+        "3\u00d7 Tracker \u2192 Spock assertion/fixture errors (incl. 409 'Project is readonly!') in TrackerPropagation{Validation,Workflow}TestSteps",
+        "Root cause (Tracker): gergely.gimesi new propagation tests NXS-14300 (1fdcfd4a9286) / NXS-13727 (f8dfff21f382) \u2014 test/data",
+        "Coarse clusters ('other' / 'assertion') conflate one shared Communication 400 signature \u2014 ignore the labels",
+        "Contract drift (separate lane): 3 endpoints return undefined 500s \u2014 endlinkSecurity, quotaGroups/search/ids, quotaGroups/search/labels"
       ],
       "newFailureAreas": [
         {
@@ -1876,70 +1873,35 @@
       ],
       "likelyCauses": [
         {
+          "version": "f9154a3cc274",
+          "username": "david.nagy",
+          "ticket": "NXS-13845",
+          "comment": "[NXS-13845] EOS - MS - Call Hermes (CommunicationRest QA deploy; dk-project-communication-rest now returns 400 'contents must not be empty/null')",
+          "areas": [
+            "Communication"
+          ],
+          "hitNewFailures": 9,
+          "files": [
+            "ProjectCommunicationsApiImpl.java",
+            "ProjectCommunicationsApi.java",
+            "Communication.java",
+            "QuotaGroupCommunication.java",
+            "HermesRequestAssembler.java"
+          ]
+        },
+        {
           "version": "1fdcfd4a9286",
           "username": "gergely.gimesi",
           "ticket": "NXS-14300",
-          "comment": "[NXS-14300] MS - AutoTest - Propagation: align copy scope with EOS-4514, accept either source-wave rejection style",
+          "comment": "[NXS-14300] / [NXS-13727 f8dfff21f382] MS - AutoTest - Propagation: new/modified propagation tests (Spock assertion & 409 'Project is readonly!' fixture failures) \u2014 test/data",
           "areas": [
             "Tracker"
           ],
           "hitNewFailures": 3,
           "files": [
-            "TrackerPropagationHelper.groovy",
             "TrackerPropagationValidationTestSteps.groovy",
-            "TrackerPropagationWorkflowTestSteps.groovy"
-          ]
-        },
-        {
-          "version": "a14adad96357",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14300",
-          "comment": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "areas": [
-            "Tracker"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "NEXUS_API_REGRESSION_TESTS.md",
-            "SourcesHelper.groovy",
-            "TrackerPropagationHelper.groovy",
-            "UrlPoolHelper.groovy",
-            "BosTestHelper.java",
-            "TrackerArtifactPropagationTestSteps.groovy"
-          ]
-        },
-        {
-          "version": "e1654815b218",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14300",
-          "comment": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "areas": [
-            "Tracker"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "NEXUS_API_REGRESSION_TESTS.md",
-            "TrackerPropagationHelper.groovy",
-            "TestTag.java",
-            "BosTestHelper.java",
-            "TestFeigns.java",
-            "TrackerFeignClient.java"
-          ]
-        },
-        {
-          "version": "f8dfff21f382",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-13727",
-          "comment": "[NXS-13727] MS - Autotest - TCO | Exchange Station: content lists, tracker overview and per-destination independence",
-          "areas": [
-            "Tracker"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "TrackerPropagationHelper.groovy",
-            "TrackerArtifactPropagationTestSteps.groovy",
-            "TrackerPropagationValidationTestSteps.groovy",
-            "TrackerPropagationWorkflowTestSteps.groovy"
+            "TrackerPropagationWorkflowTestSteps.groovy",
+            "TrackerPropagationHelper.groovy"
           ]
         }
       ]
@@ -2168,8 +2130,8 @@
         "deployedAt": "20261130T124151+0000"
       }
     ],
-    "source": "investigator",
-    "generatedAt": "2026-12-01T03:15Z",
+    "source": "llm",
+    "generatedAt": "2026-12-01T03:15:00Z",
     "buildNumber": "3.0.2780",
     "buildId": "9724398",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9724398",
