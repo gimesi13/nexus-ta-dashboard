@@ -1849,26 +1849,22 @@
     "TrackerArtifactPropagationTestSteps::Project exclusion assignment links and unlinks matching audiences and skips missing rules and audiences": "passed"
   },
   "nutshell": {
-    "headline": "3 new failures in Communication",
+    "headline": "3 new Communication failures from a QuotaGroupCommunicationCreateRequest.contents model/test mismatch \u2014 not infra, unattributed.",
     "tone": "warn",
     "severity": "low",
-    "cause": "mixed",
-    "causeText": "VCS changes present but none map onto the failing packages \u2014 likely test/data, correlate manually. NOTE: 6 service(s) were deployed to QA in this window (DynataPlusApiGateway, NexusApiJ21, DynataPlusApiGatewayLambdaAuthorizer, SandboxServiceRestJ21, DemandApi\u2026) and were not evaluated against the failing endpoints \u2014 a backend regression cannot be ruled out (a TA-module path match is not proof of a product cause).",
-    "investigation": "New fails: 3\u00d7 other (no dominant signature yet). Vs prior #3.0.2780: up 1 total fails.",
+    "cause": "code_change",
+    "causeText": "All three new fails throw groovy.lang.MissingPropertyException for `contents` on the product model QuotaGroupCommunicationCreateRequest (a NexusApi model/test contract break, not a QA timeout/502/504), but no deployed commit in the evidence maps to the Communication model, so no author is named (the only TA-module commit, NXS-14300/gergely.gimesi, is Tracker-only).",
+    "investigation": "The 3 new Communication fails share one non-infra signature \u2014 MissingPropertyException: No such property `contents` on QuotaGroupCommunicationCreateRequest at CommunicationHelper.groovy:56.",
     "bullets": [
-      "3\u00d7 other \u2014 groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communi"
+      "3\u00d7 new Communication \u2014 MissingPropertyException: no property `contents` on QuotaGroupCommunicationCreateRequest (CommunicationHelper.groovy:56); not infra",
+      "Unattributed: NXS-14300 (gergely.gimesi) is Tracker-only; no deployed commit maps to the Communication model"
     ],
     "detail": {
-      "investigation": "3 of 13 unmuted failures are new since the prior build (#3.0.2780, 12 fails). Failure types (new-first): (1) 3\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). Build has VCS changes but none mapped cleanly onto failing step packages \u2014 correlate manually in TeamCity Changes. 6 service(s) (70 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Communication: Communication is rejected when the name is blank [other]; Communication: Communication is rejected when the template is blank [other]; Communication: Communication is rejected when a quota group has no copy [other].",
+      "investigation": "All three new failures are in Communication and share one signature \u2014 groovy.lang.MissingPropertyException: No such property: contents for QuotaGroupCommunicationCreateRequest, thrown in CommunicationHelper.buildQuotaGroupCreate (CommunicationHelper.groovy:56) \u2014 a model/test contract break, not a QA timeout/502/504. The only TA-module commit (NXS-14300, gergely.gimesi) touched Tracker helpers, not CommunicationHelper, so it is not implicated; the `contents` field most likely changed in a NexusApi QA deploy (23 commits) but no captured commit maps to the Communication model, so no author is named.",
       "bullets": [
-        "3\u00d7 other \u2014 groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communi",
-        "NXS-14300: gergely.gimesi \u2014 [NXS-14300] MS - AutoTest - Propagation: align closed-wave and channel assertions",
-        "[QA deploy: DynataPlusApiGateway]  (3 commits) \u2014 [DN-4687] Use POST for the exclusion rule route on the project-backend-plus API ",
-        "[QA deploy: NexusApiJ21]  (23 commits) \u2014 [PAC-944] Test fix",
-        "[QA deploy: DynataPlusApiGatewayLambdaAuthorizer]  (24 commits) \u2014 Add quotaGroups search endpoint to API and corresponding test cases",
-        "[QA deploy: SandboxServiceRestJ21] NXS-14601 (9 commits) \u2014 [NXS-14601] - SandboxServiceRest - valkey experiments",
-        "[QA deploy: DemandApi]  (3 commits) \u2014 Fix DemandApi SetOp handling for UI",
-        "[QA deploy: QuotaGroupSourcesRestJ21] NXS-14540 (8 commits) \u2014 [NXS-14540] SQL/mongo comparison"
+        "3\u00d7 Communication (new) \u2014 MissingPropertyException: No such property `contents` on QuotaGroupCommunicationCreateRequest at CommunicationHelper.groovy:56 (not infra)",
+        "No clean blame: NXS-14300 (gergely.gimesi) is Tracker-only; NexusApiJ21 deployed 23 commits but none captured map to the Communication model",
+        "Contract drift (separate lane): 3 new drifts \u2014 POST /u1/nexus/quotaGroups/search/ids 500, POST /u1/nexus/quotaGroups/search/labels 500, PATCH /u1/nexus/projects/{}/endlinkSecurity 500"
       ],
       "newFailureAreas": [
         {
@@ -2080,8 +2076,8 @@
         "deployedAt": "20261201T084136+0000"
       }
     ],
-    "source": "investigator",
-    "generatedAt": "2026-12-02T03:12Z",
+    "source": "llm",
+    "generatedAt": "2026-12-02T03:12:00Z",
     "buildNumber": "3.0.2781",
     "buildId": "9728424",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9728424",

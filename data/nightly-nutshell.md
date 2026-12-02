@@ -1,10 +1,7 @@
-**3 new failures in Communication**
+**3 new Communication failures from a QuotaGroupCommunicationCreateRequest.contents model/test mismatch — not infra, unattributed.**
 
-_Likely cause: VCS changes present but none map onto the failing packages — likely test/data, correlate manually._
+_Likely cause: a model/test contract break (MissingPropertyException: no property `contents` on QuotaGroupCommunicationCreateRequest); not infra, and no deployed commit maps to Communication, so unattributed._
 
-- 3× other — groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communi
+- 3× new Communication — MissingPropertyException: no property `contents` on QuotaGroupCommunicationCreateRequest (CommunicationHelper.groovy:56)
 
-⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
-- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
-
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9728424)
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) - [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9728424)
