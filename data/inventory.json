@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-02",
   "source": "source",
   "features": 833,
   "cases": 1578,
   "specs": 119,
   "areas": 17,
   "featuresWithSteps": 833,
-  "steps": 4108,
+  "steps": 4106,
   "byType": {
     "CRUD": 257,
     "Validation": 229,
@@ -31094,7 +31094,7 @@
     {
       "area": "Tracker",
       "spec": "TrackerPropagationValidationTestSteps",
-      "name": "Closed destination wave is not eligible and is rejected without blocking the other destination wave",
+      "name": "Closed destination wave is not eligible and a propagation that includes it is rejected",
       "type": "Validation",
       "tags": [
         "TRACKER",
@@ -31121,19 +31121,11 @@
         },
         {
           "phase": "when",
-          "label": "A propagation to the closed wave and the open destination wave is started"
+          "label": "A propagation that includes the closed wave is started"
         },
         {
           "phase": "then",
-          "label": "The request is not rejected as a whole"
-        },
-        {
-          "phase": "when",
-          "label": "The propagation finishes"
-        },
-        {
-          "phase": "then",
-          "label": "The open wave is updated while the closed wave fails with a reason"
+          "label": "The request is rejected because the closed wave is readonly"
         }
       ]
     },
@@ -31350,7 +31342,7 @@
         },
         {
           "phase": "and",
-          "label": "The source audience gets new N, IR, LOI, languages, segments and channel distribution"
+          "label": "The source audience gets new N, IR, LOI, languages and segments"
         },
         {
           "phase": "when",
@@ -31378,7 +31370,7 @@
         },
         {
           "phase": "and",
-          "label": "Every copy carries the source N, IR, LOI, languages, segments and channel distribution"
+          "label": "Every copy carries the source N, IR, LOI, languages and segments"
         },
         {
           "phase": "and",

@@ -1,114 +1,42 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T03:15Z",
+  "generatedAt": "2026-12-02T03:12Z",
   "build": {
-    "number": "3.0.2780",
-    "buildId": "9724398",
+    "number": "3.0.2781",
+    "buildId": "9728424",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9724398",
-    "durationSec": 2484.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9728424",
+    "durationSec": 2451.0
   },
   "summary": {
     "tests": 1557,
     "passed": 1468,
-    "failures": 12,
+    "failures": 13,
     "errors": 0,
     "skipped": 0,
-    "muted": 77,
-    "newFailed": 12,
-    "passRate": 99.2,
-    "timeSec": 2484.0
+    "muted": 76,
+    "newFailed": 3,
+    "passRate": 99.1,
+    "timeSec": 2451.0
   },
   "prior": {
-    "buildId": "9719824",
-    "number": "3.0.2779",
-    "status": "SUCCESS",
-    "statusText": "Tests passed: 1458, muted: 76",
-    "startDate": "20261130T023256+0000",
-    "durationSec": 2435.0,
-    "failed": 0,
-    "passed": 1458,
-    "newFailed": 0
+    "buildId": "9724398",
+    "number": "3.0.2780",
+    "status": "FAILURE",
+    "statusText": "Tests failed: 12 (12 new), passed: 1468, muted: 77",
+    "startDate": "20261201T023300+0000",
+    "durationSec": 2484.0,
+    "failed": 12,
+    "passed": 1468,
+    "newFailed": 12
   },
   "changes": [
     {
-      "version": "710cdfd0ed56",
+      "version": "49026443688d",
       "username": "gergely.gimesi",
-      "comment": "[NXS-14301] MS - AutoTest - uneven segment group totals: cover programmatic-origin segment quota validation",
-      "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/ProjectHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/SegmentDetailsHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/SegmentQuotasFeignClient.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/TestFeigns.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsProgrammaticOriginTestSteps.groovy"
-      ],
-      "areas": [
-        "Project",
-        "Segment",
-        "SegmentDetails"
-      ]
-    },
-    {
-      "version": "f8dfff21f382",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-13727] MS - Autotest - TCO | Exchange Station: content lists, tracker overview and per-destination independence",
+      "comment": "[NXS-14300] MS - AutoTest - Propagation: align closed-wave and channel assertions",
       "files": [
         "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/TrackerPropagationHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy"
-      ],
-      "areas": [
-        "Tracker",
-        "TrackerPropagation"
-      ]
-    },
-    {
-      "version": "1fdcfd4a9286",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-14300] MS - AutoTest - Propagation: align copy scope with EOS-4514, accept either source-wave rejection style",
-      "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/TrackerPropagationHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy"
-      ],
-      "areas": [
-        "Tracker",
-        "TrackerPropagation"
-      ]
-    },
-    {
-      "version": "a14adad96357",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-      "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/NEXUS_API_REGRESSION_TESTS.md",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/SourcesHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/TrackerPropagationHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/UrlPoolHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/BosTestHelper.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy"
-      ],
-      "areas": [
-        "Sources",
-        "Tracker",
-        "TrackerPropagation",
-        "UrlPool"
-      ]
-    },
-    {
-      "version": "e1654815b218",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-      "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/NEXUS_API_REGRESSION_TESTS.md",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/TrackerPropagationHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/config/TestTag.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/BosTestHelper.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/TestFeigns.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/TrackerFeignClient.java",
         "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
         "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy"
       ],
@@ -120,420 +48,386 @@
   ],
   "qaDeployChanges": [
     {
-      "service": "CommunicationRestJ21",
-      "version": "7eaf127c8186",
-      "username": "tibor.olah",
-      "comment": "enable access logs in prod",
+      "service": "DynataPlusApiGateway",
+      "version": "4dde49ee219f",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4687] Use POST for the exclusion rule route on the project-backend-plus API gateway",
       "files": [
-        "feasibility-trend-s3/group_vars/production.yml"
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261130T183204+0000"
+      "deployedAt": "20261201T171022+0000"
     },
     {
-      "service": "CommunicationRestJ21",
-      "version": "0849bf4fc809",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - some extra tests fox more complex cases",
+      "service": "DynataPlusApiGateway",
+      "version": "0788690d89dd",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4687] Expose PUT exclusionRules on the project-backend-plus API gateway",
       "files": [
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/messaging/CommunicationSchedulingListenerTest.groovy"
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261130T183204+0000"
+      "deployedAt": "20261201T163758+0000"
     },
     {
-      "service": "CommunicationRestJ21",
-      "version": "d6af6212768c",
+      "service": "DynataPlusApiGateway",
+      "version": "a44022113af9",
       "username": "tamas.gyarmati",
-      "comment": "NXS-14614 - create nxs-ms-valkey cache",
+      "comment": "NXS-14622 - add new /lastVisitedSection endpoint to authorizer lambda",
       "files": [
-        "nexus-ms-valkey/cloud-formation.template.yml",
-        "nexus-ms-valkey/group_vars/all.yml",
-        "nexus-ms-valkey/group_vars/dev.yml",
-        "nexus-ms-valkey/group_vars/production.yml",
-        "nexus-ms-valkey/group_vars/qa.yml"
+        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py",
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261130T183204+0000"
+      "deployedAt": "20261201T163758+0000"
     },
     {
-      "service": "CommunicationRestJ21",
-      "version": "37395a9de091",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - tests",
+      "service": "NexusApiJ21",
+      "version": "cacbc41b1415",
+      "username": "kocskam",
+      "comment": "[PAC-944] Test fix",
       "files": [
-        "project/CommunicationRest/src/integTest/groovy/com/surveysampling/rest/communication/acceptance/UQuotaGroupCommunicationsApiAcceptanceTest.groovy"
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/QuotaGroupPersistImplTest.groovy"
       ],
-      "deployedAt": "20261130T134730+0000"
+      "deployedAt": "20261201T150854+0000"
     },
     {
-      "service": "CommunicationRestJ21",
-      "version": "d705269f0075",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - tests",
-      "files": [
-        "project/CommunicationRest/src/integTest/groovy/com/surveysampling/rest/communication/acceptance/ProjectCommunicationsApiAcceptanceTest.groovy",
-        "project/CommunicationRest/src/integTest/groovy/com/surveysampling/rest/communication/acceptance/UQuotaGroupCommunicationsApiAcceptanceTest.groovy"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "5860d4b7193e",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - clarification comment",
-      "files": [
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/ProjectCommunicationsApi.java"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "29bcd4f7ba16",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - test fixes",
-      "files": [
-        "project/CommunicationRest/src/integTest/groovy/com/surveysampling/rest/communication/acceptance/ProjectCommunicationsApiAcceptanceTest.groovy",
-        "project/CommunicationRest/src/integTest/groovy/com/surveysampling/rest/communication/acceptance/UQuotaGroupCommunicationsApiAcceptanceTest.groovy",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/ProjectCommunicationsApi.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/ProjectCommunicationsApiImpl.java"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "d22224cac124",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - some changes in the flow",
-      "files": [
-        "project/CommunicationRest/src/integTest/groovy/com/surveysampling/rest/communication/u1/mongo/ProjectCommunicationsMongoHandlerTest.groovy",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/quotaGroupCommunication/UQuotaGroupCommunicationsApiImpl.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/CommunicationEditor.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesAccess.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesRequestAssembler.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/messaging/CommunicationSchedulingListener.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/model/HermesRequestBatchHolder.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/mongo/ProjectCommunicationsMongoHandler.java",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/components/CommunicationEditorTest.groovy",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/components/EventBridgeSqsSchedulingTest.groovy",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/components/HermesRequestAssemblerTest.groovy",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/messaging/CommunicationSchedulingListenerTest.groovy"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "1ec97a1a14e6",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - some changes in the flow",
-      "files": [
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesAccess.java"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "5a00bd1c390b",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - some changes in the flow",
-      "files": [
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/quotaGroupCommunication/UQuotaGroupCommunicationsApiImpl.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesAccess.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesRequestAssembler.java",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/api/quotaGroupCommunication/UQuotaGroupCommunicationsApiImplTest.groovy"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "39de553866d3",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes - some changes in the flow",
-      "files": [
-        "project/CommunicationRest/src/integTest/groovy/com/surveysampling/rest/communication/u1/mongo/ProjectCommunicationsMongoHandlerTest.groovy",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/quotaGroupCommunication/UQuotaGroupCommunicationsApiImpl.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesAccess.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesRequestAssembler.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/config/HermesRequestInterceptor.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/HermesFeignClient.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/messaging/CommunicationSchedulingListener.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/model/HermesRequestBatchHolder.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/model/projectCommunication/Batch.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/model/projectCommunication/Communication.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/model/projectCommunication/QuotaGroupCommunication.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/mongo/ProjectCommunicationsMongoHandler.java",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/api/ProjectCommunicationsApiImplTest.groovy",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/api/quotaGroupCommunication/UQuotaGroupCommunicationsApiImplTest.groovy",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/components/EventBridgeSqsSchedulingTest.groovy",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/components/HermesAccessTest.groovy",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/components/HermesRequestAssemblerTest.groovy",
-        "project/CommunicationRest/src/test/groovy/com/surveysampling/rest/communication/u1/messaging/CommunicationSchedulingListenerTest.groovy"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "f9154a3cc274",
-      "username": "david.nagy",
-      "comment": "[NXS-13845] EOS - MS - Call Hermes",
-      "files": [
-        "project/CommunicationRest/build.gradle",
-        "project/CommunicationRest/src/integTest/groovy/com/surveysampling/rest/communication/u1/mongo/ProjectCommunicationsMongoHandlerTest.groovy",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/ProjectCommunicationsApiImpl.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/quotaGroupCommunication/UQuotaGroupCommunicationsApi.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/api/quotaGroupCommunication/UQuotaGroupCommunicationsApiImpl.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesAccess.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesRequestAssembler.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/HermesResponseCountsAggregator.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/components/SetOperationValueReader.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/config/FileServerConfig.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/config/HermesRequestInterceptor.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/HermesFeignClient.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/model/request/Assignments.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/model/request/HermesCommunicationRequest.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/model/request/RecipientPayload.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/model/response/BatchSendResponse.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/model/response/BatchStatusSummaryResponse.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/model/response/BounceBreakdown.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/hermes/model/response/FailureBreakdown.java",
-        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/dependencies/setoperation/ISetOperationRestHelper.java"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "aef5a2fc9994",
-      "username": "gergo.hajnal",
-      "comment": "(NovaAdminRest) reintroduce OTEL endpoint for HoneyComb to work",
-      "files": [
-        "dk-management-nova-admin-rest/group_vars/dev.yml",
-        "dk-management-nova-admin-rest/group_vars/production.yml",
-        "dk-management-nova-admin-rest/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "c1de7285a68a",
-      "username": "zsolt.remenyik",
-      "comment": "Increased OpenSearch InstanceCount in st-parameter-service cloud-formation.template.yml",
-      "files": [
-        "st-parameter-service/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "8d2403a89b47",
-      "username": "zsolt.remenyik",
-      "comment": "Merge pull request #686 from dynata/ST-4898-retire-cascades-rest",
-      "files": [],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "4c9a50bd0893",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [traffic-control] delete temporary priority in dev, qa",
-      "files": [
-        "ae-traffic-control/group_vars/dev.yml",
-        "ae-traffic-control/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "7a341e68b967",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [traffic-control] fix listeners (with temporary priority in dev, qa)",
-      "files": [
-        "ae-traffic-control/cloud-formation.template.yml",
-        "ae-traffic-control/group_vars/all.yml",
-        "ae-traffic-control/group_vars/dev.yml",
-        "ae-traffic-control/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "cb3b872d8330",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [drop-service] change listener priority back (dev, qa)",
-      "files": [
-        "ae-drop-service/group_vars/dev.yml",
-        "ae-drop-service/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "495d3385a29d",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [drop-service] change listener priority (dev, qa, temporary)",
-      "files": [
-        "ae-drop-service/group_vars/dev.yml",
-        "ae-drop-service/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "c0a0b11251c9",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [drop-service] fix listeners",
-      "files": [
-        "ae-drop-service/cloud-formation.template.yml",
-        "ae-drop-service/group_vars/all.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "cebd83f0a6d1",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [traffic-control] add Dynamo access to exec role",
-      "files": [
-        "ae-traffic-control/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "67382c0b5663",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [traffic-control] add Kinesis access to exec role",
-      "files": [
-        "ae-traffic-control/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "66ecd10a36a1",
-      "username": "weiqun.wang",
-      "comment": "enabel dev autoscaling and change instance type",
-      "files": [
-        "ml-complete-optimization-model/cloud-formation.template.yml",
-        "ml-complete-optimization-model/group_vars/dev.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "17477af6ebad",
-      "username": "weiqun.wang",
-      "comment": "disable dev autoscaling",
-      "files": [
-        "ml-complete-optimization-model/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "c71825dec181",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [drop-service], [traffic-control] re-disable alarms in qa",
-      "files": [
-        "ae-drop-service/group_vars/qa.yml",
-        "ae-traffic-control/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "f8d7e4ffa875",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [traffic-control] enable alarms in qa",
-      "files": [
-        "ae-traffic-control/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "47161d1e8162",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [drop-service] enable alarms in qa",
-      "files": [
-        "ae-drop-service/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "d0e1408967c5",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [traffic-control] fix",
-      "files": [
-        "ae-traffic-control/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261130T134730+0000"
-    },
-    {
-      "service": "SettingRestJ21",
-      "version": "07f7514121f0",
+      "service": "NexusApiJ21",
+      "version": "f9467a13968e",
       "username": "tamas.gyarmati",
-      "comment": "[NXS-14587] - SettingRest - ProjectSettings endpoints",
+      "comment": "[NXS-14589] - NexusApi - fix null",
       "files": [
-        "system/SettingRest/src/integTest/groovy/com/surveysampling/rest/setting/acceptance/UProjectSettingRestAcceptanceTest.groovy"
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/UProjectImpl.java",
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/UProjectImplTest.groovy"
       ],
-      "deployedAt": "20261130T125924+0000"
+      "deployedAt": "20261201T150854+0000"
     },
     {
-      "service": "SettingRestJ21",
-      "version": "b55c111cbc1e",
-      "username": "60962201+gyarmatitamas",
-      "comment": "[NXS-14530] - propagation backfill (#5783)",
+      "service": "NexusApiJ21",
+      "version": "412aec693c8f",
+      "username": "61797769+kocskam",
+      "comment": "[PAC-944] D365 create: age cell outside targeting stays OPEN instead of CLOSED / quota 0 (#5797)",
       "files": [
-        "system/SettingRest/README.md",
-        "system/SettingRest/src/integTest/groovy/com/surveysampling/rest/setting/acceptance/UProjectSettingRestAcceptanceTest.groovy",
-        "system/SettingRest/src/integTest/groovy/com/surveysampling/rest/setting/acceptance/UProjectSettingRestFeignClient.java",
-        "system/SettingRest/src/integTest/groovy/com/surveysampling/rest/setting/u1/mongo/ProjectSettingsMongoHandlerTest.groovy",
-        "system/SettingRest/src/main/java/com/surveysampling/rest/setting/u1/UProjectSettingRestApi.java",
-        "system/SettingRest/src/main/java/com/surveysampling/rest/setting/u1/UProjectSettingRestImpl.java",
-        "system/SettingRest/src/main/java/com/surveysampling/rest/setting/u1/model/NexusRequest.java",
-        "system/SettingRest/src/main/java/com/surveysampling/rest/setting/u1/mongo/ProjectSettingsMongoHandler.java",
-        "system/SettingRest/src/main/java/com/surveysampling/rest/setting/u1/mongo/model/ProjectSettings.java",
-        "system/SettingRest/src/test/groovy/com/surveysampling/rest/setting/u1/UProjectSettingRestImplTest.groovy"
+        "gateway/unifiedApi/DemandApi/src/main/java/com/surveysampling/rest/demandapi/v1/service/ProjectHandler.java",
+        "gateway/unifiedApi/DemandApi/src/test/groovy/com/surveysampling/rest/demandapi/v1/service/ProjectHandlerTest.groovy",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/quotagroups/components/QuotaGroupPersistHandler.java",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/quotagroups/quotagroupid/QuotaGroupPersistImpl.java",
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/QuotaGroupPersistImplTest.groovy"
       ],
-      "deployedAt": "20261130T125924+0000"
+      "deployedAt": "20261201T150854+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "fc12101f3e0e",
+      "username": "mate.csicsek",
+      "comment": "Add quotaGroups search endpoint to API and corresponding test cases",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py",
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "71188f06f939",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4581] Drop the authorizer test change for the url pool PATCH",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "6ec273f0a46f",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4581] Expose PATCH for a Nexus url pool",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py",
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "ea63f1971dfc",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4172] Use audienceId for the quota group conditions route",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py",
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "5e32221fd40b",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4172] Point quota group conditions at the NexusApiUI route",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py",
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "cc314c91a972",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4172] Expose GET quota group conditions on the Dynata Plus API gateway",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py",
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "05fa035a5175",
+      "username": "akos.nagy",
+      "comment": "NXS-13499: authz lambda fix",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py",
+        "project-backend-plus-api-gateway/authorizer/tests/helpers.py",
+        "project-backend-plus-api-gateway/authorizer/tests/test_handler.py",
+        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "832915ea8712",
+      "username": "\u201cviktorjanos.tassi",
+      "comment": "Align POC test to fail on skip auth",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/tests/test_handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "195afc1fb378",
+      "username": "\u201cviktorjanos.tassi",
+      "comment": "Check POC auth skip",
+      "files": [
+        ".gitignore",
+        "project-backend-plus-api-gateway/authorizer/tests/test_handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "3eb2fa1cccb8",
+      "username": "mate.csicsek",
+      "comment": "Corrected API endpoint path for user details retrieval in CloudFormation template and authorizer handler, ensuring cons\u2026",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py",
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "c25e0acb101d",
+      "username": "mate.csicsek",
+      "comment": "Enhanced user ID validation in the Lambda authorizer by introducing a dedicated function for token user ID extraction a\u2026",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "976b1d974e9d",
+      "username": "mate.csicsek",
+      "comment": "Implemented user ID validation in the Lambda authorizer to ensure that the token subject matches the userId path parame\u2026",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "386be774c355",
+      "username": "tamas.gyarmati",
+      "comment": "Migrate api gateway from eks to dynata-plus",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/samconfig.toml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "d4ac4b098307",
+      "username": "40339600+tamasroma",
+      "comment": "[NXS_12866] MS - new endpoint into NexusApiUI for AES encryption",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "01ee1f3c81ab",
+      "username": "akos.nagy",
+      "comment": "NXS-12773-api-gateway-lambda-fixing-export",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py",
+        "project-backend-plus-api-gateway/authorizer/tests/test_handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "61817e979749",
+      "username": "akos.nagy",
+      "comment": "NXS-12773",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "384f7b452c43",
+      "username": "akos.nagy",
+      "comment": "NXS-12773",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "856cbcb9c3ec",
+      "username": "akos.nagy",
+      "comment": "NXS-12773",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "7e1a00942822",
+      "username": "akos.nagy",
+      "comment": "NXS-12773-extending-authorizer-lambda",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "a92f12fdae6e",
+      "username": "akos.nagy",
+      "comment": "NXS-12773-extending-authorizer-lambda",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/samconfig.toml",
+        "project-backend-plus-api-gateway/authorizer/src/handler.py",
+        "project-backend-plus-api-gateway/authorizer/template.yaml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "f4603df31598",
+      "username": "akos.nagy",
+      "comment": "NXS-12773-extending-authorizer-lambda",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "117b99782ea9",
+      "username": "akos.nagy",
+      "comment": "NXS-12773-extending-authorizer-lambda",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/samconfig.toml",
+        "project-backend-plus-api-gateway/authorizer/src/handler.py",
+        "project-backend-plus-api-gateway/authorizer/template.yaml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "24d2a4bbc306",
+      "username": "akos.nagy",
+      "comment": "NXS-12692-project-backend-plus-api-gateway-rest",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/samconfig.toml"
+      ],
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "version": "353a5caecb34",
+      "username": "akos.nagy",
+      "comment": "Apply suggestion from @Copilot",
+      "files": [
+        "project-backend-plus-api-gateway/authorizer/src/handler.py"
+      ],
+      "deployedAt": "20261201T142300+0000"
     }
   ],
   "qaDeployServices": [
     {
-      "service": "CommunicationRestJ21",
-      "commits": 28,
+      "service": "DynataPlusApiGateway",
+      "commits": 3,
       "latestTicket": "",
-      "latestComment": "enable access logs in prod",
-      "deployedAt": "20261130T183204+0000"
+      "latestComment": "[DN-4687] Use POST for the exclusion rule route on the project-backend-plus API ",
+      "deployedAt": "20261201T171022+0000"
     },
     {
-      "service": "SettingRestJ21",
+      "service": "NexusApiJ21",
+      "commits": 23,
+      "latestTicket": "",
+      "latestComment": "[PAC-944] Test fix",
+      "deployedAt": "20261201T150854+0000"
+    },
+    {
+      "service": "DynataPlusApiGatewayLambdaAuthorizer",
+      "commits": 24,
+      "latestTicket": "",
+      "latestComment": "Add quotaGroups search endpoint to API and corresponding test cases",
+      "deployedAt": "20261201T142300+0000"
+    },
+    {
+      "service": "SandboxServiceRestJ21",
       "commits": 9,
-      "latestTicket": "NXS-14587",
-      "latestComment": "[NXS-14587] - SettingRest - ProjectSettings endpoints",
-      "deployedAt": "20261130T125924+0000"
+      "latestTicket": "NXS-14601",
+      "latestComment": "[NXS-14601] - SandboxServiceRest - valkey experiments",
+      "deployedAt": "20261201T140217+0000"
     },
     {
       "service": "DemandApi",
       "commits": 3,
       "latestTicket": "",
-      "latestComment": "DemandApi -  some dates fix, keepDates, endDateAutoClose, autoActivate",
-      "deployedAt": "20261130T124151+0000"
+      "latestComment": "Fix DemandApi SetOp handling for UI",
+      "deployedAt": "20261201T102407+0000"
+    },
+    {
+      "service": "QuotaGroupSourcesRestJ21",
+      "commits": 8,
+      "latestTicket": "NXS-14540",
+      "latestComment": "[NXS-14540] SQL/mongo comparison",
+      "deployedAt": "20261201T084136+0000"
     }
   ],
   "clusters": [
     {
       "label": "other",
       "display": "other",
-      "count": 7,
-      "newCount": 7,
-      "sample": "contents must not be empty",
+      "count": 12,
+      "newCount": 3,
+      "sample": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communi",
       "why": "no dominant signature yet \u2014 open TeamCity details"
     },
     {
       "label": "assert_fail",
       "display": "assertion Condition not satisfied",
-      "count": 5,
-      "newCount": 5,
-      "sample": "contents must not be empty",
+      "count": 1,
+      "newCount": 0,
+      "sample": "",
       "why": "Spock assertion failed (fixture or response shape)"
     }
   ],
@@ -541,396 +435,285 @@
     {
       "name": "Communication is rejected when the project does not support communications",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTestSteps",
+      "newFailure": false,
+      "area": "Communication",
+      "cluster": "other",
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHel\u2026"
+    },
+    {
+      "name": "Communication is rejected when the name is blank",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTestSteps",
       "newFailure": true,
       "area": "Communication",
-      "cluster": "assert_fail",
-      "message": "contents must not be empty",
-      "detailsExcerpt": "Condition not satisfied: exception.message.contains(\"Communication is not supported for this project\") | | | | | false | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications | | 400{ | \"errors\" : [ { | \"callChain\" : [ \"HTTP 400 POST http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/Communication/u1/projects/communications\" ], | \"causes\" : [ { | \"status\"\u2026"
+      "cluster": "other",
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTest\u2026"
+    },
+    {
+      "name": "Communication is rejected when the template is blank",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTestSteps",
+      "newFailure": true,
+      "area": "Communication",
+      "cluster": "other",
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTest\u2026"
+    },
+    {
+      "name": "Communication is rejected when a quota group has no copy",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTestSteps",
+      "newFailure": true,
+      "area": "Communication",
+      "cluster": "other",
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTest\u2026"
     },
     {
       "name": "Saved communication is listed with its quota group and copy",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
-      "message": "contents must not be empty",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications 400{ \"errors\" : [ { \"callChain\" : [ \"HTTP 400 POST http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/Communication/u1/projects/communications\" ], \"causes\" : [ { \"status\" : \"BAD_REQUEST\", \"message\" : \"contents must not be empty\" }, { \"status\" : \"BAD_REQUEST\", \"message\" : \"co\u2026"
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps.\u2026"
     },
     {
       "name": "Communication without a schedule receives a near-future schedule",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
-      "message": "contents must not be empty",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications 400{ \"errors\" : [ { \"callChain\" : [ \"HTTP 400 POST http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/Communication/u1/projects/communications\" ], \"causes\" : [ { \"status\" : \"BAD_REQUEST\", \"message\" : \"contents must not be empty\" }, { \"status\" : \"BAD_REQUEST\", \"message\" : \"co\u2026"
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps.\u2026"
     },
     {
       "name": "Updated communication keeps the new name, template, schedule, and copy",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
-      "message": "contents must not be null",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications 400{ \"errors\" : [ { \"callChain\" : [ \"HTTP 400 POST http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/Communication/u1/projects/communications\" ], \"causes\" : [ { \"status\" : \"BAD_REQUEST\", \"message\" : \"contents must not be null\" }, { \"status\" : \"BAD_REQUEST\", \"message\" : \"con\u2026"
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps.\u2026"
     },
     {
       "name": "Cancelling one quota group leaves the other quota group active",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
-      "message": "contents must not be empty",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications 400{ \"errors\" : [ { \"callChain\" : [ \"HTTP 400 POST http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/Communication/u1/projects/communications\" ], \"causes\" : [ { \"status\" : \"BAD_REQUEST\", \"message\" : \"contents must not be empty\" }, { \"status\" : \"BAD_REQUEST\", \"message\" : \"co\u2026"
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps.\u2026"
     },
     {
       "name": "Clearing the cancel flag restores the quota group",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
-      "message": "contents must not be empty",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications 400{ \"errors\" : [ { \"callChain\" : [ \"HTTP 400 POST http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/Communication/u1/projects/communications\" ], \"causes\" : [ { \"status\" : \"BAD_REQUEST\", \"message\" : \"contents must not be empty\" }, { \"status\" : \"BAD_REQUEST\", \"message\" : \"co\u2026"
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps.\u2026"
     },
     {
       "name": "Communication is rejected when the schedule is in the past",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
-      "cluster": "assert_fail",
-      "message": "contents must not be empty",
-      "detailsExcerpt": "Condition not satisfied: exception.message.toLowerCase().contains(\"scheduled date\") | | | | | | | false | | https://microservices-qa.dynata.com/nexusapi/u1/nexus/projects/communications | | | | 400{ | | \"errors\" : [ { | | \"callchain\" : [ \"http 400 post http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/communication/u1/projects/communications\" ], | | \"causes\" : [ { | | \"status\" \u2026"
+      "cluster": "other",
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidation\u2026"
     },
     {
       "name": "Cancel is rejected for a quota group that is not on the communication",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
-      "message": "contents must not be empty",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications 400{ \"errors\" : [ { \"callChain\" : [ \"HTTP 400 POST http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/Communication/u1/projects/communications\" ], \"causes\" : [ { \"status\" : \"BAD_REQUEST\", \"message\" : \"contents must not be empty\" }, { \"status\" : \"BAD_REQUEST\", \"message\" : \"co\u2026"
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHel\u2026"
     },
     {
       "name": "Update is rejected when the new schedule is in the past",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
-      "message": "contents must not be null",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications 400{ \"errors\" : [ { \"callChain\" : [ \"HTTP 400 POST http://dk-project-communication-rest.nexus-ms-qa.dynata.com:8080/api/Communication/u1/projects/communications\" ], \"causes\" : [ { \"status\" : \"BAD_REQUEST\", \"message\" : \"contents must not be null\" }, { \"status\" : \"BAD_REQUEST\", \"message\" : \"con\u2026"
-    },
-    {
-      "name": "Closed destination wave is not eligible and is rejected without blocking the other destination wave",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerPropagationValidationTestSteps",
-      "newFailure": true,
-      "area": "Tracker",
-      "cluster": "assert_fail",
-      "message": "Project is readonly!",
-      "detailsExcerpt": "Condition not satisfied: rejection == null | | | false https://microservices-qa.dynata.com/NexusApi/u1/tracker/quotes/2325130/startPropagation 409{ \"errors\" : [ { \"status\" : \"CONFLICT\", \"message\" : \"Project is readonly!\" } ], \"version\" : \"1.0\" } at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerPropagationValidationTestSteps.Closed destination wave is not eligible and is rejecte\u2026"
+      "message": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest",
+      "detailsExcerpt": "groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communication.QuotaGroupCommunicationCreateRequest at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHelper.buildQuotaGroupCreate(CommunicationHelper.groovy:56) at app//com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.CommunicationHel\u2026"
     },
     {
       "name": "Source wave cannot be its own destination and does not block the other destination wave",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerPropagationValidationTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Tracker",
       "cluster": "assert_fail",
       "message": "Condition not satisfied:",
-      "detailsExcerpt": "Condition not satisfied: trackerHelper.getStatusesByWave(result, QUOTA_GROUP, sourceQuotaGroupId) == [(destinationWaveId): SUCCESS, (sourceWaveId): FAILED] | | | | | | | | | | 118916225 | 2325132 2325131 | | | false | | <com.dynata.nexus.api.model.tracker.PropagationStatusResponse@50ade311 status=SUCCESS progress=[com.dynata.nexus.api.model.tracker.PropagationProjectProgress@191d69a, com.dynata.n\u2026"
-    },
-    {
-      "name": "Configuration + Metrics copies the audience definition in place and keeps the survey assignment of every destination wave",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerPropagationWorkflowTestSteps",
-      "newFailure": true,
-      "area": "Tracker",
-      "cluster": "assert_fail",
-      "message": "Condition not satisfied:",
-      "detailsExcerpt": "Condition not satisfied: copiesAfter.values().flatten().collectEntries { [(it): trackerHelper.getPropagatedAudienceSettings(it as int)] } .findAll { it.value != sourceSettings } == [:] | | | | | | | | | | | false | | | | [118916239:[bidIncidence:42.0, defaultSurveyLength:23, totalQuota:777, languageIsos:[en, es], segmentParameterIds:[1], channelMode:CUSTOM, channels:[LOYALTY:[UNLIMITED, null], EX\u2026"
+      "detailsExcerpt": "Condition not satisfied: trackerHelper.getStatusesByWave(result, QUOTA_GROUP, sourceQuotaGroupId) == [(destinationWaveId): SUCCESS, (sourceWaveId): FAILED] | | | | | | | | | | 118917790 | 2325802 2325801 | | | false | | <com.dynata.nexus.api.model.tracker.PropagationStatusResponse@2b6282bb status=SUCCESS progress=[com.dynata.nexus.api.model.tracker.PropagationProjectProgress@8e654f7, com.dynata.n\u2026"
     }
   ],
   "rulesNutshell": {
-    "headline": "12 new failures \u2014 mainly Communication, Tracker",
-    "tone": "bad",
-    "severity": "high",
+    "headline": "3 new failures in Communication",
+    "tone": "warn",
+    "severity": "low",
     "bullets": [
-      "7\u00d7 other \u2014 contents must not be empty",
-      "5\u00d7 assertion Condition not satisfied \u2014 contents must not be empty",
-      "Change NXS-14300: gergely.gimesi \u00b7 Tracker \u00b7 3 overlapping new fails",
-      "Change NXS-14300: gergely.gimesi \u00b7 Tracker \u00b7 3 overlapping new fails"
+      "3\u00d7 other \u2014 groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communi"
     ],
-    "investigation": "New fails: 7\u00d7 other (no dominant signature yet); 5\u00d7 assertion Condition not satisfied. Likely related to NXS-14300 gergely.gimesi `1fdcfd4a9286` (Tracker, 3 new fails in overlap).",
+    "investigation": "New fails: 3\u00d7 other (no dominant signature yet). Vs prior #3.0.2780: up 1 total fails.",
     "detail": {
-      "investigation": "12 of 12 unmuted failures are new since the prior build (#3.0.2779, 0 fails). Failure types (new-first): (1) 7\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 5\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). Hot areas among new fails: Communication (9), Tracker (3). Build changes that touch the same packages as new fails (best-effort path match \u2014 not proof of blame): 3 service(s) (40 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Communication: Communication is rejected when the project does not support communications [assertion Condition not satisfied]; Communication: Saved communication is listed with its quota group and copy [other]; Communication: Communication without a schedule receives a near-future schedule [other]; Communication: Updated communication keeps the new name, template, schedule, and copy [other].",
+      "investigation": "3 of 13 unmuted failures are new since the prior build (#3.0.2780, 12 fails). Failure types (new-first): (1) 3\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). Build has VCS changes but none mapped cleanly onto failing step packages \u2014 correlate manually in TeamCity Changes. 6 service(s) (70 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Communication: Communication is rejected when the name is blank [other]; Communication: Communication is rejected when the template is blank [other]; Communication: Communication is rejected when a quota group has no copy [other].",
       "bullets": [
-        "7\u00d7 other \u2014 contents must not be empty",
-        "5\u00d7 assertion Condition not satisfied \u2014 contents must not be empty",
-        "Change NXS-14300: gergely.gimesi \u00b7 Tracker \u00b7 3 overlapping new fails",
-        "Change NXS-14300: gergely.gimesi \u00b7 Tracker \u00b7 3 overlapping new fails",
-        "NXS-14300 1fdcfd4a9286 by gergely.gimesi \u2192 areas Tracker (3 new fails) \u00b7 TrackerPropagationHelper.groovy, TrackerPropagationValidationTestSteps.groovy, TrackerPropagationWorkflowTestSteps.groovy",
-        "NXS-14300 a14adad96357 by gergely.gimesi \u2192 areas Tracker (3 new fails) \u00b7 NEXUS_API_REGRESSION_TESTS.md, SourcesHelper.groovy, TrackerPropagationHelper.groovy, UrlPoolHelper.groovy, BosTestHelper.java, TrackerArtifactPropagationTestSteps.groovy",
-        "NXS-14300 e1654815b218 by gergely.gimesi \u2192 areas Tracker (3 new fails) \u00b7 NEXUS_API_REGRESSION_TESTS.md, TrackerPropagationHelper.groovy, TestTag.java, BosTestHelper.java, TestFeigns.java, TrackerFeignClient.java",
-        "NXS-13727 f8dfff21f382 by gergely.gimesi \u2192 areas Tracker (3 new fails) \u00b7 TrackerPropagationHelper.groovy, TrackerArtifactPropagationTestSteps.groovy, TrackerPropagationValidationTestSteps.groovy, TrackerPropagationWorkflowTestSteps.groovy",
-        "[QA deploy: CommunicationRestJ21]  (28 commits) \u2014 enable access logs in prod",
-        "[QA deploy: SettingRestJ21] NXS-14587 (9 commits) \u2014 [NXS-14587] - SettingRest - ProjectSettings endpoints"
+        "3\u00d7 other \u2014 groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communi",
+        "NXS-14300: gergely.gimesi \u2014 [NXS-14300] MS - AutoTest - Propagation: align closed-wave and channel assertions",
+        "[QA deploy: DynataPlusApiGateway]  (3 commits) \u2014 [DN-4687] Use POST for the exclusion rule route on the project-backend-plus API ",
+        "[QA deploy: NexusApiJ21]  (23 commits) \u2014 [PAC-944] Test fix",
+        "[QA deploy: DynataPlusApiGatewayLambdaAuthorizer]  (24 commits) \u2014 Add quotaGroups search endpoint to API and corresponding test cases",
+        "[QA deploy: SandboxServiceRestJ21] NXS-14601 (9 commits) \u2014 [NXS-14601] - SandboxServiceRest - valkey experiments",
+        "[QA deploy: DemandApi]  (3 commits) \u2014 Fix DemandApi SetOp handling for UI",
+        "[QA deploy: QuotaGroupSourcesRestJ21] NXS-14540 (8 commits) \u2014 [NXS-14540] SQL/mongo comparison"
       ],
       "newFailureAreas": [
         {
           "area": "Communication",
-          "newCount": 9
-        },
-        {
-          "area": "Tracker",
           "newCount": 3
         }
       ],
-      "likelyCauses": [
-        {
-          "version": "1fdcfd4a9286",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14300",
-          "comment": "[NXS-14300] MS - AutoTest - Propagation: align copy scope with EOS-4514, accept either source-wave rejection style",
-          "areas": [
-            "Tracker"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "TrackerPropagationHelper.groovy",
-            "TrackerPropagationValidationTestSteps.groovy",
-            "TrackerPropagationWorkflowTestSteps.groovy"
-          ]
-        },
-        {
-          "version": "a14adad96357",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14300",
-          "comment": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "areas": [
-            "Tracker"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "NEXUS_API_REGRESSION_TESTS.md",
-            "SourcesHelper.groovy",
-            "TrackerPropagationHelper.groovy",
-            "UrlPoolHelper.groovy",
-            "BosTestHelper.java",
-            "TrackerArtifactPropagationTestSteps.groovy"
-          ]
-        },
-        {
-          "version": "e1654815b218",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14300",
-          "comment": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "areas": [
-            "Tracker"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "NEXUS_API_REGRESSION_TESTS.md",
-            "TrackerPropagationHelper.groovy",
-            "TestTag.java",
-            "BosTestHelper.java",
-            "TestFeigns.java",
-            "TrackerFeignClient.java"
-          ]
-        },
-        {
-          "version": "f8dfff21f382",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-13727",
-          "comment": "[NXS-13727] MS - Autotest - TCO | Exchange Station: content lists, tracker overview and per-destination independence",
-          "areas": [
-            "Tracker"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "TrackerPropagationHelper.groovy",
-            "TrackerArtifactPropagationTestSteps.groovy",
-            "TrackerPropagationValidationTestSteps.groovy",
-            "TrackerPropagationWorkflowTestSteps.groovy"
-          ]
-        }
-      ]
+      "likelyCauses": []
     },
     "suspectCommits": [
       {
-        "version": "710cdfd0ed56",
+        "version": "49026443688d",
         "username": "gergely.gimesi",
-        "comment": "[NXS-14301] MS - AutoTest - uneven segment group totals: cover programmatic-origin segment quota validation",
-        "ticket": "NXS-14301",
+        "comment": "[NXS-14300] MS - AutoTest - Propagation: align closed-wave and channel assertions",
+        "ticket": "NXS-14300",
         "areas": []
-      },
-      {
-        "version": "f8dfff21f382",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-13727] MS - Autotest - TCO | Exchange Station: content lists, tracker overview and per-destination independence",
-        "ticket": "NXS-13727",
-        "areas": [
-          "Tracker"
-        ]
-      },
-      {
-        "version": "1fdcfd4a9286",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-14300] MS - AutoTest - Propagation: align copy scope with EOS-4514, accept either source-wave rejection style",
-        "ticket": "NXS-14300",
-        "areas": [
-          "Tracker"
-        ]
-      },
-      {
-        "version": "a14adad96357",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-        "ticket": "NXS-14300",
-        "areas": [
-          "Tracker"
-        ]
-      },
-      {
-        "version": "e1654815b218",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-        "ticket": "NXS-14300",
-        "areas": [
-          "Tracker"
-        ]
       }
     ],
     "qaDeploySuspects": [
       {
-        "service": "CommunicationRestJ21",
-        "version": "7eaf127c8186",
-        "username": "tibor.olah",
-        "comment": "enable access logs in prod",
+        "service": "DynataPlusApiGateway",
+        "version": "4dde49ee219f",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4687] Use POST for the exclusion rule route on the project-backend-plus API gateway",
         "ticket": "",
-        "deployedAt": "20261130T183204+0000",
+        "deployedAt": "20261201T171022+0000",
         "files": [
-          "production.yml"
+          "cloud-formation.template.yml"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "0849bf4fc809",
-        "username": "david.nagy",
-        "comment": "[NXS-13845] EOS - MS - Call Hermes - some extra tests fox more complex cases",
-        "ticket": "NXS-13845",
-        "deployedAt": "20261130T183204+0000",
+        "service": "DynataPlusApiGateway",
+        "version": "0788690d89dd",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4687] Expose PUT exclusionRules on the project-backend-plus API gateway",
+        "ticket": "",
+        "deployedAt": "20261201T163758+0000",
         "files": [
-          "CommunicationSchedulingListenerTest.groovy"
+          "cloud-formation.template.yml"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "d6af6212768c",
+        "service": "DynataPlusApiGateway",
+        "version": "a44022113af9",
         "username": "tamas.gyarmati",
-        "comment": "NXS-14614 - create nxs-ms-valkey cache",
-        "ticket": "NXS-14614",
-        "deployedAt": "20261130T183204+0000",
+        "comment": "NXS-14622 - add new /lastVisitedSection endpoint to authorizer lambda",
+        "ticket": "NXS-14622",
+        "deployedAt": "20261201T163758+0000",
         "files": [
-          "cloud-formation.template.yml",
-          "all.yml",
-          "dev.yml",
-          "production.yml",
-          "qa.yml"
+          "test_route_coverage.py",
+          "cloud-formation.template.yml"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "37395a9de091",
-        "username": "david.nagy",
-        "comment": "[NXS-13845] EOS - MS - Call Hermes - tests",
-        "ticket": "NXS-13845",
-        "deployedAt": "20261130T134730+0000",
+        "service": "NexusApiJ21",
+        "version": "cacbc41b1415",
+        "username": "kocskam",
+        "comment": "[PAC-944] Test fix",
+        "ticket": "",
+        "deployedAt": "20261201T150854+0000",
         "files": [
-          "UQuotaGroupCommunicationsApiAcceptanceTest.groovy"
+          "QuotaGroupPersistImplTest.groovy"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "d705269f0075",
-        "username": "david.nagy",
-        "comment": "[NXS-13845] EOS - MS - Call Hermes - tests",
-        "ticket": "NXS-13845",
-        "deployedAt": "20261130T134730+0000",
+        "service": "NexusApiJ21",
+        "version": "f9467a13968e",
+        "username": "tamas.gyarmati",
+        "comment": "[NXS-14589] - NexusApi - fix null",
+        "ticket": "NXS-14589",
+        "deployedAt": "20261201T150854+0000",
         "files": [
-          "ProjectCommunicationsApiAcceptanceTest.groovy",
-          "UQuotaGroupCommunicationsApiAcceptanceTest.groovy"
+          "UProjectImpl.java",
+          "UProjectImplTest.groovy"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "5860d4b7193e",
-        "username": "david.nagy",
-        "comment": "[NXS-13845] EOS - MS - Call Hermes - clarification comment",
-        "ticket": "NXS-13845",
-        "deployedAt": "20261130T134730+0000",
+        "service": "NexusApiJ21",
+        "version": "412aec693c8f",
+        "username": "61797769+kocskam",
+        "comment": "[PAC-944] D365 create: age cell outside targeting stays OPEN instead of CLOSED / quota 0 (#5797)",
+        "ticket": "",
+        "deployedAt": "20261201T150854+0000",
         "files": [
-          "ProjectCommunicationsApi.java"
+          "ProjectHandler.java",
+          "ProjectHandlerTest.groovy",
+          "QuotaGroupPersistHandler.java",
+          "QuotaGroupPersistImpl.java",
+          "QuotaGroupPersistImplTest.groovy"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "29bcd4f7ba16",
-        "username": "david.nagy",
-        "comment": "[NXS-13845] EOS - MS - Call Hermes - test fixes",
-        "ticket": "NXS-13845",
-        "deployedAt": "20261130T134730+0000",
+        "service": "DynataPlusApiGatewayLambdaAuthorizer",
+        "version": "fc12101f3e0e",
+        "username": "mate.csicsek",
+        "comment": "Add quotaGroups search endpoint to API and corresponding test cases",
+        "ticket": "",
+        "deployedAt": "20261201T142300+0000",
         "files": [
-          "ProjectCommunicationsApiAcceptanceTest.groovy",
-          "UQuotaGroupCommunicationsApiAcceptanceTest.groovy",
-          "ProjectCommunicationsApi.java",
-          "ProjectCommunicationsApiImpl.java"
+          "test_route_coverage.py",
+          "cloud-formation.template.yml"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "d22224cac124",
-        "username": "david.nagy",
-        "comment": "[NXS-13845] EOS - MS - Call Hermes - some changes in the flow",
-        "ticket": "NXS-13845",
-        "deployedAt": "20261130T134730+0000",
+        "service": "DynataPlusApiGatewayLambdaAuthorizer",
+        "version": "71188f06f939",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4581] Drop the authorizer test change for the url pool PATCH",
+        "ticket": "",
+        "deployedAt": "20261201T142300+0000",
         "files": [
-          "ProjectCommunicationsMongoHandlerTest.groovy",
-          "UQuotaGroupCommunicationsApiImpl.java",
-          "CommunicationEditor.java",
-          "HermesAccess.java",
-          "HermesRequestAssembler.java",
-          "CommunicationSchedulingListener.java"
+          "test_route_coverage.py"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "1ec97a1a14e6",
-        "username": "david.nagy",
-        "comment": "[NXS-13845] EOS - MS - Call Hermes - some changes in the flow",
-        "ticket": "NXS-13845",
-        "deployedAt": "20261130T134730+0000",
+        "service": "DynataPlusApiGatewayLambdaAuthorizer",
+        "version": "6ec273f0a46f",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4581] Expose PATCH for a Nexus url pool",
+        "ticket": "",
+        "deployedAt": "20261201T142300+0000",
         "files": [
-          "HermesAccess.java"
+          "test_route_coverage.py",
+          "cloud-formation.template.yml"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "CommunicationRestJ21",
-        "version": "5a00bd1c390b",
-        "username": "david.nagy",
-        "comment": "[NXS-13845] EOS - MS - Call Hermes - some changes in the flow",
-        "ticket": "NXS-13845",
-        "deployedAt": "20261130T134730+0000",
+        "service": "DynataPlusApiGatewayLambdaAuthorizer",
+        "version": "ea63f1971dfc",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4172] Use audienceId for the quota group conditions route",
+        "ticket": "",
+        "deployedAt": "20261201T142300+0000",
         "files": [
-          "UQuotaGroupCommunicationsApiImpl.java",
-          "HermesAccess.java",
-          "HermesRequestAssembler.java",
-          "UQuotaGroupCommunicationsApiImplTest.groovy"
+          "test_route_coverage.py",
+          "cloud-formation.template.yml"
         ],
         "scope": "qa-deploy"
       }

@@ -1,8 +1,10 @@
-**12 new failures: 9 Communication (backend 400 'contents must not be empty') plus 3 Tracker propagation test assertions.**
+**3 new failures in Communication**
 
-_Likely cause: mixed — Communication backend regression from CommunicationRest QA deploy NXS-13845 (david.nagy); Tracker is test/data in gergely.gimesi's new propagation tests (NXS-14300 / NXS-13727)._
+_Likely cause: VCS changes present but none map onto the failing packages — likely test/data, correlate manually._
 
-- 9× Communication → POST /projects/communications HTTP 400 "contents must not be empty/null" (backend NXS-13845, david.nagy) — not infra
-- 3× Tracker → Spock assertions incl. 409 "Project is readonly!" in new propagation tests (NXS-14300 / NXS-13727)
+- 3× other — groovy.lang.MissingPropertyException: No such property: contents for class: com.dynata.nexus.api.model.communi
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) - [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9724398)
+⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
+- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9728424)
