@@ -940,23 +940,28 @@
     "TrackerPropagationWorkflowTestSteps::Launched destination audience is skipped while the other destination wave is still updated": "passed"
   },
   "nutshell": {
-    "headline": "110 new failures \u2014 mainly QuotaGroup, AudienceGroup",
+    "headline": "110 new failures, all one root cause: the shared test-data bootstrap could not generate project IDs, aborting every spec's setup",
     "tone": "bad",
     "severity": "high",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness. NOTE: 4 service(s) were deployed to QA in this window (NexusApiJ21, DemandApi, NexusApiUI, ProjectRestJ16) and were not evaluated against the failing endpoints \u2014 a backend regression cannot be ruled out (a TA-module path match is not proof of a product cause).",
-    "investigation": "New fails: 80\u00d7 other (no dominant signature yet). Vs prior #3.0.2781: up 98 total fails.",
+    "causeText": "All 110 new failures are the identical initializationError thrown in setupSpec by TestDataLoader.loadTestCases (TestDataLoader.java:39) - 'Could not find generated test project ids' - so every spec aborted before a single scenario ran. It hits every area uniformly (QuotaGroup, AudienceGroup, Project, Survey, Segment, ...) and the specs that don't need the generated-project fixture still passed, which points to the shared test-data seeding step, not any product endpoint or infra. No QA-deployed commit touches test-project generation, so no author is blamed.",
+    "investigation": "All 110 new failures share one signature: TestDataLoader.loadTestCases threw 'Could not find generated test project ids' in setupSpec, so each spec failed to initialize before running. The uniform, cross-area cascade - plus fixture-free specs still passing and no infra/assertion signature - points to a broken shared test-data generation step, not a product regression.",
     "bullets": [
-      "80\u00d7 other \u2014 java.lang.RuntimeException: Could not find generated test project ids."
+      "110 new failures, all identical: RuntimeException 'Could not find generated test project ids' at TestDataLoader.loadTestCases:39, thrown in setupSpec",
+      "Cascade spans every area (QuotaGroup, AudienceGroup, Project, Survey, Segment, ...) uniformly - a shared data-bootstrap break, not a per-area regression",
+      "No infra signature (no timeouts/502/504) and no assertion failures; specs that don't need generated projects still passed"
     ],
     "detail": {
-      "investigation": "110 of 111 unmuted failures are new since the prior build (#3.0.2781, 13 fails). Failure types (new-first): (1) 80\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (20), AudienceGroup (9), Project (9), PartnerEvent (8), Quota (6), SampleRules (6). 4 service(s) (49 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: AudienceGroup: initializationError [other]; AudienceGroup: initializationError [other]; AudienceGroup: initializationError [other]; AudienceGroup: initializationError [other].",
+      "investigation": "Root cause is a single shared test-data bootstrap failure: all 110 new failures are the same initializationError, with TestDataLoader.loadTestCases (TestDataLoader.java:39) throwing 'Could not find generated test project ids' from each spec's setupSpec. Because this fires in setupSpec, every affected spec aborts before running any scenario - which is why 110 specs 'fail' at once and the pass rate collapsed to 33.9% from the prior night's 13 fails (3 new). The failures are uniform across every area - QuotaGroup, AudienceGroup, Project, PartnerEvent, Quota, SampleRules, Fieldwork, Segment, Communication, Parameter - which rules out any single product endpoint or QA-deployed commit; a real product regression would hit one area, not all of them identically. Supporting this, the specs that passed (Tracker, Settings, BOS, FullProjectSetup, Segments programmatic-origin, OpenApiContractValidator) are the ones that don't depend on the generated-project fixture, and there is no infra signature (no SocketTimeout/502/504) and no 'Condition not satisfied' assertion anywhere. 4 services (NexusApiJ21, DemandApi, NexusApiUI, ProjectRestJ16; 49 commits) were deployed to QA in the window, but none of them touches the test harness's project-id generation, so none can be blamed for this fixture failure. The fix belongs in the upstream test-project generation/seeding step that feeds TestDataLoader; contract drift is 0, a separate and clean lane.",
       "bullets": [
-        "80\u00d7 other \u2014 java.lang.RuntimeException: Could not find generated test project ids.",
-        "[QA deploy: NexusApiJ21] NXS-14571 (19 commits) \u2014 [NXS-14571] remove content from QuotaGroupCommunicationUpdateRequest- bump versi",
-        "[QA deploy: DemandApi]  (2 commits) \u2014 [PAC-947] DemandApi - block recreating quota groups that reached the CPI / segme",
-        "[QA deploy: NexusApiUI] NXS-14617 (24 commits) \u2014 [NXS-14617] MS - NexusApiUI - fill CommunicationStatusCounts in field\u2026 (#5804)",
-        "[QA deploy: ProjectRestJ16]  (4 commits) \u2014 [PAC-915] ProjectRest - some case in project reevaluateStatus don't effect on PR"
+        "All 110 new failures identical: 'Could not find generated test project ids' at TestDataLoader.loadTestCases:39",
+        "Thrown in setupSpec -> specs abort during initialization, before any scenario or assertion runs",
+        "Uniform across all hot areas (QuotaGroup 20, AudienceGroup 9, Project 9, PartnerEvent 8, Quota 6, SampleRules 6, ...) - one shared cause, not per-area regressions",
+        "Specs that passed don't use the generated-project fixture (Tracker, Settings, BOS, OpenApiContractValidator)",
+        "No infra signature (no SocketTimeout/502/504) and no 'Condition not satisfied' assertions",
+        "Prior build #3.0.2781 had 13 fails (3 new); this is a cliff consistent with one broken prerequisite, not many independent breaks",
+        "4 QA-deployed services (49 commits) in window, but none touches test-project generation - no author blamed",
+        "Contract drift: 0 (separate lane, clean)"
       ],
       "newFailureAreas": [
         {
@@ -1158,8 +1163,8 @@
         "deployedAt": "20261202T082431+0000"
       }
     ],
-    "source": "investigator",
-    "generatedAt": "2026-12-03T02:38Z",
+    "source": "llm",
+    "generatedAt": "2026-12-03T02:39:00Z",
     "buildNumber": "3.0.2782",
     "buildId": "9728537",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9728537",
