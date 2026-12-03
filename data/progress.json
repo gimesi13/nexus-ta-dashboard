@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-02T03:12Z",
+  "generatedAt": "2026-12-03T02:38Z",
   "methodology": "Feature additions are first appearances of Spock `def \"…\"()` methods in git history under src/test (*TestSteps.groovy). Case counts and types come from the current inventory join. Coverage deltas use an append-only snapshot series written each time this generator runs.",
   "since": "2026-01-01",
   "defaultWindow": "90d",
   "windows": {
     "7d": {
-      "from": "2026-11-26",
-      "to": "2026-12-02",
-      "featuresAdded": 37,
-      "casesAdded": 41,
+      "from": "2026-11-27",
+      "to": "2026-12-03",
+      "featuresAdded": 30,
+      "casesAdded": 34,
       "areasTouched": 2,
-      "ticketsTouched": 5,
+      "ticketsTouched": 3,
       "byType": {
-        "CRUD": 5,
+        "CRUD": 4,
         "Validation": 6,
-        "Workflow": 10,
+        "Workflow": 4,
         "Other": 16
       },
       "byArea": [
@@ -24,7 +24,7 @@
         },
         {
           "area": "Segment",
-          "featuresAdded": 9
+          "featuresAdded": 2
         }
       ],
       "tickets": [
@@ -33,18 +33,6 @@
           "featuresAdded": 25,
           "casesAdded": 29,
           "latestDate": "2026-12-01"
-        },
-        {
-          "key": "NXS-14566",
-          "featuresAdded": 7,
-          "casesAdded": 7,
-          "latestDate": "2026-11-26"
-        },
-        {
-          "key": "NXS-14576",
-          "featuresAdded": 7,
-          "casesAdded": 7,
-          "latestDate": "2026-11-26"
         },
         {
           "key": "NXS-13727",
@@ -677,193 +665,21 @@
           "ignored": false,
           "inventoryHref": "inventory.html?q=Audience%20added%20later%20is%20skipped%20when%20creating%20missing%20audiences%20is%20not%20allowed",
           "gone": true
-        },
-        {
-          "name": "Switching a nested parameter's distribution representation clears hidden when that segment receives quota above zero",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentHiddenFlagRegressionTestSteps.groovy",
-          "date": "2026-11-26",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - nested segment percent and hidden flag tests per NXS-14566 behaviour; switch representation via distribution mode in hidden flag test",
-          "commit": "95ed8d91e7",
-          "tickets": [
-            "NXS-14566",
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentHiddenFlagRegressionTestSteps",
-          "type": "CRUD",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "QUOTA",
-            "NESTED"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Switching%20a%20nested%20parameter%27s%20distribution%20representation%20clears%20hidden%20when%20that%20segment%20receives%20quota%20above%20zero"
-        },
-        {
-          "name": "Custom nested segment percents are recalculated when a nested parameter's percents really change",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-26",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - nested segment percent and hidden flag tests per NXS-14566 behaviour; switch representation via distribution mode in hidden flag test",
-          "commit": "95ed8d91e7",
-          "tickets": [
-            "NXS-14566",
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PARAMETER",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Custom%20nested%20segment%20percents%20are%20recalculated%20when%20a%20nested%20parameter%27s%20percents%20really%20change"
-        },
-        {
-          "name": "Custom nested segment percents are kept when a nested parameter is re-saved with unchanged percents",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-26",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - nested segment percent and hidden flag tests per NXS-14566 behaviour; switch representation via distribution mode in hidden flag test",
-          "commit": "95ed8d91e7",
-          "tickets": [
-            "NXS-14566",
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PARAMETER",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Custom%20nested%20segment%20percents%20are%20kept%20when%20a%20nested%20parameter%20is%20re-saved%20with%20unchanged%20percents"
-        },
-        {
-          "name": "A hidden nested segment stays hidden when the nesting order is reversed",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-26",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - nested segment percent and hidden flag tests per NXS-14566 behaviour; switch representation via distribution mode in hidden flag test",
-          "commit": "95ed8d91e7",
-          "tickets": [
-            "NXS-14566",
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=A%20hidden%20nested%20segment%20stays%20hidden%20when%20the%20nesting%20order%20is%20reversed"
-        },
-        {
-          "name": "A hidden nested segment stays hidden when a segmentation parameter is deleted",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-26",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - nested segment percent and hidden flag tests per NXS-14566 behaviour; switch representation via distribution mode in hidden flag test",
-          "commit": "95ed8d91e7",
-          "tickets": [
-            "NXS-14566",
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PARAMETER",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=A%20hidden%20nested%20segment%20stays%20hidden%20when%20a%20segmentation%20parameter%20is%20deleted"
-        },
-        {
-          "name": "A hidden nested segment stays hidden when a segmentation parameter is added",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-26",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - nested segment percent and hidden flag tests per NXS-14566 behaviour; switch representation via distribution mode in hidden flag test",
-          "commit": "95ed8d91e7",
-          "tickets": [
-            "NXS-14566",
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PARAMETER",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=A%20hidden%20nested%20segment%20stays%20hidden%20when%20a%20segmentation%20parameter%20is%20added"
-        },
-        {
-          "name": "A hidden nested segment is shown again when a real percent change gives it quota",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-26",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - nested segment percent and hidden flag tests per NXS-14566 behaviour; switch representation via distribution mode in hidden flag test",
-          "commit": "95ed8d91e7",
-          "tickets": [
-            "NXS-14566",
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PARAMETER",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=A%20hidden%20nested%20segment%20is%20shown%20again%20when%20a%20real%20percent%20change%20gives%20it%20quota"
         }
       ]
     },
     "14d": {
-      "from": "2026-11-19",
-      "to": "2026-12-02",
-      "featuresAdded": 48,
-      "casesAdded": 52,
-      "areasTouched": 3,
-      "ticketsTouched": 6,
+      "from": "2026-11-20",
+      "to": "2026-12-03",
+      "featuresAdded": 42,
+      "casesAdded": 46,
+      "areasTouched": 2,
+      "ticketsTouched": 5,
       "byType": {
         "CRUD": 5,
         "Validation": 6,
         "Workflow": 15,
-        "Other": 22
+        "Other": 16
       },
       "byArea": [
         {
@@ -873,10 +689,6 @@
         {
           "area": "Segment",
           "featuresAdded": 14
-        },
-        {
-          "area": "unknown",
-          "featuresAdded": 6
         }
       ],
       "tickets": [
@@ -897,12 +709,6 @@
           "featuresAdded": 7,
           "casesAdded": 7,
           "latestDate": "2026-11-26"
-        },
-        {
-          "key": "NXS-13695",
-          "featuresAdded": 6,
-          "casesAdded": 6,
-          "latestDate": "2026-11-19"
         },
         {
           "key": "NXS-13727",
@@ -1827,120 +1633,12 @@
           ],
           "ignored": false,
           "inventoryHref": "inventory.html?q=Custom%20nested%20segment%20percents%20are%20kept%20when%20a%20segmentation%20parameter%20is%20added"
-        },
-        {
-          "name": "undeclared client errors are ignored",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidatorSpec.groovy",
-          "date": "2026-11-19",
-          "author": "Gergely Gimesi",
-          "subject": "NXS-13695 contract-drift gate: validate X-HTTP-Method-Override calls as their real method, skip out-of-scope paths and undeclared 4xx, status in each baseline line",
-          "commit": "2748c32975",
-          "tickets": [
-            "NXS-13695"
-          ],
-          "area": "unknown",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=undeclared%20client%20errors%20are%20ignored",
-          "gone": true
-        },
-        {
-          "name": "routes missing from the unified snapshot are ignored",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidatorSpec.groovy",
-          "date": "2026-11-19",
-          "author": "Gergely Gimesi",
-          "subject": "NXS-13695 contract-drift gate: validate X-HTTP-Method-Override calls as their real method, skip out-of-scope paths and undeclared 4xx, status in each baseline line",
-          "commit": "2748c32975",
-          "tickets": [
-            "NXS-13695"
-          ],
-          "area": "unknown",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=routes%20missing%20from%20the%20unified%20snapshot%20are%20ignored",
-          "gone": true
-        },
-        {
-          "name": "calls outside the Nexus gateway are ignored",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidatorSpec.groovy",
-          "date": "2026-11-19",
-          "author": "Gergely Gimesi",
-          "subject": "NXS-13695 contract-drift gate: validate X-HTTP-Method-Override calls as their real method, skip out-of-scope paths and undeclared 4xx, status in each baseline line",
-          "commit": "2748c32975",
-          "tickets": [
-            "NXS-13695"
-          ],
-          "area": "unknown",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=calls%20outside%20the%20Nexus%20gateway%20are%20ignored",
-          "gone": true
-        },
-        {
-          "name": "an empty body on a declared status is kept",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidatorSpec.groovy",
-          "date": "2026-11-19",
-          "author": "Gergely Gimesi",
-          "subject": "NXS-13695 contract-drift gate: validate X-HTTP-Method-Override calls as their real method, skip out-of-scope paths and undeclared 4xx, status in each baseline line",
-          "commit": "2748c32975",
-          "tickets": [
-            "NXS-13695"
-          ],
-          "area": "unknown",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=an%20empty%20body%20on%20a%20declared%20status%20is%20kept",
-          "gone": true
-        },
-        {
-          "name": "a server error is kept and the line carries the status",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidatorSpec.groovy",
-          "date": "2026-11-19",
-          "author": "Gergely Gimesi",
-          "subject": "NXS-13695 contract-drift gate: validate X-HTTP-Method-Override calls as their real method, skip out-of-scope paths and undeclared 4xx, status in each baseline line",
-          "commit": "2748c32975",
-          "tickets": [
-            "NXS-13695"
-          ],
-          "area": "unknown",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=a%20server%20error%20is%20kept%20and%20the%20line%20carries%20the%20status",
-          "gone": true
-        },
-        {
-          "name": "a patch override is not reported as a post",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidatorSpec.groovy",
-          "date": "2026-11-19",
-          "author": "Gergely Gimesi",
-          "subject": "NXS-13695 contract-drift gate: validate X-HTTP-Method-Override calls as their real method, skip out-of-scope paths and undeclared 4xx, status in each baseline line",
-          "commit": "2748c32975",
-          "tickets": [
-            "NXS-13695"
-          ],
-          "area": "unknown",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=a%20patch%20override%20is%20not%20reported%20as%20a%20post",
-          "gone": true
         }
       ]
     },
     "30d": {
-      "from": "2026-11-03",
-      "to": "2026-12-02",
+      "from": "2026-11-04",
+      "to": "2026-12-03",
       "featuresAdded": 52,
       "casesAdded": 56,
       "areasTouched": 4,
@@ -3124,8 +2822,8 @@
       ]
     },
     "90d": {
-      "from": "2026-09-04",
-      "to": "2026-12-02",
+      "from": "2026-09-05",
+      "to": "2026-12-03",
       "featuresAdded": 135,
       "casesAdded": 141,
       "areasTouched": 5,
@@ -6109,7 +5807,7 @@
       "nonDeprecated": 268
     },
     {
-      "date": "2026-12-02",
+      "date": "2026-12-03",
       "features": 833,
       "cases": 1578,
       "specs": 119,
@@ -6129,7 +5827,7 @@
       "priorPercent": 78.0,
       "deltaPoints": 22.0,
       "priorDate": "2026-07-22",
-      "currentDate": "2026-12-02",
+      "currentDate": "2026-12-03",
       "testedDelta": 60,
       "untestedDelta": -59
     }
