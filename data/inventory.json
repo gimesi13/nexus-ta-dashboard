@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-03",
+  "generatedAt": "2026-12-04",
   "source": "source",
-  "features": 833,
-  "cases": 1578,
+  "features": 834,
+  "cases": 1579,
   "specs": 119,
   "areas": 17,
-  "featuresWithSteps": 833,
-  "steps": 4106,
+  "featuresWithSteps": 834,
+  "steps": 4109,
   "byType": {
-    "CRUD": 257,
-    "Validation": 229,
+    "CRUD": 259,
+    "Validation": 228,
     "Workflow": 159,
     "Query": 104,
     "Other": 69,
@@ -2430,7 +2430,7 @@
         },
         {
           "phase": "and",
-          "label": "Both copies stay, the cancelled group is CANCELED, and the other stays scheduled"
+          "label": "The custom text stays, the cancelled group is CANCELED, and the other stays scheduled"
         }
       ]
     },
@@ -2487,6 +2487,34 @@
         {
           "phase": "then",
           "label": "A schedule a few minutes ahead is stored"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
+      "name": "Communication without custom text is saved",
+      "type": "CRUD",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A communication that does not include custom text"
+        },
+        {
+          "phase": "when",
+          "label": "The communication is saved"
+        },
+        {
+          "phase": "then",
+          "label": "The communication is stored without custom text"
         }
       ]
     },
@@ -2581,6 +2609,34 @@
     {
       "area": "Communication",
       "spec": "CommunicationCRUDTestSteps",
+      "name": "Update that clears the custom text is saved",
+      "type": "CRUD",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A saved communication that has custom text"
+        },
+        {
+          "phase": "when",
+          "label": "The custom text is cleared"
+        },
+        {
+          "phase": "then",
+          "label": "The communication is saved without custom text"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
       "name": "Updated communication keeps the new name, template, schedule, and copy",
       "type": "CRUD",
       "tags": [
@@ -2606,7 +2662,7 @@
         },
         {
           "phase": "and",
-          "label": "The quota group stays on the communication with the new copy"
+          "label": "The quota group stays on the communication with the new custom text"
         }
       ]
     },
@@ -2751,35 +2807,6 @@
         {
           "phase": "then",
           "label": "The past schedule is rejected"
-        }
-      ]
-    },
-    {
-      "area": "Communication",
-      "spec": "CommunicationValidationTestSteps",
-      "name": "Communication is rejected when a quota group has no copy",
-      "type": "Validation",
-      "tags": [
-        "COMMUNICATION",
-        "VALIDATION"
-      ],
-      "owner": "Gergely Gimesi",
-      "feature": "Communications - Validation",
-      "cases": 1,
-      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationValidationTestSteps.groovy",
-      "ignored": false,
-      "steps": [
-        {
-          "phase": "given",
-          "label": "A quota group has no copy"
-        },
-        {
-          "phase": "when",
-          "label": "The communication is saved"
-        },
-        {
-          "phase": "then",
-          "label": "The empty copy list is rejected"
         }
       ]
     },

@@ -1,26 +1,30 @@
 {
-  "generatedAt": "2026-12-03T02:38Z",
+  "generatedAt": "2026-12-04T03:12Z",
   "methodology": "Feature additions are first appearances of Spock `def \"…\"()` methods in git history under src/test (*TestSteps.groovy). Case counts and types come from the current inventory join. Coverage deltas use an append-only snapshot series written each time this generator runs.",
   "since": "2026-01-01",
   "defaultWindow": "90d",
   "windows": {
     "7d": {
-      "from": "2026-11-27",
-      "to": "2026-12-03",
-      "featuresAdded": 30,
-      "casesAdded": 34,
-      "areasTouched": 2,
-      "ticketsTouched": 3,
+      "from": "2026-11-28",
+      "to": "2026-12-04",
+      "featuresAdded": 24,
+      "casesAdded": 28,
+      "areasTouched": 3,
+      "ticketsTouched": 4,
       "byType": {
-        "CRUD": 4,
+        "CRUD": 5,
         "Validation": 6,
         "Workflow": 4,
-        "Other": 16
+        "Other": 9
       },
       "byArea": [
         {
           "area": "Tracker",
-          "featuresAdded": 28
+          "featuresAdded": 20
+        },
+        {
+          "area": "Communication",
+          "featuresAdded": 2
         },
         {
           "area": "Segment",
@@ -30,8 +34,8 @@
       "tickets": [
         {
           "key": "NXS-14300",
-          "featuresAdded": 25,
-          "casesAdded": 29,
+          "featuresAdded": 17,
+          "casesAdded": 21,
           "latestDate": "2026-12-01"
         },
         {
@@ -45,9 +49,55 @@
           "featuresAdded": 2,
           "casesAdded": 2,
           "latestDate": "2026-11-30"
+        },
+        {
+          "key": "NXS-14637",
+          "featuresAdded": 2,
+          "casesAdded": 2,
+          "latestDate": "2026-12-03"
         }
       ],
       "additions": [
+        {
+          "name": "Update that clears the custom text is saved",
+          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+          "date": "2026-12-03",
+          "author": "Gergely Gimesi",
+          "subject": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+          "commit": "82b9502252",
+          "tickets": [
+            "NXS-14637"
+          ],
+          "area": "Communication",
+          "spec": "CommunicationCRUDTestSteps",
+          "type": "CRUD",
+          "cases": 1,
+          "tags": [
+            "COMMUNICATION"
+          ],
+          "ignored": false,
+          "inventoryHref": "inventory.html?q=Update%20that%20clears%20the%20custom%20text%20is%20saved"
+        },
+        {
+          "name": "Communication without custom text is saved",
+          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+          "date": "2026-12-03",
+          "author": "Gergely Gimesi",
+          "subject": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+          "commit": "82b9502252",
+          "tickets": [
+            "NXS-14637"
+          ],
+          "area": "Communication",
+          "spec": "CommunicationCRUDTestSteps",
+          "type": "CRUD",
+          "cases": 1,
+          "tags": [
+            "COMMUNICATION"
+          ],
+          "ignored": false,
+          "inventoryHref": "inventory.html?q=Communication%20without%20custom%20text%20is%20saved"
+        },
         {
           "name": "Closed destination wave is not eligible and a propagation that includes it is rejected",
           "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
@@ -517,166 +567,18 @@
           ],
           "ignored": false,
           "inventoryHref": "inventory.html?q=Default%20origin%20audience%20rejects%20segment%20groups%20with%20their%20own%20totals%20and%20refills%20every%20group%20when%20the%20audience%20total%20changes"
-        },
-        {
-          "name": "Tracker quote lists every wave as a propagation destination",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-27",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "commit": "e1654815b2",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Tracker%20quote%20lists%20every%20wave%20as%20a%20propagation%20destination",
-          "gone": true
-        },
-        {
-          "name": "Propagation without any destination wave is rejected",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-27",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "commit": "e1654815b2",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Propagation%20without%20any%20destination%20wave%20is%20rejected",
-          "gone": true
-        },
-        {
-          "name": "Propagation to a project outside the tracker waves is rejected",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-27",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "commit": "e1654815b2",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Propagation%20to%20a%20project%20outside%20the%20tracker%20waves%20is%20rejected",
-          "gone": true
-        },
-        {
-          "name": "Propagation of an audience that is not in the source wave is rejected",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-27",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "commit": "e1654815b2",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Propagation%20of%20an%20audience%20that%20is%20not%20in%20the%20source%20wave%20is%20rejected",
-          "gone": true
-        },
-        {
-          "name": "Preview marks the existing audience as an update in every destination wave",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-27",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "commit": "e1654815b2",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationWorkflowTestSteps",
-          "type": "CRUD",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "D365"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Preview%20marks%20the%20existing%20audience%20as%20an%20update%20in%20every%20destination%20wave"
-        },
-        {
-          "name": "Existing audience configuration is propagated to every destination wave",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-27",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "commit": "e1654815b2",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Existing%20audience%20configuration%20is%20propagated%20to%20every%20destination%20wave",
-          "gone": true
-        },
-        {
-          "name": "Audience added to the source wave later is created in every destination wave",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-27",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "commit": "e1654815b2",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Audience%20added%20to%20the%20source%20wave%20later%20is%20created%20in%20every%20destination%20wave",
-          "gone": true
-        },
-        {
-          "name": "Audience added later is skipped when creating missing audiences is not allowed",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-27",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: tracker wave audience propagation regression tests",
-          "commit": "e1654815b2",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Audience%20added%20later%20is%20skipped%20when%20creating%20missing%20audiences%20is%20not%20allowed",
-          "gone": true
         }
       ]
     },
     "14d": {
-      "from": "2026-11-20",
-      "to": "2026-12-03",
-      "featuresAdded": 42,
-      "casesAdded": 46,
-      "areasTouched": 2,
-      "ticketsTouched": 5,
+      "from": "2026-11-21",
+      "to": "2026-12-04",
+      "featuresAdded": 44,
+      "casesAdded": 48,
+      "areasTouched": 3,
+      "ticketsTouched": 6,
       "byType": {
-        "CRUD": 5,
+        "CRUD": 7,
         "Validation": 6,
         "Workflow": 15,
         "Other": 16
@@ -689,6 +591,10 @@
         {
           "area": "Segment",
           "featuresAdded": 14
+        },
+        {
+          "area": "Communication",
+          "featuresAdded": 2
         }
       ],
       "tickets": [
@@ -721,9 +627,55 @@
           "featuresAdded": 2,
           "casesAdded": 2,
           "latestDate": "2026-11-30"
+        },
+        {
+          "key": "NXS-14637",
+          "featuresAdded": 2,
+          "casesAdded": 2,
+          "latestDate": "2026-12-03"
         }
       ],
       "additions": [
+        {
+          "name": "Update that clears the custom text is saved",
+          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+          "date": "2026-12-03",
+          "author": "Gergely Gimesi",
+          "subject": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+          "commit": "82b9502252",
+          "tickets": [
+            "NXS-14637"
+          ],
+          "area": "Communication",
+          "spec": "CommunicationCRUDTestSteps",
+          "type": "CRUD",
+          "cases": 1,
+          "tags": [
+            "COMMUNICATION"
+          ],
+          "ignored": false,
+          "inventoryHref": "inventory.html?q=Update%20that%20clears%20the%20custom%20text%20is%20saved"
+        },
+        {
+          "name": "Communication without custom text is saved",
+          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+          "date": "2026-12-03",
+          "author": "Gergely Gimesi",
+          "subject": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+          "commit": "82b9502252",
+          "tickets": [
+            "NXS-14637"
+          ],
+          "area": "Communication",
+          "spec": "CommunicationCRUDTestSteps",
+          "type": "CRUD",
+          "cases": 1,
+          "tags": [
+            "COMMUNICATION"
+          ],
+          "ignored": false,
+          "inventoryHref": "inventory.html?q=Communication%20without%20custom%20text%20is%20saved"
+        },
         {
           "name": "Closed destination wave is not eligible and a propagation that includes it is rejected",
           "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
@@ -1637,14 +1589,14 @@
       ]
     },
     "30d": {
-      "from": "2026-11-04",
-      "to": "2026-12-03",
-      "featuresAdded": 52,
-      "casesAdded": 56,
+      "from": "2026-11-05",
+      "to": "2026-12-04",
+      "featuresAdded": 54,
+      "casesAdded": 58,
       "areasTouched": 4,
-      "ticketsTouched": 8,
+      "ticketsTouched": 9,
       "byType": {
-        "CRUD": 5,
+        "CRUD": 7,
         "Validation": 9,
         "Workflow": 15,
         "Query": 1,
@@ -1660,12 +1612,12 @@
           "featuresAdded": 14
         },
         {
-          "area": "unknown",
+          "area": "Communication",
           "featuresAdded": 6
         },
         {
-          "area": "Communication",
-          "featuresAdded": 4
+          "area": "unknown",
+          "featuresAdded": 6
         }
       ],
       "tickets": [
@@ -1712,6 +1664,12 @@
           "latestDate": "2026-11-30"
         },
         {
+          "key": "NXS-14637",
+          "featuresAdded": 2,
+          "casesAdded": 2,
+          "latestDate": "2026-12-03"
+        },
+        {
           "key": "NXS-14454",
           "featuresAdded": 1,
           "casesAdded": 1,
@@ -1719,6 +1677,46 @@
         }
       ],
       "additions": [
+        {
+          "name": "Update that clears the custom text is saved",
+          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+          "date": "2026-12-03",
+          "author": "Gergely Gimesi",
+          "subject": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+          "commit": "82b9502252",
+          "tickets": [
+            "NXS-14637"
+          ],
+          "area": "Communication",
+          "spec": "CommunicationCRUDTestSteps",
+          "type": "CRUD",
+          "cases": 1,
+          "tags": [
+            "COMMUNICATION"
+          ],
+          "ignored": false,
+          "inventoryHref": "inventory.html?q=Update%20that%20clears%20the%20custom%20text%20is%20saved"
+        },
+        {
+          "name": "Communication without custom text is saved",
+          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+          "date": "2026-12-03",
+          "author": "Gergely Gimesi",
+          "subject": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+          "commit": "82b9502252",
+          "tickets": [
+            "NXS-14637"
+          ],
+          "area": "Communication",
+          "spec": "CommunicationCRUDTestSteps",
+          "type": "CRUD",
+          "cases": 1,
+          "tags": [
+            "COMMUNICATION"
+          ],
+          "ignored": false,
+          "inventoryHref": "inventory.html?q=Communication%20without%20custom%20text%20is%20saved"
+        },
         {
           "name": "Closed destination wave is not eligible and a propagation that includes it is rejected",
           "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
@@ -2822,18 +2820,18 @@
       ]
     },
     "90d": {
-      "from": "2026-09-05",
-      "to": "2026-12-03",
-      "featuresAdded": 135,
-      "casesAdded": 141,
+      "from": "2026-09-06",
+      "to": "2026-12-04",
+      "featuresAdded": 137,
+      "casesAdded": 143,
       "areasTouched": 5,
-      "ticketsTouched": 13,
+      "ticketsTouched": 14,
       "byType": {
-        "CRUD": 10,
-        "Validation": 29,
+        "CRUD": 12,
+        "Validation": 28,
         "Workflow": 23,
         "Query": 2,
-        "Other": 71
+        "Other": 72
       },
       "byArea": [
         {
@@ -2841,12 +2839,12 @@
           "featuresAdded": 61
         },
         {
-          "area": "Tracker",
+          "area": "Communication",
           "featuresAdded": 28
         },
         {
-          "area": "Communication",
-          "featuresAdded": 26
+          "area": "Tracker",
+          "featuresAdded": 28
         },
         {
           "area": "Segment",
@@ -2925,6 +2923,12 @@
           "latestDate": "2026-11-30"
         },
         {
+          "key": "NXS-14637",
+          "featuresAdded": 2,
+          "casesAdded": 2,
+          "latestDate": "2026-12-03"
+        },
+        {
           "key": "NXS-13943",
           "featuresAdded": 1,
           "casesAdded": 1,
@@ -2938,6 +2942,46 @@
         }
       ],
       "additions": [
+        {
+          "name": "Update that clears the custom text is saved",
+          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+          "date": "2026-12-03",
+          "author": "Gergely Gimesi",
+          "subject": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+          "commit": "82b9502252",
+          "tickets": [
+            "NXS-14637"
+          ],
+          "area": "Communication",
+          "spec": "CommunicationCRUDTestSteps",
+          "type": "CRUD",
+          "cases": 1,
+          "tags": [
+            "COMMUNICATION"
+          ],
+          "ignored": false,
+          "inventoryHref": "inventory.html?q=Update%20that%20clears%20the%20custom%20text%20is%20saved"
+        },
+        {
+          "name": "Communication without custom text is saved",
+          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+          "date": "2026-12-03",
+          "author": "Gergely Gimesi",
+          "subject": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+          "commit": "82b9502252",
+          "tickets": [
+            "NXS-14637"
+          ],
+          "area": "Communication",
+          "spec": "CommunicationCRUDTestSteps",
+          "type": "CRUD",
+          "cases": 1,
+          "tags": [
+            "COMMUNICATION"
+          ],
+          "ignored": false,
+          "inventoryHref": "inventory.html?q=Communication%20without%20custom%20text%20is%20saved"
+        },
         {
           "name": "Closed destination wave is not eligible and a propagation that includes it is rejected",
           "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
@@ -4405,15 +4449,12 @@
             "NXS-14188"
           ],
           "area": "Communication",
-          "spec": "CommunicationValidationTestSteps",
-          "type": "Validation",
+          "type": "Other",
           "cases": 1,
-          "tags": [
-            "COMMUNICATION",
-            "VALIDATION"
-          ],
+          "tags": [],
           "ignored": false,
-          "inventoryHref": "inventory.html?q=Communication%20is%20rejected%20when%20a%20quota%20group%20has%20no%20copy"
+          "inventoryHref": "inventory.html?q=Communication%20is%20rejected%20when%20a%20quota%20group%20has%20no%20copy",
+          "gone": true
         },
         {
           "name": "Clearing the cancel flag restores the quota group",
@@ -5779,8 +5820,8 @@
     },
     {
       "weekStart": "2026-11-30",
-      "featuresAdded": 22,
-      "casesAdded": 26
+      "featuresAdded": 24,
+      "casesAdded": 28
     }
   ],
   "snapshots": [
@@ -5807,9 +5848,9 @@
       "nonDeprecated": 268
     },
     {
-      "date": "2026-12-03",
-      "features": 833,
-      "cases": 1578,
+      "date": "2026-12-04",
+      "features": 834,
+      "cases": 1579,
       "specs": 119,
       "areas": 17,
       "coveragePercent": 100.0,
@@ -5827,14 +5868,14 @@
       "priorPercent": 78.0,
       "deltaPoints": 22.0,
       "priorDate": "2026-07-22",
-      "currentDate": "2026-12-03",
+      "currentDate": "2026-12-04",
       "testedDelta": 60,
       "untestedDelta": -59
     }
   },
   "inventory": {
-    "features": 833,
-    "cases": 1578,
+    "features": 834,
+    "cases": 1579,
     "specs": 119,
     "areas": 17
   }

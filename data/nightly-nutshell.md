@@ -1,8 +1,10 @@
-**110 new failures, all one root cause: the shared test-data bootstrap could not generate project IDs, aborting every spec's setup**
+**2 new failures in Project**
 
-_Likely cause: the shared test-data seeding step failed ("Could not find generated test project ids" in setupSpec) - a harness/data bootstrap break, not a product regression; no author blamed._
+_Likely cause: VCS changes present but none map onto the failing packages — likely test/data, correlate manually._
 
-- All 110 new failures are the same `initializationError` in `TestDataLoader.loadTestCases`, thrown in `setupSpec` before any scenario ran
-- Failures span every area uniformly and fixture-free specs still passed - no infra (timeouts/502/504) or assertion failures
+- 2× NOT_FOUND / missing data — getProjectCore.projectId must be greater than or equal to 1
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) - [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9728537)
+⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
+- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9734916)

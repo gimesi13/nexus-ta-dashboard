@@ -1,75 +1,324 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T02:38Z",
+  "generatedAt": "2026-12-04T03:12Z",
   "build": {
-    "number": "3.0.2782",
-    "buildId": "9728537",
+    "number": "3.0.2783",
+    "buildId": "9734916",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9728537",
-    "durationSec": 439.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9734916",
+    "durationSec": 2470.0
   },
   "summary": {
-    "tests": 168,
-    "passed": 57,
-    "failures": 111,
+    "tests": 1558,
+    "passed": 1470,
+    "failures": 9,
     "errors": 0,
     "skipped": 0,
-    "muted": 0,
-    "newFailed": 110,
-    "passRate": 33.9,
-    "timeSec": 439.0
+    "muted": 79,
+    "newFailed": 2,
+    "passRate": 99.4,
+    "timeSec": 2470.0
   },
   "prior": {
-    "buildId": "9728424",
-    "number": "3.0.2781",
+    "buildId": "9728537",
+    "number": "3.0.2782",
     "status": "FAILURE",
-    "statusText": "Tests failed: 13 (3 new), passed: 1468, muted: 76",
-    "startDate": "20261202T023014+0000",
-    "durationSec": 2451.0,
-    "failed": 13,
-    "passed": 1468,
-    "newFailed": 3
+    "statusText": "Tests failed: 111 (110 new), passed: 57",
+    "startDate": "20261203T023029+0000",
+    "durationSec": 439.0,
+    "failed": 111,
+    "passed": 57,
+    "newFailed": 110
   },
-  "changes": [],
+  "changes": [
+    {
+      "version": "82b950225219",
+      "username": "gergely.gimesi",
+      "comment": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+      "files": [
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/CommunicationHelper.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationRuleValidationTestSteps.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationValidationTestSteps.groovy"
+      ],
+      "areas": [
+        "Communication"
+      ]
+    }
+  ],
   "qaDeployChanges": [
     {
+      "service": "CommunicationRestJ21",
+      "version": "aa350269fc22",
+      "username": "norbert.farkas",
+      "comment": "Merge pull request #5818 from dynata/NXS-14642_remove_strict_validation",
+      "files": [],
+      "deployedAt": "20261203T170705+0000"
+    },
+    {
+      "service": "CommunicationRestJ21",
+      "version": "4bf623822144",
+      "username": "norbert.farkas",
+      "comment": "[NXS-14642] Remove strict validation",
+      "files": [
+        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/model/projectCommunication/CommunicationCreateRequest.java",
+        "project/CommunicationRest/src/main/java/com/surveysampling/rest/communication/u1/model/projectCommunication/CommunicationUpdateRequest.java"
+      ],
+      "deployedAt": "20261203T170705+0000"
+    },
+    {
       "service": "NexusApiJ21",
-      "version": "b5a4d04979f5",
-      "username": "andras.banszki",
-      "comment": "[NXS-14571] remove content from QuotaGroupCommunicationUpdateRequest- bump version",
+      "version": "a3deeee5b6bf",
+      "username": "81168944+mohacsiadam",
+      "comment": "Merge pull request #726 from dynata/NA-2088",
+      "files": [],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "79fd6f3210fc",
+      "username": "norbert.farkas",
+      "comment": "[NXS-14629] String response body",
+      "files": [
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/UCommunicationsImplTest.groovy"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "0fd01dcc990d",
+      "username": "norbert.farkas",
+      "comment": "Merge pull request #5816 from dynata/NXS-14641_remove_strict_validation",
+      "files": [],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "a101157dcb93",
+      "username": "norbert.farkas",
+      "comment": "[NXS-14640] Remove strict validation",
       "files": [
         "gateway/unifiedApi/NexusApi/build.gradle"
       ],
-      "deployedAt": "20261202T104728+0000"
+      "deployedAt": "20261203T170151+0000"
     },
     {
       "service": "NexusApiJ21",
-      "version": "0a4f3e3bea25",
+      "version": "417c548d2d69",
       "username": "norbert.farkas",
-      "comment": "Merge pull request #5809 from dynata/NXS-14623-NexusApi",
-      "files": [],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "c787c66a79b7",
-      "username": "gabor.fial",
-      "comment": "Prod issue fix SnapshotQuotaGroups indexes",
+      "comment": "[NXS-14629] String response body",
       "files": [
-        "gateway/unifiedApi/NexusApi/mongo_scripts/createMongoIndexex.txt"
+        "gateway/unifiedApi/NexusApi/src/integTest/groovy/com/dynata/rest/gateway/nexusapi/rest/api/u1/nexus/project/acceptance/UCommunicationsApiAcceptanceTest.groovy",
+        "gateway/unifiedApi/NexusApi/src/integTest/groovy/com/dynata/rest/gateway/nexusapi/rest/api/u1/nexus/project/acceptance/clients/UCommunicationsApiFeignClient.java",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/model/CommunicationCreatedResponse.java",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/UCommunicationsApi.java",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/UCommunicationsImpl.java"
       ],
-      "deployedAt": "20261202T095934+0000"
+      "deployedAt": "20261203T170151+0000"
     },
     {
       "service": "NexusApiJ21",
+      "version": "449ef49b0242",
+      "username": "zoltan.redai",
+      "comment": "[AE-8246]decomm dkjs-automated-sourcing",
+      "files": [
+        "dkjs-automated-sourcing-jobs/cloud-formation.template.yml",
+        "dkjs-automated-sourcing-jobs/group_vars/all.yml",
+        "dkjs-automated-sourcing-jobs/group_vars/dev.yml",
+        "dkjs-automated-sourcing-jobs/group_vars/production.yml",
+        "dkjs-automated-sourcing-jobs/group_vars/qa.yml",
+        "dkjs-automated-sourcing-jobs/inventory.ini"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "754a4976fbf7",
+      "username": "tamas.zsoldos",
+      "comment": "DQI-4788 - PG Data - Changing dev FAI role",
+      "files": [
+        "publisherguard-data/group_vars/dev.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "2d761c12d8cd",
+      "username": "zsolt.remenyik",
+      "comment": "Added large instanceType to OpenSearchDomain settings.",
+      "files": [
+        "st-parameter-service/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "fbd27b84b3fd",
+      "username": "bradley.clawson",
+      "comment": "Merge branch 'master' of https://github.com/dynata/deployment-inventory",
+      "files": [],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "ea0a9bdb25b1",
+      "username": "bradley.clawson",
+      "comment": "DQI-4726 updating UnhealthyThresholdCount",
+      "files": [
+        "publisher-guard-api/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "15525fbe6029",
+      "username": "erik.paulsen",
+      "comment": "Add missing certificate arn",
+      "files": [
+        "gtr-respondent-data-writer/group_vars/dev.yml",
+        "gtr-respondent-data-writer/group_vars/production.yml",
+        "gtr-respondent-data-writer/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "cbc4b8899e21",
+      "username": "bradley.clawson",
+      "comment": "DQI-4726 updating health check period",
+      "files": [
+        "publisher-guard-api/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "0fc8d4b70aaa",
+      "username": "nathan.agus",
+      "comment": "FEAS-2741 Fix tmp folder",
+      "files": [
+        "tg-cloud-config-server/cloud-formation.template.yml",
+        "tg-cloud-config-server/group_vars/all.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "5275c2c81d46",
+      "username": "weiqun.wang",
+      "comment": "add cross_account role for dev",
+      "files": [
+        "ml-survey-guard-model/group_vars/dev.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "5d81b78ab20c",
+      "username": "gergo.hajnal",
+      "comment": "[ST-4304] remove st-project-export CFT",
+      "files": [
+        "st-project-export/cloud-formation.template.yml",
+        "st-project-export/group_vars/all.yml",
+        "st-project-export/group_vars/dev.yml",
+        "st-project-export/group_vars/prod.yml",
+        "st-project-export/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "c892bff2737f",
+      "username": "nathan.agus",
+      "comment": "FEAS-2741 Disable otel",
+      "files": [
+        "tg-cloud-config-server/group_vars/all.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "d18330957261",
+      "username": "tamas.zsoldos",
+      "comment": "DQI-4788 - Charon - Removing unused Sagemaker policy",
+      "files": [
+        "charon/cloud-formation.template.yml",
+        "charon/group_vars/dev.yml",
+        "charon/group_vars/production.yml",
+        "charon/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "d5cd1983dad7",
+      "username": "tamas.zsoldos",
+      "comment": "DQI-4788 - PG Data - Adding FAI model settings (#718)",
+      "files": [
+        "publisherguard-data/cloud-formation.template.yml",
+        "publisherguard-data/group_vars/dev.yml",
+        "publisherguard-data/group_vars/production.yml",
+        "publisherguard-data/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "98a741d8e138",
+      "username": "adamlaszlo.mohacsi",
+      "comment": "[NA-2088] - AMS - Complete DEV and QA environment setup",
+      "files": [
+        "ams/cloud-formation.template.yml",
+        "ams/group_vars/dev.yml",
+        "ams/group_vars/production.yml",
+        "ams/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "1dafcf82e852",
+      "username": "81168944+mohacsiadam",
+      "comment": "Change AWS VPC ID in production.yml",
+      "files": [
+        "ams/group_vars/production.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "ccbe031afeee",
+      "username": "adamlaszlo.mohacsi",
+      "comment": "[NA-2088] - AMS - Complete DEV and QA environment setup",
+      "files": [
+        "ams/group_vars/dev.yml",
+        "ams/group_vars/production.yml",
+        "ams/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261203T170151+0000"
+    },
+    {
+      "service": "DKExportRest",
+      "version": "c1d99002c64c",
+      "username": "40339600+tamasroma",
+      "comment": "[NXS-14612] MS - accept trailing slash on export downloadUrl (#5802)",
+      "files": [
+        "gateway/dk/DKExportRest/src/integTest/groovy/com/surveysampling/rest/gateway/export/u1/UnifiedProjectExportAcceptanceTest.groovy",
+        "gateway/dk/DKExportRest/src/integTest/groovy/com/surveysampling/rest/gateway/export/u1/testFeign/UnifiedProjectExportGateWayTestFeign.java",
+        "gateway/dk/DKExportRest/src/main/java/com/surveysampling/rest/gateway/export/u1/api/UnifiedProjectExportGateWay.java"
+      ],
+      "deployedAt": "20261203T150503+0000"
+    },
+    {
+      "service": "DKExportRest",
       "version": "c9c6f5b3b20c",
       "username": "erik.paulsen",
       "comment": "Merge pull request #724 from dynata/cursor/fix-elb-sg-groupname-3b62",
       "files": [],
-      "deployedAt": "20261202T095934+0000"
+      "deployedAt": "20261203T150503+0000"
     },
     {
-      "service": "NexusApiJ21",
+      "service": "DKExportRest",
       "version": "1fd0f3fbaf30",
       "username": "cursoragent",
       "comment": "FEAS-2565: fix(cfn): rename ElbSecurityGroup GroupName so replacement succeeds",
@@ -77,833 +326,274 @@
         "gtr-respondent-data-collector/cloud-formation.template.yml",
         "gtr-selection-es-service/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261202T095934+0000"
+      "deployedAt": "20261203T150503+0000"
     },
     {
-      "service": "NexusApiJ21",
+      "service": "DKExportRest",
       "version": "12e5409e9c5d",
       "username": "bradley.clawson",
       "comment": "DQI-4726: add Route53 alias for dq-publishercuration-api",
       "files": [
         "dq-publishercuration-api/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261202T095934+0000"
+      "deployedAt": "20261203T150503+0000"
     },
     {
-      "service": "NexusApiJ21",
+      "service": "DKExportRest",
       "version": "f3ced3569cd9",
       "username": "bradley.clawson",
       "comment": "Merge pull request #723 from dynata/DQI-4726-fix-healthcheck-template",
       "files": [],
-      "deployedAt": "20261202T095934+0000"
+      "deployedAt": "20261203T150503+0000"
     },
     {
-      "service": "NexusApiJ21",
+      "service": "DKExportRest",
       "version": "e533ba71a203",
       "username": "cursoragent",
       "comment": "DQI-4726: use health_check[0] in dq-publishercuration-api CFN template",
       "files": [
         "dq-publishercuration-api/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261202T095934+0000"
+      "deployedAt": "20261203T150503+0000"
     },
     {
-      "service": "NexusApiJ21",
+      "service": "DKExportRest",
       "version": "e144df6c08eb",
       "username": "bradley.clawson",
       "comment": "Merge pull request #722 from dynata/DQI-4828BlockingPublicPaths",
       "files": [],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "ec22c2427d3b",
-      "username": "bradley.clawson",
-      "comment": "DQI-4828 Passphrase API - Block probe paths on public ALB listener",
-      "files": [
-        "passphrase-api/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "089410153bb1",
-      "username": "gandriys",
-      "comment": "Merge pull request #721 from dynata/DN-4687-move-exclusion-rules-put-to-gateway-post",
-      "files": [],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "4dde49ee219f",
-      "username": "andrii.gorbatiuk",
-      "comment": "[DN-4687] Use POST for the exclusion rule route on the project-backend-plus API gateway",
-      "files": [
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "4062bda1bb9d",
-      "username": "david.nagy",
-      "comment": "[NXS-14623] EOS - MS - MMR - Error trying to restart fieldwork : ORD-211193-N6S6Y2",
-      "files": [
-        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/quotagroups/components/QGValidations.java",
-        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/quotaGroups/components/QGValidationsTest.groovy"
-      ],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "9dcb5e09f92b",
-      "username": "bradley.clawson",
-      "comment": "Merge pull request #719 from dynata/DQI-4726addingPublisherCurationApi",
-      "files": [],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "bba93357ceac",
-      "username": "gandriys",
-      "comment": "Merge pull request #720 from dynata/DN-4687-move-exclusion-rules-put-to-gateway",
-      "files": [],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "0788690d89dd",
-      "username": "andrii.gorbatiuk",
-      "comment": "[DN-4687] Expose PUT exclusionRules on the project-backend-plus API gateway",
-      "files": [
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "4db60b5438a2",
-      "username": "weiqun.wang",
-      "comment": "update DQ account AssumeRole for qa and prod",
-      "files": [
-        "ml-survey-guard-model/group_vars/production.yml",
-        "ml-survey-guard-model/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "c1b900f769cb",
-      "username": "bradley.clawson",
-      "comment": "DQI-4726 adding publishercuration-api",
-      "files": [
-        "dq-publishercuration-api/cloud-formation.template.yml",
-        "dq-publishercuration-api/group_vars/all.yml",
-        "dq-publishercuration-api/group_vars/dev.yml",
-        "dq-publishercuration-api/group_vars/production.yml",
-        "dq-publishercuration-api/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "c428959db3b4",
-      "username": "zoltan.redai",
-      "comment": "[AE-8224] decomm sitecore-reward-service",
-      "files": [
-        "sitecore-reward-service/cloud-formation.template.yml",
-        "sitecore-reward-service/group_vars/all.yml",
-        "sitecore-reward-service/group_vars/dev.yml",
-        "sitecore-reward-service/group_vars/production.yml",
-        "sitecore-reward-service/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261202T095934+0000"
-    },
-    {
-      "service": "DemandApi",
-      "version": "c95cbc2a8e8a",
-      "username": "160534729+szabovirag",
-      "comment": "[PAC-947] DemandApi - block recreating quota groups that reached the CPI / segment structure update limit (#5808)",
-      "files": [
-        "gateway/unifiedApi/DemandApi/src/main/java/com/surveysampling/rest/demandapi/v1/service/ProjectHandler.java",
-        "gateway/unifiedApi/DemandApi/src/test/groovy/com/surveysampling/rest/demandapi/v1/service/ProjectHandlerTest.groovy"
-      ],
-      "deployedAt": "20261202T091816+0000"
-    },
-    {
-      "service": "DemandApi",
-      "version": "a44022113af9",
-      "username": "tamas.gyarmati",
-      "comment": "NXS-14622 - add new /lastVisitedSection endpoint to authorizer lambda",
-      "files": [
-        "project-backend-plus-api-gateway/authorizer/tests/test_route_coverage.py",
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261202T091816+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "ee7650252761",
-      "username": "bence.csepe",
-      "comment": "[NXS-14617] MS - NexusApiUI - fill CommunicationStatusCounts in field\u2026 (#5804)",
-      "files": [
-        "gateway/unifiedApi/NexusApiUI/README.md",
-        "gateway/unifiedApi/NexusApiUI/build.gradle",
-        "gateway/unifiedApi/NexusApiUI/src/main/java/com/dynata/rest/gateway/nexusuiapi/dependencies/nexusApi/NexusApi.java",
-        "gateway/unifiedApi/NexusApiUI/src/main/java/com/dynata/rest/gateway/nexusuiapi/u1/nexus/quotagroups/quotagroupid/UFieldworkController.java",
-        "gateway/unifiedApi/NexusApiUI/src/test/groovy/u1/nexus/quotagroups/UQuotaGroupFieldworkImplTest.groovy"
-      ],
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "a342f2602ddc",
-      "username": "erik.paulsen",
-      "comment": "Merge pull request #713 from dynata/FEAS-2565_remove_http_listeners",
-      "files": [],
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "7eaf127c8186",
-      "username": "tibor.olah",
-      "comment": "enable access logs in prod",
-      "files": [
-        "feasibility-trend-s3/group_vars/production.yml"
-      ],
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "d6af6212768c",
-      "username": "tamas.gyarmati",
-      "comment": "NXS-14614 - create nxs-ms-valkey cache",
-      "files": [
-        "nexus-ms-valkey/cloud-formation.template.yml",
-        "nexus-ms-valkey/group_vars/all.yml",
-        "nexus-ms-valkey/group_vars/dev.yml",
-        "nexus-ms-valkey/group_vars/production.yml",
-        "nexus-ms-valkey/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "aef5a2fc9994",
-      "username": "gergo.hajnal",
-      "comment": "(NovaAdminRest) reintroduce OTEL endpoint for HoneyComb to work",
-      "files": [
-        "dk-management-nova-admin-rest/group_vars/dev.yml",
-        "dk-management-nova-admin-rest/group_vars/production.yml",
-        "dk-management-nova-admin-rest/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "c1de7285a68a",
-      "username": "zsolt.remenyik",
-      "comment": "Increased OpenSearch InstanceCount in st-parameter-service cloud-formation.template.yml",
-      "files": [
-        "st-parameter-service/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "8d2403a89b47",
-      "username": "zsolt.remenyik",
-      "comment": "Merge pull request #686 from dynata/ST-4898-retire-cascades-rest",
-      "files": [],
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "4c9a50bd0893",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [traffic-control] delete temporary priority in dev, qa",
-      "files": [
-        "ae-traffic-control/group_vars/dev.yml",
-        "ae-traffic-control/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "7a341e68b967",
-      "username": "bresalio.nagy",
-      "comment": "[AE-7786] [traffic-control] fix listeners (with temporary priority in dev, qa)",
-      "files": [
-        "ae-traffic-control/cloud-formation.template.yml",
-        "ae-traffic-control/group_vars/all.yml",
-        "ae-traffic-control/group_vars/dev.yml",
-        "ae-traffic-control/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261202T090058+0000"
+      "deployedAt": "20261203T150503+0000"
     }
   ],
   "qaDeployServices": [
     {
+      "service": "CommunicationRestJ21",
+      "commits": 8,
+      "latestTicket": "",
+      "latestComment": "Merge pull request #5818 from dynata/NXS-14642_remove_strict_validation",
+      "deployedAt": "20261203T170705+0000"
+    },
+    {
       "service": "NexusApiJ21",
-      "commits": 19,
-      "latestTicket": "NXS-14571",
-      "latestComment": "[NXS-14571] remove content from QuotaGroupCommunicationUpdateRequest- bump versi",
-      "deployedAt": "20261202T104728+0000"
-    },
-    {
-      "service": "DemandApi",
-      "commits": 2,
+      "commits": 21,
       "latestTicket": "",
-      "latestComment": "[PAC-947] DemandApi - block recreating quota groups that reached the CPI / segme",
-      "deployedAt": "20261202T091816+0000"
+      "latestComment": "Merge pull request #726 from dynata/NA-2088",
+      "deployedAt": "20261203T170151+0000"
     },
     {
-      "service": "NexusApiUI",
-      "commits": 24,
-      "latestTicket": "NXS-14617",
-      "latestComment": "[NXS-14617] MS - NexusApiUI - fill CommunicationStatusCounts in field\u2026 (#5804)",
-      "deployedAt": "20261202T090058+0000"
-    },
-    {
-      "service": "ProjectRestJ16",
-      "commits": 4,
-      "latestTicket": "",
-      "latestComment": "[PAC-915] ProjectRest - some case in project reevaluateStatus don't effect on PR",
-      "deployedAt": "20261202T082431+0000"
+      "service": "DKExportRest",
+      "commits": 12,
+      "latestTicket": "NXS-14612",
+      "latestComment": "[NXS-14612] MS - accept trailing slash on export downloadUrl (#5802)",
+      "deployedAt": "20261203T150503+0000"
     }
   ],
   "clusters": [
     {
       "label": "other",
       "display": "other",
-      "count": 80,
-      "newCount": 80,
-      "sample": "java.lang.RuntimeException: Could not find generated test project ids.",
+      "count": 4,
+      "newCount": 0,
+      "sample": "",
       "why": "no dominant signature yet \u2014 open TeamCity details"
+    },
+    {
+      "label": "assert_fail",
+      "display": "assertion Condition not satisfied",
+      "count": 3,
+      "newCount": 0,
+      "sample": "",
+      "why": "Spock assertion failed (fixture or response shape)"
+    },
+    {
+      "label": "product_data_not_found",
+      "display": "NOT_FOUND / missing data",
+      "count": 2,
+      "newCount": 2,
+      "sample": "getProjectCore.projectId must be greater than or equal to 1",
+      "why": "missing DB row / EmptyResult / NOT_FOUND"
     }
   ],
   "failures": [
     {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupManagementQueryTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupManagementQueryTestSteps.setupSpec(AudienceGroupManagementQueryTestSteps.groovy:25)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupCRUDTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupCRUDTestSteps.setupSpec(AudienceGroupCRUDTestSteps.groovy:30)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupCRUDLifecycleTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupCRUDLifecycleTestSteps.setupSpec(AudienceGroupCRUDLifecycleTestSteps.groovy:26)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupE2EPhaseManagementWorkflowTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupE2EPhaseManagementWorkflowTestSteps.setupSpec(AudienceGroupE2EPhaseManagementWorkflowTestSteps.groovy:26)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupValidationsTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupValidationsTestSteps.setupSpec(AudienceGroupValidationsTestSteps.groovy:27)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupE2ECloneRestoreReorderTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupE2ECloneRestoreReorderTestSteps.setupSpec(AudienceGroupE2ECloneRestoreReorderTestSteps.groovy:30)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceTemplateValidationsTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceTemplateValidationsTestSteps.setupSpec(AudienceTemplateValidationsTestSteps.groovy:31)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps",
-      "newFailure": true,
-      "area": "Communication",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps.setupSpec(CommunicationRuleValidationTestSteps.groovy:25)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceTemplateE2ETestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceTemplateE2ETestSteps.setupSpec(AudienceTemplateE2ETestSteps.groovy:28)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTestSteps",
-      "newFailure": true,
-      "area": "Communication",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationValidationTestSteps.setupSpec(CommunicationValidationTestSteps.groovy:25)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceTemplateTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceTemplateTestSteps.setupSpec(AudienceTemplateTestSteps.groovy:33)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkEndToEndAdvancedTestSteps",
-      "newFailure": true,
-      "area": "Fieldwork",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkEndToEndAdvancedTestSteps.setupSpec(FieldworkEndToEndAdvancedTestSteps.groovy:30)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkSoftLaunchExclusionsTestSteps",
-      "newFailure": true,
-      "area": "Fieldwork",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkSoftLaunchExclusionsTestSteps.setupSpec(FieldworkSoftLaunchExclusionsTestSteps.groovy:31)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.BOS.SalesOrderTestSteps",
-      "newFailure": true,
-      "area": "BOS",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.BOS.SalesOrderTestSteps.setupSpec(SalesOrderTestSteps.groovy:27)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkWorkflowPartnerTestSteps",
-      "newFailure": true,
-      "area": "Fieldwork",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkWorkflowPartnerTestSteps.setupSpec(FieldworkWorkflowPartnerTestSteps.groovy:38)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PES.PesNotificationTestSteps",
-      "newFailure": true,
-      "area": "PES",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PES.PesNotificationTestSteps.setupSpec(PesNotificationTestSteps.groovy:45)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkWorkflowTestSteps",
-      "newFailure": true,
-      "area": "Fieldwork",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkWorkflowTestSteps.setupSpec(FieldworkWorkflowTestSteps.groovy:37)"
-    },
-    {
-      "name": "initializationError",
+      "name": "Saved communication is listed with its quota group and copy",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": true,
+      "newFailure": false,
+      "area": "Communication",
+      "cluster": "assert_fail",
+      "message": "Condition not satisfied:",
+      "detailsExcerpt": "Condition not satisfied: communicationId ==~ /[a-fA-F0-9]{24}/ | | | false { \"communicationId\" : \"6b12274592324ec417bf94f7\" } at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps.Saved communication is listed with its quota group and copy(CommunicationCRUDTestSteps.groovy:56) ------- Stdout: ------- 02:36:53 INFO : BaseContextAccess - Set active phase to P\u2026"
+    },
+    {
+      "name": "Communication without a schedule receives a near-future schedule",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps.setupSpec(CommunicationCRUDTestSteps.groovy:31)"
+      "message": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b122746\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b12274692324ec417bf94f8%22%0A%7D 400<html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html;charset=ISO-8859-1\"/> <title>Error 400 Suspicious Path Character</title> </head> <body> <h2>HTTP ERROR 400 Suspicious Path Character</h2> <table> \u2026"
     },
     {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Parameter.UniverseDefinitionTestSteps",
-      "newFailure": true,
-      "area": "Parameter",
+      "name": "Updated communication keeps the new name, template, schedule, and copy",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
+      "newFailure": false,
+      "area": "Communication",
       "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Parameter.UniverseDefinitionTestSteps.setupSpec(UniverseDefinitionTestSteps.groovy:28)"
+      "message": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b122746\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b12274692324ec417bf94f9%22%0A%7D Error: empty body 400 at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:23) at feign.InvocationContext.decodeError(InvocationContext.java:133) at feign.InvocationContext.proc\u2026"
     },
     {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkValidationTestSteps",
-      "newFailure": true,
-      "area": "Fieldwork",
+      "name": "Cancelling one quota group leaves the other quota group active",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
+      "newFailure": false,
+      "area": "Communication",
       "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Fieldwork.FieldworkValidationTestSteps.setupSpec(FieldworkValidationTestSteps.groovy:35)"
+      "message": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b12274d\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b12274d92324ec417bf94fa%22%0A%7D/quotaGroups/118922520/canceled Error: empty body 400 at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:23) at feign.InvocationContext.decodeError(InvocationContext.java:133) \u2026"
     },
     {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Lookup.QuotaGroupLookupValidationTestSteps",
-      "newFailure": true,
-      "area": "Lookup",
+      "name": "Clearing the cancel flag restores the quota group",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
+      "newFailure": false,
+      "area": "Communication",
       "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Lookup.QuotaGroupLookupValidationTestSteps.setupSpec(QuotaGroupLookupValidationTestSteps.groovy:30)"
+      "message": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b12274d\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b12274d92324ec417bf94fc%22%0A%7D/quotaGroups/118922520/canceled Error: empty body 400 at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:23) at feign.InvocationContext.decodeError(InvocationContext.java:133) \u2026"
     },
     {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventConfigurationTestSteps",
-      "newFailure": true,
-      "area": "PartnerEvent",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventConfigurationTestSteps.setupSpec(PartnerEventConfigurationTestSteps.groovy:28)"
+      "name": "Cancel is rejected for a quota group that is not on the communication",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps",
+      "newFailure": false,
+      "area": "Communication",
+      "cluster": "assert_fail",
+      "message": "Condition not satisfied:",
+      "detailsExcerpt": "Condition not satisfied: exception.message.contains(\"Communication not found\") | | | | | false | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b1227a392324ec417bf94fe%22%0A%7D/quotaGroups/2147483001/canceled Error: empty body 400 java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/\u2026"
     },
     {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Lookup.QuotaGroupLookupTestSteps",
-      "newFailure": true,
-      "area": "Lookup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Lookup.QuotaGroupLookupTestSteps.setupSpec(QuotaGroupLookupTestSteps.groovy:33)"
+      "name": "Update is rejected when the new schedule is in the past",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps",
+      "newFailure": false,
+      "area": "Communication",
+      "cluster": "assert_fail",
+      "message": "Condition not satisfied:",
+      "detailsExcerpt": "Condition not satisfied: exception.message.toLowerCase().contains(\"not editable after scheduled date\") | | | | | | | false | | https://microservices-qa.dynata.com/nexusapi/u1/nexus/projects/communications/%7b%0a%20%20%22communicationid%22%20%3a%20%226b1227a492324ec417bf94ff%22%0a%7d error: empty body 400 | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%\u2026"
     },
     {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Parameter.ParameterSearchCatalogTestSteps",
-      "newFailure": true,
-      "area": "Parameter",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Parameter.ParameterSearchCatalogTestSteps.setupSpec(ParameterSearchCatalogTestSteps.groovy:30)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventPriceControlWorkflowTestSteps",
-      "newFailure": true,
-      "area": "PartnerEvent",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventPriceControlWorkflowTestSteps.setupSpec(PartnerEventPriceControlWorkflowTestSteps.groovy:34)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Parameter.ParameterValidationTestSteps",
-      "newFailure": true,
-      "area": "Parameter",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Parameter.ParameterValidationTestSteps.setupSpec(ParameterValidationTestSteps.groovy:29)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventComprehensiveE2ETestSteps",
-      "newFailure": true,
-      "area": "PartnerEvent",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventComprehensiveE2ETestSteps.setupSpec(PartnerEventComprehensiveE2ETestSteps.groovy:30)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventTallyModeQuotaTestSteps",
-      "newFailure": true,
-      "area": "PartnerEvent",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventTallyModeQuotaTestSteps.setupSpec(PartnerEventTallyModeQuotaTestSteps.groovy:29)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventPriceControlEdgeCasesTestSteps",
-      "newFailure": true,
-      "area": "PartnerEvent",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventPriceControlEdgeCasesTestSteps.setupSpec(PartnerEventPriceControlEdgeCasesTestSteps.groovy:35)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventCRUDTestSteps",
-      "newFailure": true,
-      "area": "PartnerEvent",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventCRUDTestSteps.setupSpec(PartnerEventCRUDTestSteps.groovy:31)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventWorkflowTestSteps",
-      "newFailure": true,
-      "area": "PartnerEvent",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventWorkflowTestSteps.setupSpec(PartnerEventWorkflowTestSteps.groovy:34)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventPriceApprovalTestSteps",
-      "newFailure": true,
-      "area": "PartnerEvent",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.PartnerEvent.PartnerEventPriceApprovalTestSteps.setupSpec(PartnerEventPriceApprovalTestSteps.groovy:36)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ExclusionRulesTestSteps",
-      "newFailure": true,
-      "area": "Project",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ExclusionRulesTestSteps.setupSpec(ExclusionRulesTestSteps.groovy:30)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.DedupeTestSteps",
-      "newFailure": true,
-      "area": "Project",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.DedupeTestSteps.setupSpec(DedupeTestSteps.groovy:25)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectDatesTestSteps",
-      "newFailure": true,
-      "area": "Project",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectDatesTestSteps.setupSpec(ProjectDatesTestSteps.groovy:26)"
-    },
-    {
-      "name": "initializationError",
+      "name": "Get project notes with invalid project ID: com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps.Get project notes with invalid project ID",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps",
       "newFailure": true,
       "area": "Project",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps.setupSpec(ProjectValidationTestSteps.groovy:27)"
+      "cluster": "product_data_not_found",
+      "message": "getProjectCore.projectId must be greater than or equal to 1",
+      "detailsExcerpt": "Condition not satisfied: exception.message.contains(\"NotFoundInDb\") || exception.message.contains(\"No match in the given collections\") | | | | | | | | | false | | | false | | | | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/-1/notes | | | | | | | | 400{ | | | | \"errors\" : [ { | | | | \"callChain\" : [ \"HTTP 400 GET http://dk-project-project-rest.nexus-ms-qa.dynata.com:8080/api/Pro\u2026"
     },
     {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectCRUDTestSteps",
+      "name": "Get project notes with invalid project ID: com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps.Get project notes with invalid project ID",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps",
       "newFailure": true,
       "area": "Project",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectCRUDTestSteps.setupSpec(ProjectCRUDTestSteps.groovy:35)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.ExternalQuotaWorkflowTestSteps",
-      "newFailure": true,
-      "area": "Quota",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.ExternalQuotaWorkflowTestSteps.setupSpec(ExternalQuotaWorkflowTestSteps.groovy:43)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectExclusionDedupeTestSteps",
-      "newFailure": true,
-      "area": "Project",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectExclusionDedupeTestSteps.setupSpec(ProjectExclusionDedupeTestSteps.groovy:25)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaProjectPhaseTestSteps",
-      "newFailure": true,
-      "area": "Quota",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaProjectPhaseTestSteps.setupSpec(SoldQuotaProjectPhaseTestSteps.groovy:29)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectNotesTestSteps",
-      "newFailure": true,
-      "area": "Project",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectNotesTestSteps.setupSpec(ProjectNotesTestSteps.groovy:25)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaValidationTestSteps",
-      "newFailure": true,
-      "area": "Quota",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaValidationTestSteps.setupSpec(SoldQuotaValidationTestSteps.groovy:34)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectWorkflowTestSteps",
-      "newFailure": true,
-      "area": "Project",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectWorkflowTestSteps.setupSpec(ProjectWorkflowTestSteps.groovy:46)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaWorkflowTestSteps",
-      "newFailure": true,
-      "area": "Quota",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaWorkflowTestSteps.setupSpec(SoldQuotaWorkflowTestSteps.groovy:31)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupBusinessRuleValidationTestSteps",
-      "newFailure": true,
-      "area": "QuotaGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupBusinessRuleValidationTestSteps.setupSpec(QuotaGroupBusinessRuleValidationTestSteps.groovy:32)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.ChangeOrderFlowTestSteps",
-      "newFailure": true,
-      "area": "QuotaGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.ChangeOrderFlowTestSteps.setupSpec(ChangeOrderFlowTestSteps.groovy:37)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupCommercialWorkflowTestSteps",
-      "newFailure": true,
-      "area": "QuotaGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupCommercialWorkflowTestSteps.setupSpec(QuotaGroupCommercialWorkflowTestSteps.groovy:35)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupCoreUpdateWorkflowTestSteps",
-      "newFailure": true,
-      "area": "QuotaGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupCoreUpdateWorkflowTestSteps.setupSpec(QuotaGroupCoreUpdateWorkflowTestSteps.groovy:29)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupDatesTestSteps",
-      "newFailure": true,
-      "area": "QuotaGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupDatesTestSteps.setupSpec(QuotaGroupDatesTestSteps.groovy:26)"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupE2ETestSteps",
-      "newFailure": true,
-      "area": "QuotaGroup",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: Could not find generated test project ids.",
-      "detailsExcerpt": "java.lang.RuntimeException: Could not find generated test project ids. at com.dynata.rest.gateway.nexusapi.rest.tests.config.loader.TestDataLoader.loadTestCases(TestDataLoader.java:39) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupE2ETestSteps.setupSpec(QuotaGroupE2ETestSteps.groovy:30)"
+      "cluster": "product_data_not_found",
+      "message": "getProjectCore.projectId must be greater than or equal to 1",
+      "detailsExcerpt": "Condition not satisfied: exception.message.contains(\"NotFoundInDb\") || exception.message.contains(\"No match in the given collections\") | | | | | | | | | false | | | false | | | | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/0/notes | | | | | | | | 400{ | | | | \"errors\" : [ { | | | | \"callChain\" : [ \"HTTP 400 GET http://dk-project-project-rest.nexus-ms-qa.dynata.com:8080/api/Proj\u2026"
     }
   ],
   "rulesNutshell": {
-    "headline": "110 new failures \u2014 mainly QuotaGroup, AudienceGroup",
-    "tone": "bad",
-    "severity": "high",
+    "headline": "2 new failures in Project",
+    "tone": "warn",
+    "severity": "low",
     "bullets": [
-      "80\u00d7 other \u2014 java.lang.RuntimeException: Could not find generated test project ids."
+      "2\u00d7 NOT_FOUND / missing data \u2014 getProjectCore.projectId must be greater than or equal to 1"
     ],
-    "investigation": "New fails: 80\u00d7 other (no dominant signature yet). Vs prior #3.0.2781: up 98 total fails.",
+    "investigation": "New fails: 2\u00d7 NOT_FOUND / missing data. Vs prior #3.0.2782: down 102 total fails.",
     "detail": {
-      "investigation": "110 of 111 unmuted failures are new since the prior build (#3.0.2781, 13 fails). Failure types (new-first): (1) 80\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (20), AudienceGroup (9), Project (9), PartnerEvent (8), Quota (6), SampleRules (6). 4 service(s) (49 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: AudienceGroup: initializationError [other]; AudienceGroup: initializationError [other]; AudienceGroup: initializationError [other]; AudienceGroup: initializationError [other].",
+      "investigation": "2 of 9 unmuted failures are new since the prior build (#3.0.2782, 111 fails). Failure types (new-first): (1) 2\u00d7 NOT_FOUND / missing data \u2014 missing DB row / EmptyResult / NOT_FOUND. Hot areas among new fails: Project (2). Build has VCS changes but none mapped cleanly onto failing step packages \u2014 correlate manually in TeamCity Changes. 3 service(s) (41 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Project: Get project notes with invalid project ID: com.dynata.rest.gateway.nexusapi.rest.tests.ste [NOT_FOUND / missing data]; Project: Get project notes with invalid project ID: com.dynata.rest.gateway.nexusapi.rest.tests.ste [NOT_FOUND / missing data].",
       "bullets": [
-        "80\u00d7 other \u2014 java.lang.RuntimeException: Could not find generated test project ids.",
-        "[QA deploy: NexusApiJ21] NXS-14571 (19 commits) \u2014 [NXS-14571] remove content from QuotaGroupCommunicationUpdateRequest- bump versi",
-        "[QA deploy: DemandApi]  (2 commits) \u2014 [PAC-947] DemandApi - block recreating quota groups that reached the CPI / segme",
-        "[QA deploy: NexusApiUI] NXS-14617 (24 commits) \u2014 [NXS-14617] MS - NexusApiUI - fill CommunicationStatusCounts in field\u2026 (#5804)",
-        "[QA deploy: ProjectRestJ16]  (4 commits) \u2014 [PAC-915] ProjectRest - some case in project reevaluateStatus don't effect on PR"
+        "2\u00d7 NOT_FOUND / missing data \u2014 getProjectCore.projectId must be greater than or equal to 1",
+        "NXS-14637: gergely.gimesi \u2014 [NXS-14637] MS - AutoTest - store communication copy on the communication",
+        "[QA deploy: CommunicationRestJ21]  (8 commits) \u2014 Merge pull request #5818 from dynata/NXS-14642_remove_strict_validation",
+        "[QA deploy: NexusApiJ21]  (21 commits) \u2014 Merge pull request #726 from dynata/NA-2088",
+        "[QA deploy: DKExportRest] NXS-14612 (12 commits) \u2014 [NXS-14612] MS - accept trailing slash on export downloadUrl (#5802)"
       ],
       "newFailureAreas": [
         {
-          "area": "QuotaGroup",
-          "newCount": 20
-        },
-        {
-          "area": "AudienceGroup",
-          "newCount": 9
-        },
-        {
           "area": "Project",
-          "newCount": 9
-        },
-        {
-          "area": "PartnerEvent",
-          "newCount": 8
-        },
-        {
-          "area": "Quota",
-          "newCount": 6
-        },
-        {
-          "area": "SampleRules",
-          "newCount": 6
-        },
-        {
-          "area": "Fieldwork",
-          "newCount": 5
-        },
-        {
-          "area": "Segment",
-          "newCount": 5
-        },
-        {
-          "area": "Communication",
-          "newCount": 3
-        },
-        {
-          "area": "Parameter",
-          "newCount": 3
+          "newCount": 2
         }
       ],
       "likelyCauses": []
     },
-    "suspectCommits": [],
+    "suspectCommits": [
+      {
+        "version": "82b950225219",
+        "username": "gergely.gimesi",
+        "comment": "[NXS-14637] MS - AutoTest - store communication copy on the communication",
+        "ticket": "NXS-14637",
+        "areas": []
+      }
+    ],
     "qaDeploySuspects": [
       {
+        "service": "CommunicationRestJ21",
+        "version": "aa350269fc22",
+        "username": "norbert.farkas",
+        "comment": "Merge pull request #5818 from dynata/NXS-14642_remove_strict_validation",
+        "ticket": "",
+        "deployedAt": "20261203T170705+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "CommunicationRestJ21",
+        "version": "4bf623822144",
+        "username": "norbert.farkas",
+        "comment": "[NXS-14642] Remove strict validation",
+        "ticket": "NXS-14642",
+        "deployedAt": "20261203T170705+0000",
+        "files": [
+          "CommunicationCreateRequest.java",
+          "CommunicationUpdateRequest.java"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
         "service": "NexusApiJ21",
-        "version": "b5a4d04979f5",
-        "username": "andras.banszki",
-        "comment": "[NXS-14571] remove content from QuotaGroupCommunicationUpdateRequest- bump version",
-        "ticket": "NXS-14571",
-        "deployedAt": "20261202T104728+0000",
+        "version": "a3deeee5b6bf",
+        "username": "81168944+mohacsiadam",
+        "comment": "Merge pull request #726 from dynata/NA-2088",
+        "ticket": "",
+        "deployedAt": "20261203T170151+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "79fd6f3210fc",
+        "username": "norbert.farkas",
+        "comment": "[NXS-14629] String response body",
+        "ticket": "NXS-14629",
+        "deployedAt": "20261203T170151+0000",
+        "files": [
+          "UCommunicationsImplTest.groovy"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "0fd01dcc990d",
+        "username": "norbert.farkas",
+        "comment": "Merge pull request #5816 from dynata/NXS-14641_remove_strict_validation",
+        "ticket": "",
+        "deployedAt": "20261203T170151+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "a101157dcb93",
+        "username": "norbert.farkas",
+        "comment": "[NXS-14640] Remove strict validation",
+        "ticket": "NXS-14640",
+        "deployedAt": "20261203T170151+0000",
         "files": [
           "build.gradle"
         ],
@@ -911,100 +601,56 @@
       },
       {
         "service": "NexusApiJ21",
-        "version": "0a4f3e3bea25",
+        "version": "417c548d2d69",
         "username": "norbert.farkas",
-        "comment": "Merge pull request #5809 from dynata/NXS-14623-NexusApi",
-        "ticket": "NXS-14623",
-        "deployedAt": "20261202T095934+0000",
-        "files": [],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "c787c66a79b7",
-        "username": "gabor.fial",
-        "comment": "Prod issue fix SnapshotQuotaGroups indexes",
-        "ticket": "",
-        "deployedAt": "20261202T095934+0000",
+        "comment": "[NXS-14629] String response body",
+        "ticket": "NXS-14629",
+        "deployedAt": "20261203T170151+0000",
         "files": [
-          "createMongoIndexex.txt"
+          "UCommunicationsApiAcceptanceTest.groovy",
+          "UCommunicationsApiFeignClient.java",
+          "CommunicationCreatedResponse.java",
+          "UCommunicationsApi.java",
+          "UCommunicationsImpl.java"
         ],
         "scope": "qa-deploy"
       },
       {
         "service": "NexusApiJ21",
-        "version": "c9c6f5b3b20c",
-        "username": "erik.paulsen",
-        "comment": "Merge pull request #724 from dynata/cursor/fix-elb-sg-groupname-3b62",
+        "version": "449ef49b0242",
+        "username": "zoltan.redai",
+        "comment": "[AE-8246]decomm dkjs-automated-sourcing",
         "ticket": "",
-        "deployedAt": "20261202T095934+0000",
-        "files": [],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "1fd0f3fbaf30",
-        "username": "cursoragent",
-        "comment": "FEAS-2565: fix(cfn): rename ElbSecurityGroup GroupName so replacement succeeds",
-        "ticket": "",
-        "deployedAt": "20261202T095934+0000",
+        "deployedAt": "20261203T170151+0000",
         "files": [
           "cloud-formation.template.yml",
-          "cloud-formation.template.yml"
+          "all.yml",
+          "dev.yml",
+          "production.yml",
+          "qa.yml",
+          "inventory.ini"
         ],
         "scope": "qa-deploy"
       },
       {
         "service": "NexusApiJ21",
-        "version": "12e5409e9c5d",
-        "username": "bradley.clawson",
-        "comment": "DQI-4726: add Route53 alias for dq-publishercuration-api",
+        "version": "754a4976fbf7",
+        "username": "tamas.zsoldos",
+        "comment": "DQI-4788 - PG Data - Changing dev FAI role",
         "ticket": "",
-        "deployedAt": "20261202T095934+0000",
+        "deployedAt": "20261203T170151+0000",
         "files": [
-          "cloud-formation.template.yml"
+          "dev.yml"
         ],
         "scope": "qa-deploy"
       },
       {
         "service": "NexusApiJ21",
-        "version": "f3ced3569cd9",
-        "username": "bradley.clawson",
-        "comment": "Merge pull request #723 from dynata/DQI-4726-fix-healthcheck-template",
+        "version": "2d761c12d8cd",
+        "username": "zsolt.remenyik",
+        "comment": "Added large instanceType to OpenSearchDomain settings.",
         "ticket": "",
-        "deployedAt": "20261202T095934+0000",
-        "files": [],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "e533ba71a203",
-        "username": "cursoragent",
-        "comment": "DQI-4726: use health_check[0] in dq-publishercuration-api CFN template",
-        "ticket": "",
-        "deployedAt": "20261202T095934+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "e144df6c08eb",
-        "username": "bradley.clawson",
-        "comment": "Merge pull request #722 from dynata/DQI-4828BlockingPublicPaths",
-        "ticket": "",
-        "deployedAt": "20261202T095934+0000",
-        "files": [],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "ec22c2427d3b",
-        "username": "bradley.clawson",
-        "comment": "DQI-4828 Passphrase API - Block probe paths on public ALB listener",
-        "ticket": "",
-        "deployedAt": "20261202T095934+0000",
+        "deployedAt": "20261203T170151+0000",
         "files": [
           "cloud-formation.template.yml"
         ],
@@ -1013,10 +659,14 @@
     ]
   },
   "contractDrift": {
-    "newCount": 0,
-    "baselineCount": 0,
-    "currentCount": 0,
-    "examples": []
+    "newCount": 3,
+    "baselineCount": 60,
+    "currentCount": 53,
+    "examples": [
+      "PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.",
+      "POST /u1/nexus/quotaGroups/search/ids 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/ids'.",
+      "POST /u1/nexus/quotaGroups/search/labels 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/labels'."
+    ]
   },
   "instructions": "Rewrite short + detail nutshell for humans. Focus on NEW failures: types, areas, and which changes touch the same packages. `changes` are THIS test module's own commits (cannot cause product failures). `qaDeployChanges` are backend/product commits deployed to QA in the window \u2014 a QA 500/DB/auth error can be a backend regression from one of these, so evaluate them against the failing endpoints/services before concluding 'infra' or 'not a code regression'. Never invent authors or root causes. Short = overview/Teams (no pass%/duration/build#). Detail = Nightly page (longer). Set source=llm when you rewrite. SCALE LENGTH TO SEVERITY (rulesNutshell.severity): 'none' (green) => headline only, tone=ok, cause=none, causeText one short sentence, investigation='', bullets=[], detail.investigation='', detail.bullets=[]; do NOT manufacture narrative for a clean night. 'low' (a handful of new fails or infra-dominated) => causeText <=1 sentence, investigation <=1 sentence, bullets <=2, detail.investigation <=2 sentences, detail.bullets <=3. 'high' (a real cluster of new non-infra fails) => full write-up (detail.investigation ordered by importance, detail.bullets <=8). Never pad to hit a length. CONTRACT DRIFT (contractDrift.newCount>0) is a SEPARATE lane from test failures: mention it in ONE line even on a green night (endpoints whose response drifted from the OpenAPI contract), but keep it distinct from the test-failure cause; do not conflate the two."
 }
