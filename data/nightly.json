@@ -1807,23 +1807,22 @@
     "TrackerArtifactPropagationTestSteps::Project exclusion assignment links and unlinks matching audiences and skips missing rules and audiences": "passed"
   },
   "nutshell": {
-    "headline": "2 new failures in Project",
+    "headline": "2 new Project failures: invalid-project-ID notes test gets a 400 validation error instead of the expected NotFoundInDb",
     "tone": "warn",
     "severity": "low",
-    "cause": "mixed",
-    "causeText": "VCS changes present but none map onto the failing packages \u2014 likely test/data, correlate manually. NOTE: 3 service(s) were deployed to QA in this window (CommunicationRestJ21, NexusApiJ21, DKExportRest) and were not evaluated against the failing endpoints \u2014 a backend regression cannot be ruled out (a TA-module path match is not proof of a product cause).",
-    "investigation": "New fails: 2\u00d7 NOT_FOUND / missing data. Vs prior #3.0.2782: down 102 total fails.",
+    "cause": "test",
+    "causeText": "Both new fails are the same test (Project 'Get project notes with invalid project ID', ids -1 and 0): the API returns HTTP 400 'getProjectCore.projectId must be greater than or equal to 1' while the test asserts the error contains 'NotFoundInDb' \u2014 an assertion/data mismatch, not infra (no timeout/502/504), and no committed change maps to the Project notes endpoint so no developer is blamed.",
+    "investigation": "2 new non-infra fails, both the same invalid-project-ID notes test in Project; vs prior #3.0.2782 total fails down 102.",
     "bullets": [
-      "2\u00d7 NOT_FOUND / missing data \u2014 getProjectCore.projectId must be greater than or equal to 1"
+      "2\u00d7 Project 'Get project notes with invalid project ID' (ids -1, 0): API returns 400 'projectId must be greater than or equal to 1', test expects 'NotFoundInDb'",
+      "No committed change maps to the Project notes endpoint; deployed QA services (Communication/NexusApi/DKExport) are Communication/export-scoped"
     ],
     "detail": {
-      "investigation": "2 of 9 unmuted failures are new since the prior build (#3.0.2782, 111 fails). Failure types (new-first): (1) 2\u00d7 NOT_FOUND / missing data \u2014 missing DB row / EmptyResult / NOT_FOUND. Hot areas among new fails: Project (2). Build has VCS changes but none mapped cleanly onto failing step packages \u2014 correlate manually in TeamCity Changes. 3 service(s) (41 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Project: Get project notes with invalid project ID: com.dynata.rest.gateway.nexusapi.rest.tests.ste [NOT_FOUND / missing data]; Project: Get project notes with invalid project ID: com.dynata.rest.gateway.nexusapi.rest.tests.ste [NOT_FOUND / missing data].",
+      "investigation": "Both new failures are 'Get project notes with invalid project ID' in ProjectValidationTestSteps (projectId -1 and 0): GET /NexusApi/u1/nexus/projects/{-1|0}/notes returns HTTP 400 'getProjectCore.projectId must be greater than or equal to 1', but the test asserts the error contains 'NotFoundInDb' or 'No match in the given collections' \u2014 a bean-validation response vs. the expected not-found message, so this is a test/data assertion mismatch, not a QA infra timeout (no 502/504/SocketTimeout; callChain is a plain 400 from dk-project-project-rest). Neither this build's TA-module commit (NXS-14637, Communication only) nor the QA-deployed services (CommunicationRestJ21, NexusApiJ21, DKExportRest \u2014 all Communication/export scoped) map to the Project notes endpoint, so no developer is blamed.",
       "bullets": [
-        "2\u00d7 NOT_FOUND / missing data \u2014 getProjectCore.projectId must be greater than or equal to 1",
-        "NXS-14637: gergely.gimesi \u2014 [NXS-14637] MS - AutoTest - store communication copy on the communication",
-        "[QA deploy: CommunicationRestJ21]  (8 commits) \u2014 Merge pull request #5818 from dynata/NXS-14642_remove_strict_validation",
-        "[QA deploy: NexusApiJ21]  (21 commits) \u2014 Merge pull request #726 from dynata/NA-2088",
-        "[QA deploy: DKExportRest] NXS-14612 (12 commits) \u2014 [NXS-14612] MS - accept trailing slash on export downloadUrl (#5802)"
+        "2\u00d7 Project 'Get project notes with invalid project ID' (ids -1, 0): API returns 400 'projectId must be greater than or equal to 1', test asserts 'NotFoundInDb'/'No match in the given collections'",
+        "Not infra: callChain is a plain HTTP 400 from dk-project-project-rest, no timeout/502/504; no committed change (TA NXS-14637 or QA deploys) maps to the Project notes endpoint",
+        "Separate lane \u2014 contract drift: 3 new endpoints return undefined 500s vs OpenAPI (PATCH .../endlinkSecurity, POST /quotaGroups/search/ids, POST /quotaGroups/search/labels)"
       ],
       "newFailureAreas": [
         {
@@ -2017,7 +2016,7 @@
         "deployedAt": "20261203T150503+0000"
       }
     ],
-    "source": "investigator",
+    "source": "llm",
     "generatedAt": "2026-12-04T03:12Z",
     "buildNumber": "3.0.2783",
     "buildId": "9734916",
