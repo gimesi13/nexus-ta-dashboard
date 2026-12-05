@@ -1,7 +1,10 @@
-**2 new Project failures: invalid-project-ID notes test gets a 400 validation error instead of the expected NotFoundInDb**
+**9 continuing failure(s) — no new unmuted fails**
 
-_Likely cause: test/data — the invalid-project-ID notes test asserts a "NotFoundInDb" message but the API returns a 400 validation error; no committed change maps to Project._
+_Likely cause: No build changes — likely test/data or environment flakiness._
 
-- 2× Project "Get project notes with invalid project ID" (ids -1, 0): API returns 400 "projectId must be greater than or equal to 1", test expects "NotFoundInDb"
+- 4× other — java.lang.RuntimeException: <url>
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) - [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9734916)
+⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
+- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9734758)
