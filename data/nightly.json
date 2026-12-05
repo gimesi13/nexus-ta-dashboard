@@ -1807,34 +1807,24 @@
     "TrackerArtifactPropagationTestSteps::Project exclusion assignment links and unlinks matching audiences and skips missing rules and audiences": "passed"
   },
   "nutshell": {
-    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
+    "headline": "9 continuing failures, no new \u2014 Communication tests send a malformed URL path and Project validation tests assert a stale message.",
     "tone": "warn",
     "severity": "low",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness.",
-    "investigation": "Failures: 4\u00d7 other (no dominant signature yet); 3\u00d7 assertion Condition not satisfied.",
+    "causeText": "All 9 are continuing (0 new) and test-side \u2014 not infra and not a code change, with no build or QA-deploy commits in the window.",
+    "investigation": "No infra signatures (no timeout/502/504): Communication sends the communicationId as a JSON object in the URL path (400 Suspicious Path Character) and the Project negative tests expect a stale NOT_FOUND message.",
     "bullets": [
-      "4\u00d7 other \u2014 java.lang.RuntimeException: <url>",
-      "3\u00d7 assertion Condition not satisfied",
-      "2\u00d7 NOT_FOUND / missing data \u2014 getProjectCore.projectId must be greater than or equal to 1"
+      "7\u00d7 Communication \u2014 communicationId passed as a JSON object in the URL path \u2192 400 Suspicious Path Character / empty body (test-side, not infra)",
+      "2\u00d7 Project \u2014 invalid-id negative tests expect NOT_FOUND but get the projectId validation 400"
     ],
     "detail": {
-      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 4\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 3\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (3) 2\u00d7 NOT_FOUND / missing data \u2014 missing DB row / EmptyResult / NOT_FOUND. Hot areas among new fails: Communication (7), Project (2). Example new failures: Communication: Saved communication is listed with its quota group and copy [assertion Condition not satisfied]; Communication: Communication without a schedule receives a near-future schedule [other]; Communication: Updated communication keeps the new name, template, schedule, and copy [other]; Communication: Cancelling one quota group leaves the other quota group active [other].",
+      "investigation": "No new unmuted failures (0 new, 9 continuing) and no build or QA-deploy changes in the window, so there is no commit or developer to implicate; the messages carry no infra signatures (no SocketTimeout/502/504). The Communication failures stem from the communicationId being URL-encoded as a JSON object { \"communicationId\" : \"\u2026\" } inside the path (Jetty returns 400 Suspicious Path Character / empty body, and the \"Cancel is rejected\"/\"Update is rejected\" assertions cascade from that bad request), while the Project failures are negative tests still asserting \"NotFoundInDb\"/\"No match\" instead of the current getProjectCore.projectId must be greater than or equal to 1 validation 400.",
       "bullets": [
-        "4\u00d7 other \u2014 java.lang.RuntimeException: <url>",
-        "3\u00d7 assertion Condition not satisfied",
-        "2\u00d7 NOT_FOUND / missing data \u2014 getProjectCore.projectId must be greater than or equal to 1"
+        "7\u00d7 Communication (CommunicationCRUDTestSteps / CommunicationRuleValidationTestSteps): communicationId serialized as a JSON object in the URL path \u2192 400 Suspicious Path Character / empty body; the assertion variants cascade from the same bad request.",
+        "2\u00d7 Project (ProjectValidationTestSteps): invalid projectId (-1, 0) returns validation 400 'must be \u2265 1', but the test still asserts NotFoundInDb / No match in the given collections.",
+        "Separate lane \u2014 contract drift: 3 new endpoint(s) return 500 undefined in the OpenAPI contract (endlinkSecurity, quotaGroups/search/ids, quotaGroups/search/labels); unrelated to the test-failure cause."
       ],
-      "newFailureAreas": [
-        {
-          "area": "Communication",
-          "newCount": 7
-        },
-        {
-          "area": "Project",
-          "newCount": 2
-        }
-      ],
+      "newFailureAreas": [],
       "likelyCauses": []
     },
     "clusters": [
@@ -1866,8 +1856,8 @@
     "suspectCommits": [],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2026-12-05T05:01Z",
+    "source": "llm",
+    "generatedAt": "2026-12-05T05:01:00Z",
     "buildNumber": "3.0.2784",
     "buildId": "9734758",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9734758",
