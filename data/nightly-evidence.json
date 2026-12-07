@@ -1,177 +1,99 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T03:15Z",
+  "generatedAt": "2026-12-07T09:47Z",
   "build": {
-    "number": "3.0.2786",
-    "buildId": "9742798",
-    "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9742798",
-    "durationSec": 2507.0
+    "number": "3.0.2787",
+    "buildId": "9743087",
+    "status": "SUCCESS",
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9743087",
+    "durationSec": 3041.0
   },
   "summary": {
     "tests": 1558,
-    "passed": 1470,
-    "failures": 9,
+    "passed": 1478,
+    "failures": 0,
     "errors": 0,
     "skipped": 0,
-    "muted": 79,
+    "muted": 80,
     "newFailed": 0,
-    "passRate": 99.4,
-    "timeSec": 2507.0
+    "passRate": 100.0,
+    "timeSec": 3041.0
   },
   "prior": {
-    "buildId": "9738888",
-    "number": "3.0.2785",
+    "buildId": "9742798",
+    "number": "3.0.2786",
     "status": "FAILURE",
     "statusText": "Tests failed: 9, passed: 1470, muted: 79",
-    "startDate": "20261206T023252+0000",
-    "durationSec": 2484.0,
+    "startDate": "20261207T023313+0000",
+    "durationSec": 2507.0,
     "failed": 9,
     "passed": 1470,
     "newFailed": 0
   },
-  "changes": [],
+  "changes": [
+    {
+      "version": "0cf67b061a6b",
+      "username": "gergely.gimesi",
+      "comment": "[NXS-14629] MS - AutoTest - read the created communication id from the JSON body",
+      "files": [
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/CommunicationHelper.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Project/ProjectValidationTestSteps.groovy"
+      ],
+      "areas": [
+        "Communication",
+        "Project"
+      ]
+    }
+  ],
   "qaDeployChanges": [],
   "qaDeployServices": [],
-  "clusters": [
-    {
-      "label": "other",
-      "display": "other",
-      "count": 4,
-      "newCount": 4,
-      "sample": "java.lang.RuntimeException: <url>",
-      "why": "no dominant signature yet \u2014 open TeamCity details"
-    },
-    {
-      "label": "assert_fail",
-      "display": "assertion Condition not satisfied",
-      "count": 3,
-      "newCount": 3,
-      "sample": "",
-      "why": "Spock assertion failed (fixture or response shape)"
-    },
-    {
-      "label": "product_data_not_found",
-      "display": "NOT_FOUND / missing data",
-      "count": 2,
-      "newCount": 2,
-      "sample": "getProjectCore.projectId must be greater than or equal to 1",
-      "why": "missing DB row / EmptyResult / NOT_FOUND"
-    }
-  ],
-  "failures": [
-    {
-      "name": "Saved communication is listed with its quota group and copy",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": false,
-      "area": "Communication",
-      "cluster": "assert_fail",
-      "message": "Condition not satisfied:",
-      "detailsExcerpt": "Condition not satisfied: communicationId ==~ /[a-fA-F0-9]{24}/ | | | false { \"communicationId\" : \"6b161c9292324ec417bf9521\" } at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps.Saved communication is listed with its quota group and copy(CommunicationCRUDTestSteps.groovy:56) ------- Stdout: ------- 02:40:18 INFO : BaseContextAccess - Set active phase to P\u2026"
-    },
-    {
-      "name": "Communication without a schedule receives a near-future schedule",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": false,
-      "area": "Communication",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161c92\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161c9292324ec417bf9522%22%0A%7D 400<html> <head> <meta http-equiv=\"Content-Type\" content=\"text/html;charset=ISO-8859-1\"/> <title>Error 400 Suspicious Path Character</title> </head> <body> <h2>HTTP ERROR 400 Suspicious Path Character</h2> <table> \u2026"
-    },
-    {
-      "name": "Updated communication keeps the new name, template, schedule, and copy",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": false,
-      "area": "Communication",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161c92\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161c9292324ec417bf9523%22%0A%7D Error: empty body 400 at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:23) at feign.InvocationContext.decodeError(InvocationContext.java:133) at feign.InvocationContext.proc\u2026"
-    },
-    {
-      "name": "Cancelling one quota group leaves the other quota group active",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": false,
-      "area": "Communication",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161c9b\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161c9b92324ec417bf9524%22%0A%7D/quotaGroups/118925671/canceled Error: empty body 400 at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:23) at feign.InvocationContext.decodeError(InvocationContext.java:133) \u2026"
-    },
-    {
-      "name": "Clearing the cancel flag restores the quota group",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationCRUDTestSteps",
-      "newFailure": false,
-      "area": "Communication",
-      "cluster": "other",
-      "message": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161c9b\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161c9b92324ec417bf9526%22%0A%7D/quotaGroups/118925671/canceled Error: empty body 400 at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:23) at feign.InvocationContext.decodeError(InvocationContext.java:133) \u2026"
-    },
-    {
-      "name": "Cancel is rejected for a quota group that is not on the communication",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps",
-      "newFailure": false,
-      "area": "Communication",
-      "cluster": "assert_fail",
-      "message": "Condition not satisfied:",
-      "detailsExcerpt": "Condition not satisfied: exception.message.contains(\"Communication not found\") | | | | | false | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%22communicationId%22%20%3A%20%226b161d0d92324ec417bf9528%22%0A%7D/quotaGroups/2147483001/canceled Error: empty body 400 java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/\u2026"
-    },
-    {
-      "name": "Update is rejected when the new schedule is in the past",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationRuleValidationTestSteps",
-      "newFailure": false,
-      "area": "Communication",
-      "cluster": "assert_fail",
-      "message": "Condition not satisfied:",
-      "detailsExcerpt": "Condition not satisfied: exception.message.toLowerCase().contains(\"not editable after scheduled date\") | | | | | | | false | | https://microservices-qa.dynata.com/nexusapi/u1/nexus/projects/communications/%7b%0a%20%20%22communicationid%22%20%3a%20%226b161d0e92324ec417bf9529%22%0a%7d error: empty body 400 | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications/%7B%0A%20%20%\u2026"
-    },
-    {
-      "name": "Get project notes with invalid project ID: com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps.Get project notes with invalid project ID",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps",
-      "newFailure": false,
-      "area": "Project",
-      "cluster": "product_data_not_found",
-      "message": "getProjectCore.projectId must be greater than or equal to 1",
-      "detailsExcerpt": "Condition not satisfied: exception.message.contains(\"NotFoundInDb\") || exception.message.contains(\"No match in the given collections\") | | | | | | | | | false | | | false | | | | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/-1/notes | | | | | | | | 400{ | | | | \"errors\" : [ { | | | | \"callChain\" : [ \"HTTP 400 GET http://dk-project-project-rest.nexus-ms-qa.dynata.com:8080/api/Pro\u2026"
-    },
-    {
-      "name": "Get project notes with invalid project ID: com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps.Get project notes with invalid project ID",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Project.ProjectValidationTestSteps",
-      "newFailure": false,
-      "area": "Project",
-      "cluster": "product_data_not_found",
-      "message": "getProjectCore.projectId must be greater than or equal to 1",
-      "detailsExcerpt": "Condition not satisfied: exception.message.contains(\"NotFoundInDb\") || exception.message.contains(\"No match in the given collections\") | | | | | | | | | false | | | false | | | | https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/0/notes | | | | | | | | 400{ | | | | \"errors\" : [ { | | | | \"callChain\" : [ \"HTTP 400 GET http://dk-project-project-rest.nexus-ms-qa.dynata.com:8080/api/Proj\u2026"
-    }
-  ],
+  "clusters": [],
+  "failures": [],
   "rulesNutshell": {
-    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
-    "tone": "warn",
-    "severity": "low",
+    "headline": "Nightly was healthy \u2014 no new unmuted failures",
+    "tone": "ok",
+    "severity": "none",
     "bullets": [
-      "4\u00d7 other \u2014 java.lang.RuntimeException: <url>",
-      "3\u00d7 assertion Condition not satisfied",
-      "2\u00d7 NOT_FOUND / missing data \u2014 getProjectCore.projectId must be greater than or equal to 1"
+      "Change NXS-14629: gergely.gimesi \u00b7 Communication, Project"
     ],
-    "investigation": "Failures: 4\u00d7 other (no dominant signature yet); 3\u00d7 assertion Condition not satisfied.",
+    "investigation": "No unmuted failures.",
     "detail": {
-      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 4\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 3\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (3) 2\u00d7 NOT_FOUND / missing data \u2014 missing DB row / EmptyResult / NOT_FOUND. Hot areas among new fails: Communication (7), Project (2). Example new failures: Communication: Saved communication is listed with its quota group and copy [assertion Condition not satisfied]; Communication: Communication without a schedule receives a near-future schedule [other]; Communication: Updated communication keeps the new name, template, schedule, and copy [other]; Communication: Cancelling one quota group leaves the other quota group active [other].",
+      "investigation": "Build changes that touch the same packages as new fails (best-effort path match \u2014 not proof of blame):",
       "bullets": [
-        "4\u00d7 other \u2014 java.lang.RuntimeException: <url>",
-        "3\u00d7 assertion Condition not satisfied",
-        "2\u00d7 NOT_FOUND / missing data \u2014 getProjectCore.projectId must be greater than or equal to 1"
+        "Change NXS-14629: gergely.gimesi \u00b7 Communication, Project",
+        "NXS-14629 0cf67b061a6b by gergely.gimesi \u2192 areas Communication, Project (0 new fails) \u00b7 CommunicationHelper.groovy, ProjectValidationTestSteps.groovy"
       ],
-      "newFailureAreas": [
+      "newFailureAreas": [],
+      "likelyCauses": [
         {
-          "area": "Communication",
-          "newCount": 7
-        },
-        {
-          "area": "Project",
-          "newCount": 2
+          "version": "0cf67b061a6b",
+          "username": "gergely.gimesi",
+          "ticket": "NXS-14629",
+          "comment": "[NXS-14629] MS - AutoTest - read the created communication id from the JSON body",
+          "areas": [
+            "Communication",
+            "Project"
+          ],
+          "hitNewFailures": 0,
+          "files": [
+            "CommunicationHelper.groovy",
+            "ProjectValidationTestSteps.groovy"
+          ]
         }
-      ],
-      "likelyCauses": []
+      ]
     },
-    "suspectCommits": [],
+    "suspectCommits": [
+      {
+        "version": "0cf67b061a6b",
+        "username": "gergely.gimesi",
+        "comment": "[NXS-14629] MS - AutoTest - read the created communication id from the JSON body",
+        "ticket": "NXS-14629",
+        "areas": [
+          "Communication",
+          "Project"
+        ]
+      }
+    ],
     "qaDeploySuspects": []
   },
   "contractDrift": {

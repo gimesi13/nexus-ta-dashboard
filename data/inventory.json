@@ -1,18 +1,18 @@
 {
   "generatedAt": "2026-12-07",
   "source": "source",
-  "features": 834,
+  "features": 835,
   "cases": 1579,
   "specs": 119,
   "areas": 17,
-  "featuresWithSteps": 834,
-  "steps": 4109,
+  "featuresWithSteps": 835,
+  "steps": 4118,
   "byType": {
     "CRUD": 259,
     "Validation": 228,
     "Workflow": 159,
     "Query": 104,
-    "Other": 69,
+    "Other": 70,
     "E2E": 15
   },
   "rows": [
@@ -16140,7 +16140,7 @@
       ],
       "owner": "Gergely Gimesi",
       "feature": "Projects - Validation & Error Handling",
-      "cases": 4,
+      "cases": 3,
       "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Project/ProjectValidationTestSteps.groovy",
       "ignored": false,
       "steps": [
@@ -16157,7 +16157,7 @@
           "label": "An appropriate error is returned"
         }
       ],
-      "paramNote": "4 runs across exception.message.contains(\"NotFoundInDb\")"
+      "paramNote": "3 runs across phase"
     },
     {
       "area": "Project",
@@ -25597,6 +25597,59 @@
     {
       "area": "Segment",
       "spec": "SegmentStatusClonePreservationTestSteps",
+      "name": "Adding GENDER to a launched audience adds its segments without new DetailsEditor detailsTable units",
+      "type": "Other",
+      "tags": [
+        "SEGMENTS",
+        "FIELDWORK"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483, NXS-14594)",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentStatusClonePreservationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A new audience with AGE segments and an active linked survey"
+        },
+        {
+          "phase": "when",
+          "label": "The audience is started"
+        },
+        {
+          "phase": "then",
+          "label": "The audience is fielding"
+        },
+        {
+          "phase": "and",
+          "label": "Every AGE segment has a detailsTable unit"
+        },
+        {
+          "phase": "when",
+          "label": "The audience is paused"
+        },
+        {
+          "phase": "then",
+          "label": "The audience is paused"
+        },
+        {
+          "phase": "when",
+          "label": "GENDER is added to the segmented conditions"
+        },
+        {
+          "phase": "then",
+          "label": "The detailsTable keeps only the AGE units, without GENDER units"
+        },
+        {
+          "phase": "and",
+          "label": "The audience lists the two GENDER segments next to the AGE segments"
+        }
+      ]
+    },
+    {
+      "area": "Segment",
+      "spec": "SegmentStatusClonePreservationTestSteps",
       "name": "Cloning the audience group keeps the halted segment SUSPENDED and SQL in sync with NexusApi",
       "type": "CRUD",
       "tags": [
@@ -25604,7 +25657,7 @@
         "CLONE_AUDIENCE_GROUP"
       ],
       "owner": "Gergely Gimesi",
-      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483)",
+      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483, NXS-14594)",
       "cases": 1,
       "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentStatusClonePreservationTestSteps.groovy",
       "ignored": false,
@@ -25641,7 +25694,7 @@
         "CLONE_QUOTA_GROUP"
       ],
       "owner": "Gergely Gimesi",
-      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483)",
+      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483, NXS-14594)",
       "cases": 1,
       "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentStatusClonePreservationTestSteps.groovy",
       "ignored": false,
@@ -25674,7 +25727,7 @@
         "QUOTA"
       ],
       "owner": "Gergely Gimesi",
-      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483)",
+      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483, NXS-14594)",
       "cases": 1,
       "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentStatusClonePreservationTestSteps.groovy",
       "ignored": false,
@@ -25707,7 +25760,7 @@
         "CLONE_AUDIENCE_GROUP"
       ],
       "owner": "Gergely Gimesi",
-      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483)",
+      "feature": "Segments \u2014 halted status & autoclose survive clone; NexusApi and DetailsEditor SQL stay in sync (NXS-13243, NXS-12483, NXS-14594)",
       "cases": 1,
       "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentStatusClonePreservationTestSteps.groovy",
       "ignored": false,
