@@ -1,7 +1,10 @@
-**9 continuing failures and 0 new — test-side request encoding and validation expectations, no infra or product changes.**
+**9 continuing failure(s) — no new unmuted fails**
 
-_Likely cause: test-side — communicationId sent as a JSON object in the request path (400 Suspicious Path Character / empty body) and a Project NotFound-vs-validation expectation mismatch; no infra or product changes._
+_Likely cause: No build changes — likely test/data or environment flakiness._
 
-- 7× Communication — communicationId sent as JSON {..} in the path → 400 Suspicious Path Character / empty body
+- 4× other — java.lang.RuntimeException: <url>
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9738888)
+⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
+- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9742798)

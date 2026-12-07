@@ -1,60 +1,42 @@
 {
-  "generatedAt": "2026-12-06T03:15Z",
+  "generatedAt": "2026-12-07T03:15Z",
   "methodology": "Feature additions are first appearances of Spock `def \"…\"()` methods in git history under src/test (*TestSteps.groovy). Case counts and types come from the current inventory join. Coverage deltas use an append-only snapshot series written each time this generator runs.",
   "since": "2026-01-01",
   "defaultWindow": "90d",
   "windows": {
     "7d": {
-      "from": "2026-11-30",
-      "to": "2026-12-06",
-      "featuresAdded": 24,
-      "casesAdded": 28,
-      "areasTouched": 3,
-      "ticketsTouched": 4,
+      "from": "2026-12-01",
+      "to": "2026-12-07",
+      "featuresAdded": 3,
+      "casesAdded": 3,
+      "areasTouched": 2,
+      "ticketsTouched": 2,
       "byType": {
-        "CRUD": 5,
-        "Validation": 6,
-        "Workflow": 4,
-        "Other": 9
+        "CRUD": 2,
+        "Validation": 1
       },
       "byArea": [
-        {
-          "area": "Tracker",
-          "featuresAdded": 20
-        },
         {
           "area": "Communication",
           "featuresAdded": 2
         },
         {
-          "area": "Segment",
-          "featuresAdded": 2
+          "area": "Tracker",
+          "featuresAdded": 1
         }
       ],
       "tickets": [
-        {
-          "key": "NXS-14300",
-          "featuresAdded": 17,
-          "casesAdded": 21,
-          "latestDate": "2026-12-01"
-        },
-        {
-          "key": "NXS-13727",
-          "featuresAdded": 3,
-          "casesAdded": 3,
-          "latestDate": "2026-11-30"
-        },
-        {
-          "key": "NXS-14301",
-          "featuresAdded": 2,
-          "casesAdded": 2,
-          "latestDate": "2026-11-30"
-        },
         {
           "key": "NXS-14637",
           "featuresAdded": 2,
           "casesAdded": 2,
           "latestDate": "2026-12-03"
+        },
+        {
+          "key": "NXS-14300",
+          "featuresAdded": 1,
+          "casesAdded": 1,
+          "latestDate": "2026-12-01"
         }
       ],
       "additions": [
@@ -119,468 +101,20 @@
           ],
           "ignored": false,
           "inventoryHref": "inventory.html?q=Closed%20destination%20wave%20is%20not%20eligible%20and%20a%20propagation%20that%20includes%20it%20is%20rejected"
-        },
-        {
-          "name": "Tracker quote lists every wave with its name and ORD as a propagation destination",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "D365"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Tracker%20quote%20lists%20every%20wave%20with%20its%20name%20and%20ORD%20as%20a%20propagation%20destination"
-        },
-        {
-          "name": "Survey with uploaded URLs is skipped while a single URL survey clears the unused uploaded URLs of its copy",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerArtifactPropagationTestSteps",
-          "type": "Other",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "SURVEY",
-            "UPLOAD_URLS"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Survey%20with%20uploaded%20URLs%20is%20skipped%20while%20a%20single%20URL%20survey%20clears%20the%20unused%20uploaded%20URLs%20of%20its%20copy"
-        },
-        {
-          "name": "Survey is created in every destination wave, then updated in place, without touching survey assignments",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerArtifactPropagationTestSteps",
-          "type": "CRUD",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "SURVEY"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Survey%20is%20created%20in%20every%20destination%20wave%2C%20then%20updated%20in%20place%2C%20without%20touching%20survey%20assignments"
-        },
-        {
-          "name": "Survey assignment links matching audiences and skips missing target surveys, source surveys and target audiences",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerArtifactPropagationTestSteps",
-          "type": "Other",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "SURVEY"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Survey%20assignment%20links%20matching%20audiences%20and%20skips%20missing%20target%20surveys%2C%20source%20surveys%20and%20target%20audiences"
-        },
-        {
-          "name": "Source wave content lists show its audiences by audience group, its surveys with status and its project exclusions",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-13727] MS - Autotest - TCO | Exchange Station: content lists, tracker overview and per-destination independence",
-          "commit": "f8dfff21f3",
-          "tickets": [
-            "NXS-13727"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerArtifactPropagationTestSteps",
-          "type": "Other",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "SURVEY",
-            "EXCLUSION_RULES"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Source%20wave%20content%20lists%20show%20its%20audiences%20by%20audience%20group%2C%20its%20surveys%20with%20status%20and%20its%20project%20exclusions"
-        },
-        {
-          "name": "Source wave cannot be its own destination and does not block the other destination wave",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-13727] MS - Autotest - TCO | Exchange Station: content lists, tracker overview and per-destination independence",
-          "commit": "f8dfff21f3",
-          "tickets": [
-            "NXS-13727"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationValidationTestSteps",
-          "type": "Validation",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "VALIDATION"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Source%20wave%20cannot%20be%20its%20own%20destination%20and%20does%20not%20block%20the%20other%20destination%20wave"
-        },
-        {
-          "name": "Source wave cannot be its own destination",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Source%20wave%20cannot%20be%20its%20own%20destination",
-          "gone": true
-        },
-        {
-          "name": "Propagation status is not found before the first propagation of the tracker",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationValidationTestSteps",
-          "type": "Validation",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "VALIDATION"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Propagation%20status%20is%20not%20found%20before%20the%20first%20propagation%20of%20the%20tracker"
-        },
-        {
-          "name": "Propagation is rejected when it has #reason",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationValidationTestSteps",
-          "type": "Validation",
-          "cases": 5,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "VALIDATION"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Propagation%20is%20rejected%20when%20it%20has%20%23reason"
-        },
-        {
-          "name": "Project exclusion is created in every destination wave without selected audiences, then updated in place",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerArtifactPropagationTestSteps",
-          "type": "CRUD",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "EXCLUSION_RULES"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Project%20exclusion%20is%20created%20in%20every%20destination%20wave%20without%20selected%20audiences%2C%20then%20updated%20in%20place"
-        },
-        {
-          "name": "Project exclusion assignment links and unlinks matching audiences and skips missing rules and audiences",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerArtifactPropagationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerArtifactPropagationTestSteps",
-          "type": "Other",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "EXCLUSION_RULES"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Project%20exclusion%20assignment%20links%20and%20unlinks%20matching%20audiences%20and%20skips%20missing%20rules%20and%20audiences"
-        },
-        {
-          "name": "Only one propagation can run at a time for a tracker",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationValidationTestSteps",
-          "type": "Validation",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "VALIDATION"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Only%20one%20propagation%20can%20run%20at%20a%20time%20for%20a%20tracker"
-        },
-        {
-          "name": "New audience is created only in selected destination waves that allow creation, then updated or skipped as a wildcard audience",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationWorkflowTestSteps",
-          "type": "CRUD",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "D365"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=New%20audience%20is%20created%20only%20in%20selected%20destination%20waves%20that%20allow%20creation%2C%20then%20updated%20or%20skipped%20as%20a%20wildcard%20audience"
-        },
-        {
-          "name": "Launched destination audience is skipped while the other destination wave is still updated",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "D365"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Launched%20destination%20audience%20is%20skipped%20while%20the%20other%20destination%20wave%20is%20still%20updated"
-        },
-        {
-          "name": "Configuration + Metrics does not copy Sample Criteria, Brand Exclusion or Days in Field",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Configuration%20%2B%20Metrics%20does%20not%20copy%20Sample%20Criteria%2C%20Brand%20Exclusion%20or%20Days%20in%20Field",
-          "gone": true
-        },
-        {
-          "name": "Configuration + Metrics copies the audience definition in place and keeps the survey assignment of every destination wave",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "D365"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Configuration%20%2B%20Metrics%20copies%20the%20audience%20definition%20in%20place%20and%20keeps%20the%20survey%20assignment%20of%20every%20destination%20wave"
-        },
-        {
-          "name": "Configuration + Metrics carries Sample Criteria, Brand Exclusion and Days in Field with the standard audience copy",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationWorkflowTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: align copy scope with EOS-4514, accept either source-wave rejection style",
-          "commit": "1fdcfd4a92",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "spec": "TrackerPropagationWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "TRACKER",
-            "PROPAGATION",
-            "D365"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Configuration%20%2B%20Metrics%20carries%20Sample%20Criteria%2C%20Brand%20Exclusion%20and%20Days%20in%20Field%20with%20the%20standard%20audience%20copy"
-        },
-        {
-          "name": "Closed destination wave is not eligible and is rejected without blocking the other destination wave",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-13727] MS - Autotest - TCO | Exchange Station: content lists, tracker overview and per-destination independence",
-          "commit": "f8dfff21f3",
-          "tickets": [
-            "NXS-13727"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Closed%20destination%20wave%20is%20not%20eligible%20and%20is%20rejected%20without%20blocking%20the%20other%20destination%20wave",
-          "gone": true
-        },
-        {
-          "name": "Closed destination wave is not eligible and is rejected",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Tracker/TrackerPropagationValidationTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14300] MS - AutoTest - Propagation: cover all API-testable propagation statements",
-          "commit": "a14adad963",
-          "tickets": [
-            "NXS-14300"
-          ],
-          "area": "Tracker",
-          "type": "Other",
-          "cases": 1,
-          "tags": [],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Closed%20destination%20wave%20is%20not%20eligible%20and%20is%20rejected",
-          "gone": true
-        },
-        {
-          "name": "Programmatic audience saves segment groups with their own totals and keeps them when the audience total changes",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsProgrammaticOriginTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14301] MS - AutoTest - uneven segment group totals: cover programmatic-origin segment quota validation",
-          "commit": "710cdfd0ed",
-          "tickets": [
-            "NXS-14301"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsProgrammaticOriginTestSteps",
-          "type": "Other",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "VALIDATION",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Programmatic%20audience%20saves%20segment%20groups%20with%20their%20own%20totals%20and%20keeps%20them%20when%20the%20audience%20total%20changes"
-        },
-        {
-          "name": "Default origin audience rejects segment groups with their own totals and refills every group when the audience total changes",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsProgrammaticOriginTestSteps.groovy",
-          "date": "2026-11-30",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14301] MS - AutoTest - uneven segment group totals: cover programmatic-origin segment quota validation",
-          "commit": "710cdfd0ed",
-          "tickets": [
-            "NXS-14301"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsProgrammaticOriginTestSteps",
-          "type": "Validation",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "VALIDATION",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Default%20origin%20audience%20rejects%20segment%20groups%20with%20their%20own%20totals%20and%20refills%20every%20group%20when%20the%20audience%20total%20changes"
         }
       ]
     },
     "14d": {
-      "from": "2026-11-23",
-      "to": "2026-12-06",
-      "featuresAdded": 44,
-      "casesAdded": 48,
+      "from": "2026-11-24",
+      "to": "2026-12-07",
+      "featuresAdded": 39,
+      "casesAdded": 43,
       "areasTouched": 3,
       "ticketsTouched": 6,
       "byType": {
         "CRUD": 7,
         "Validation": 6,
-        "Workflow": 15,
+        "Workflow": 10,
         "Other": 16
       },
       "byArea": [
@@ -590,7 +124,7 @@
         },
         {
           "area": "Segment",
-          "featuresAdded": 14
+          "featuresAdded": 9
         },
         {
           "area": "Communication",
@@ -605,13 +139,13 @@
           "latestDate": "2026-12-01"
         },
         {
-          "key": "NXS-14576",
-          "featuresAdded": 12,
-          "casesAdded": 12,
+          "key": "NXS-14566",
+          "featuresAdded": 7,
+          "casesAdded": 7,
           "latestDate": "2026-11-26"
         },
         {
-          "key": "NXS-14566",
+          "key": "NXS-14576",
           "featuresAdded": 7,
           "casesAdded": 7,
           "latestDate": "2026-11-26"
@@ -1465,132 +999,12 @@
           ],
           "ignored": false,
           "inventoryHref": "inventory.html?q=A%20hidden%20nested%20segment%20is%20shown%20again%20when%20a%20real%20percent%20change%20gives%20it%20quota"
-        },
-        {
-          "name": "Custom nested segment percents are kept when the total quota is raised",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-23",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - regression tests: custom nested segment percents are kept on total quota and parameter changes",
-          "commit": "ccfc31fdc2",
-          "tickets": [
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "QUOTA",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Custom%20nested%20segment%20percents%20are%20kept%20when%20the%20total%20quota%20is%20raised"
-        },
-        {
-          "name": "Custom nested segment percents are kept when flat segments are updated with a new desired total",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-23",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - regression tests: custom nested segment percents are kept on total quota and parameter changes",
-          "commit": "ccfc31fdc2",
-          "tickets": [
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "QUOTA",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Custom%20nested%20segment%20percents%20are%20kept%20when%20flat%20segments%20are%20updated%20with%20a%20new%20desired%20total"
-        },
-        {
-          "name": "Custom nested segment percents are kept when another parameter's percents are changed",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-23",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - regression tests: custom nested segment percents are kept on total quota and parameter changes",
-          "commit": "ccfc31fdc2",
-          "tickets": [
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PARAMETER",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Custom%20nested%20segment%20percents%20are%20kept%20when%20another%20parameter%27s%20percents%20are%20changed"
-        },
-        {
-          "name": "Custom nested segment percents are kept when a segmentation parameter is deleted",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-23",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - regression tests: custom nested segment percents are kept on total quota and parameter changes",
-          "commit": "ccfc31fdc2",
-          "tickets": [
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PARAMETER",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Custom%20nested%20segment%20percents%20are%20kept%20when%20a%20segmentation%20parameter%20is%20deleted"
-        },
-        {
-          "name": "Custom nested segment percents are kept when a segmentation parameter is added",
-          "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentsNestingWorkflowTestSteps.groovy",
-          "date": "2026-11-23",
-          "author": "Gergely Gimesi",
-          "subject": "[NXS-14576] MS - regression tests: custom nested segment percents are kept on total quota and parameter changes",
-          "commit": "ccfc31fdc2",
-          "tickets": [
-            "NXS-14576"
-          ],
-          "area": "Segment",
-          "spec": "SegmentsNestingWorkflowTestSteps",
-          "type": "Workflow",
-          "cases": 1,
-          "tags": [
-            "SEGMENTS",
-            "NESTED",
-            "PARAMETER",
-            "PR_SMOKE",
-            "E2E"
-          ],
-          "ignored": false,
-          "inventoryHref": "inventory.html?q=Custom%20nested%20segment%20percents%20are%20kept%20when%20a%20segmentation%20parameter%20is%20added"
         }
       ]
     },
     "30d": {
-      "from": "2026-11-07",
-      "to": "2026-12-06",
+      "from": "2026-11-08",
+      "to": "2026-12-07",
       "featuresAdded": 54,
       "casesAdded": 58,
       "areasTouched": 4,
@@ -2820,8 +2234,8 @@
       ]
     },
     "90d": {
-      "from": "2026-09-08",
-      "to": "2026-12-06",
+      "from": "2026-09-09",
+      "to": "2026-12-07",
       "featuresAdded": 137,
       "casesAdded": 143,
       "areasTouched": 5,
@@ -5764,11 +5178,6 @@
   },
   "weeks": [
     {
-      "weekStart": "2026-09-14",
-      "featuresAdded": 0,
-      "casesAdded": 0
-    },
-    {
       "weekStart": "2026-09-21",
       "featuresAdded": 59,
       "casesAdded": 61
@@ -5822,6 +5231,11 @@
       "weekStart": "2026-11-30",
       "featuresAdded": 24,
       "casesAdded": 28
+    },
+    {
+      "weekStart": "2026-12-07",
+      "featuresAdded": 0,
+      "casesAdded": 0
     }
   ],
   "snapshots": [
@@ -5848,29 +5262,29 @@
       "nonDeprecated": 268
     },
     {
-      "date": "2026-12-06",
+      "date": "2026-12-07",
       "features": 834,
       "cases": 1579,
       "specs": 119,
       "areas": 17,
-      "coveragePercent": 100.0,
+      "coveragePercent": 92.4,
       "tested": 269,
-      "untested": 0,
-      "nonDeprecated": 269
+      "untested": 22,
+      "nonDeprecated": 291
     }
   ],
   "coverage": {
-    "currentPercent": 100.0,
+    "currentPercent": 92.4,
     "tested": 269,
-    "untested": 0,
+    "untested": 22,
     "delta14d": {
-      "currentPercent": 100.0,
+      "currentPercent": 92.4,
       "priorPercent": 78.0,
-      "deltaPoints": 22.0,
+      "deltaPoints": 14.4,
       "priorDate": "2026-07-22",
-      "currentDate": "2026-12-06",
+      "currentDate": "2026-12-07",
       "testedDelta": 60,
-      "untestedDelta": -59
+      "untestedDelta": -37
     }
   },
   "inventory": {
