@@ -1709,55 +1709,18 @@
     "OpenApiContractValidatorSpec::a patch override is not reported as a post": "passed"
   },
   "nutshell": {
-    "headline": "Nightly was healthy \u2014 no new unmuted failures",
+    "headline": "Nightly was green \u2014 no new unmuted failures.",
     "tone": "ok",
     "severity": "none",
     "cause": "none",
-    "causeText": "No unmuted failures.",
-    "investigation": "No unmuted failures.",
-    "bullets": [
-      "Change NXS-14611: gergely.gimesi \u00b7 QuotaGroup, Segment",
-      "Change NXS-14611: gergely.gimesi \u00b7 Segment"
-    ],
+    "causeText": "No unmuted test failures \u2014 a clean run. Separately, contract drift flags 3 endpoints returning undefined 500s (a contract lane, not a test regression).",
+    "investigation": "",
+    "bullets": [],
     "detail": {
-      "investigation": "Build changes that touch the same packages as new fails (best-effort path match \u2014 not proof of blame):",
-      "bullets": [
-        "Change NXS-14611: gergely.gimesi \u00b7 QuotaGroup, Segment",
-        "Change NXS-14611: gergely.gimesi \u00b7 Segment",
-        "NXS-14611 57c3eacdeff5 by gergely.gimesi \u2192 areas QuotaGroup, Segment (0 new fails) \u00b7 QuotaGroupHelper.groovy, SegmentStatusClonePreservationTestSteps.groovy",
-        "NXS-14611 58babd548bcc by gergely.gimesi \u2192 areas Segment (0 new fails) \u00b7 SegmentStatusClonePreservationTestSteps.groovy"
-      ],
+      "investigation": "",
+      "bullets": [],
       "newFailureAreas": [],
-      "likelyCauses": [
-        {
-          "version": "57c3eacdeff5",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14611",
-          "comment": "[NXS-14611] MS - AutoTest - segment counter units after adding a segment parameter to a launched audience",
-          "areas": [
-            "QuotaGroup",
-            "Segment"
-          ],
-          "hitNewFailures": 0,
-          "files": [
-            "QuotaGroupHelper.groovy",
-            "SegmentStatusClonePreservationTestSteps.groovy"
-          ]
-        },
-        {
-          "version": "58babd548bcc",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14611",
-          "comment": "[NXS-14611] MS - AutoTest - assert current behaviour: GENDER segments get no new detailsTable units on a launched audience",
-          "areas": [
-            "Segment"
-          ],
-          "hitNewFailures": 0,
-          "files": [
-            "SegmentStatusClonePreservationTestSteps.groovy"
-          ]
-        }
-      ]
+      "likelyCauses": []
     },
     "clusters": [],
     "suspectCommits": [
@@ -1790,8 +1753,8 @@
     ],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2026-12-08T03:23Z",
+    "source": "llm",
+    "generatedAt": "2026-12-08T03:24Z",
     "buildNumber": "3.0.2788",
     "buildId": "9758854",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9758854",
