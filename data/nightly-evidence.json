@@ -1,157 +1,595 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T03:23Z",
+  "generatedAt": "2026-12-09T03:11Z",
   "build": {
-    "number": "3.0.2788",
-    "buildId": "9758854",
-    "status": "SUCCESS",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9758854",
-    "durationSec": 3139.0
+    "number": "3.0.2789",
+    "buildId": "9761799",
+    "status": "FAILURE",
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9761799",
+    "durationSec": 2438.0
   },
   "summary": {
-    "tests": 1559,
-    "passed": 1480,
-    "failures": 0,
+    "tests": 1501,
+    "passed": 1436,
+    "failures": 4,
     "errors": 0,
     "skipped": 0,
-    "muted": 79,
+    "muted": 61,
     "newFailed": 0,
-    "passRate": 100.0,
-    "timeSec": 3139.0
+    "passRate": 99.7,
+    "timeSec": 2438.0
   },
   "prior": {
-    "buildId": "9743087",
-    "number": "3.0.2787",
+    "buildId": "9758854",
+    "number": "3.0.2788",
     "status": "SUCCESS",
-    "statusText": "Tests passed: 1478, muted: 80",
-    "startDate": "20261207T085628+0000",
-    "durationSec": 3041.0,
+    "statusText": "Tests passed: 1480, muted: 79",
+    "startDate": "20261208T023028+0000",
+    "durationSec": 3139.0,
     "failed": 0,
-    "passed": 1478,
+    "passed": 1480,
     "newFailed": 0
   },
-  "changes": [
+  "changes": [],
+  "qaDeployChanges": [
     {
-      "version": "073d652dd466",
-      "username": "105725861+gimesi13",
-      "comment": "Merge pull request #5806 from dynata/NXS-14611-segment-counter-units-after-launch",
+      "service": "DemandApi",
+      "version": "6a82a5a7abdc",
+      "username": "gabor.fial",
+      "comment": "DemandApi - default audience group name when null",
+      "files": [
+        "gateway/unifiedApi/DemandApi/src/main/java/com/surveysampling/rest/demandapi/v1/service/ProgrammaticProjectAssembler.java",
+        "gateway/unifiedApi/DemandApi/src/test/groovy/com/surveysampling/rest/demandapi/v1/service/ProgrammaticProjectAssemblerTest.groovy"
+      ],
+      "deployedAt": "20261208T135053+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "744eb5644162",
+      "username": "tamas.gyarmati",
+      "comment": "NXS-13931 - NxsSqsToMongoLambda read mongo before insert",
+      "files": [
+        "nxs-test-resources/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T135053+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "a0cd7ba3dae2",
+      "username": "zsolt.remenyik",
+      "comment": "Added xlarge instanceType to OpenSearchDomain settings.",
+      "files": [
+        "st-parameter-service/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "2b0031aaab6d",
+      "username": "gandriys",
+      "comment": "Merge pull request #740 from dynata/DN-4778-move-preview-endpoint-to-gateway",
       "files": [],
-      "areas": []
+      "deployedAt": "20261208T125240+0000"
     },
     {
-      "version": "58babd548bcc",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-14611] MS - AutoTest - assert current behaviour: GENDER segments get no new detailsTable units on a launched audie\u2026",
+      "service": "ResourcesForTesting",
+      "version": "17c85b25ed4e",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4778] Expose POST segmentConditions preview on the project-backend-plus API gateway",
       "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentStatusClonePreservationTestSteps.groovy"
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
       ],
-      "areas": [
-        "Segment"
-      ]
+      "deployedAt": "20261208T125240+0000"
     },
     {
-      "version": "57c3eacdeff5",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-14611] MS - AutoTest - segment counter units after adding a segment parameter to a launched audience",
+      "service": "ResourcesForTesting",
+      "version": "7f88373d0fbe",
+      "username": "rob.beattie",
+      "comment": "Merge pull request #725 from dynata/DQI-4763-report-ui",
+      "files": [],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "347b204c2c0d",
+      "username": "rob.beattie",
+      "comment": "DQI-4763 Add report queue table and bucket to dq-report-api and split dq-report-ui listener rules",
       "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/QuotaGroupHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Segment/SegmentStatusClonePreservationTestSteps.groovy"
+        "dq-report-api/cloud-formation.template.yml",
+        "dq-report-api/group_vars/all.yml",
+        "dq-report-api/group_vars/dev.yml",
+        "dq-report-api/group_vars/production.yml",
+        "dq-report-api/group_vars/qa.yml",
+        "dq-report-ui/cloud-formation.template.yml",
+        "dq-report-ui/group_vars/all.yml"
       ],
-      "areas": [
-        "QuotaGroup",
-        "Segment"
-      ]
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "9bb9c643e036",
+      "username": "rob.beattie",
+      "comment": "DQI-4763 Set Entra tenant and client IDs for dq-report-ui",
+      "files": [
+        "dq-report-ui/group_vars/all.yml",
+        "dq-report-ui/group_vars/dev.yml",
+        "dq-report-ui/group_vars/production.yml",
+        "dq-report-ui/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "43a05293ebe5",
+      "username": "rob.beattie",
+      "comment": "DQI-4763 Add dq-report-ui deployment and route API paths for dq-report-api",
+      "files": [
+        "dq-report-api/cloud-formation.template.yml",
+        "dq-report-ui/cloud-formation.template.yml",
+        "dq-report-ui/group_vars/all.yml",
+        "dq-report-ui/group_vars/dev.yml",
+        "dq-report-ui/group_vars/production.yml",
+        "dq-report-ui/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "96234a0e56e4",
+      "username": "brian.connolly",
+      "comment": "increase memory for log router",
+      "files": [
+        "ae-prioritization-engine/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "65cdfde9d669",
+      "username": "bradley.clawson",
+      "comment": "Merge pull request #739 from dynata/DQI-4852VirtueJava25",
+      "files": [],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "d8d366e75856",
+      "username": "bradley.clawson",
+      "comment": "DQI-4852 Updating health Threshold",
+      "files": [
+        "virtue/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "08fae1b4ef26",
+      "username": "richardlaszlo.sebok",
+      "comment": "[ST-4727] (ReplicationService) - Restore application logging to AWS cloudwatch.",
+      "files": [
+        "st-replication-service/group_vars/dev.yml",
+        "st-replication-service/group_vars/prod.yml",
+        "st-replication-service/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "f55f51a536dc",
+      "username": "weiqun.wang",
+      "comment": "Merge pull request #736 from dynata/cursor/ml-quality-score-endpoint-alarms-prod-only-4013",
+      "files": [],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "795ff3bf74fd",
+      "username": "cursoragent",
+      "comment": "fix(ml-quality-score-model): create endpoint alarms in prod only",
+      "files": [
+        "ml-quality-score-model/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "2b08027a1cd4",
+      "username": "weiqun.wang",
+      "comment": "Merge pull request #733 from dynata/cursor/ml-quality-score-alarm-actions-prod-only-4013",
+      "files": [],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "e329bdb977b2",
+      "username": "cursoragent",
+      "comment": "fix(ml-quality-score-model): drop ActionsEnabled and make alarm actions prod-only",
+      "files": [
+        "ml-quality-score-model/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "4f3c5ed50d28",
+      "username": "weiqun.wang",
+      "comment": "Merge pull request #732 from dynata/cursor/fix-ml-quality-score-aws-account-id-d578",
+      "files": [],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "14d30856b7c2",
+      "username": "cursoragent",
+      "comment": "fix(ml-quality-score-model): quote aws_account_id in group_vars/all.yml",
+      "files": [
+        "ml-quality-score-model/group_vars/all.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "046d497a7f98",
+      "username": "lambert.lesko",
+      "comment": "[AE-8226] Remove HTTP listener rules in dev and QA (prod-only for now) (#729)",
+      "files": [
+        "ae-api-collection/cloud-formation.template.yml",
+        "ae-drop-service/cloud-formation.template.yml",
+        "ae-legacy-hazelcast-sfc/cloud-formation.template.yml",
+        "ae-scarcity-adapter/cloud-formation.template.yml",
+        "ae-traffic-control/cloud-formation.template.yml",
+        "award-jobs/cloud-formation.template.yml",
+        "fmas-svc/cloud-formation.template.yml",
+        "offer-service/cloud-formation.template.yml",
+        "project-member-details-service/cloud-formation.template.yml",
+        "reward-communication-service/cloud-formation.template.yml",
+        "rsm-status-app/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "f91c677def9f",
+      "username": "laszlo.szalkai",
+      "comment": "[AE] change ALB DefaultActions",
+      "files": [
+        "ae-legacy-internal-load-balancer/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "0b73da1fe8ae",
+      "username": "laszlo.szalkai",
+      "comment": "[AE] change ALB DefaultActions",
+      "files": [
+        "ae-internal-load-balancer/cloud-formation.template.yml",
+        "ae-legacy-internal-load-balancer/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "234b43dcbcfb",
+      "username": "grace.chen",
+      "comment": "[FAI-592] deployment inventory data capture survey guard model S3 folder default/*",
+      "files": [
+        "ml-data-capture-bucket/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "a85f6ac08a16",
+      "username": "grace.chen",
+      "comment": "[FAI-592] set fraud-risk model data capture to /default/* subfolder",
+      "files": [
+        "ml-data-capture-bucket/cloud-formation.template.yml",
+        "ml-fraud-risk-model/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "a3deeee5b6bf",
+      "username": "81168944+mohacsiadam",
+      "comment": "Merge pull request #726 from dynata/NA-2088",
+      "files": [],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "version": "449ef49b0242",
+      "username": "zoltan.redai",
+      "comment": "[AE-8246]decomm dkjs-automated-sourcing",
+      "files": [
+        "dkjs-automated-sourcing-jobs/cloud-formation.template.yml",
+        "dkjs-automated-sourcing-jobs/group_vars/all.yml",
+        "dkjs-automated-sourcing-jobs/group_vars/dev.yml",
+        "dkjs-automated-sourcing-jobs/group_vars/production.yml",
+        "dkjs-automated-sourcing-jobs/group_vars/qa.yml",
+        "dkjs-automated-sourcing-jobs/inventory.ini"
+      ],
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "4135bbc6e8ac",
+      "username": "gabor.fial",
+      "comment": "UCommunicationsApiAcceptanceTest - add import for communication model",
+      "files": [
+        "gateway/unifiedApi/NexusApi/src/integTest/groovy/com/dynata/rest/gateway/nexusapi/rest/api/u1/nexus/project/acceptance/UCommunicationsApiAcceptanceTest.groovy"
+      ],
+      "deployedAt": "20261208T120118+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "c24046e6319c",
+      "username": "zoltan.szotak",
+      "comment": "[PAC-922] Update quotas at full project setup - quota and status fixes at creation (#5828)",
+      "files": [
+        "gateway/unifiedApi/DemandApi/src/integTest/groovy/com/surveysampling/rest/demandapi/clients/NexusApiTestFeignClient.java",
+        "gateway/unifiedApi/DemandApi/src/integTest/groovy/com/surveysampling/rest/demandapi/v1/acceptance/workflow/DemandUtil.groovy",
+        "gateway/unifiedApi/DemandApi/src/integTest/groovy/com/surveysampling/rest/demandapi/v1/acceptance/workflow/ProjectCreationTest.groovy",
+        "gateway/unifiedApi/DemandApi/src/main/java/com/surveysampling/rest/demandapi/v1/service/SegmentDetailsMapper.java",
+        "gateway/unifiedApi/DemandApi/src/test/groovy/com/surveysampling/rest/demandapi/v1/service/ProgrammaticProjectAssemblerTest.groovy",
+        "gateway/unifiedApi/DemandApi/src/test/groovy/com/surveysampling/rest/demandapi/v1/service/SegmentDetailsMapperTest.groovy",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/quotagroups/quotagroupid/QuotaGroupPersistImpl.java",
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/QuotaGroupPersistImplTest.groovy"
+      ],
+      "deployedAt": "20261208T120118+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "3dc781f37c25",
+      "username": "norbert.farkas",
+      "comment": "[NXS-14629] String response body",
+      "files": [
+        "gateway/unifiedApi/NexusApi/src/integTest/groovy/com/dynata/rest/gateway/nexusapi/rest/api/u1/nexus/project/acceptance/UCommunicationsApiAcceptanceTest.groovy"
+      ],
+      "deployedAt": "20261208T120118+0000"
     }
   ],
-  "qaDeployChanges": [],
-  "qaDeployServices": [],
-  "clusters": [],
-  "failures": [],
+  "qaDeployServices": [
+    {
+      "service": "DemandApi",
+      "commits": 2,
+      "latestTicket": "",
+      "latestComment": "DemandApi - default audience group name when null",
+      "deployedAt": "20261208T135053+0000"
+    },
+    {
+      "service": "ResourcesForTesting",
+      "commits": 24,
+      "latestTicket": "",
+      "latestComment": "Added xlarge instanceType to OpenSearchDomain settings.",
+      "deployedAt": "20261208T125240+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "commits": 3,
+      "latestTicket": "",
+      "latestComment": "UCommunicationsApiAcceptanceTest - add import for communication model",
+      "deployedAt": "20261208T120118+0000"
+    }
+  ],
+  "clusters": [
+    {
+      "label": "other",
+      "display": "other",
+      "count": 4,
+      "newCount": 4,
+      "sample": "software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Request ID: null) (SDK",
+      "why": "no dominant signature yet \u2014 open TeamCity details"
+    }
+  ],
+  "failures": [
+    {
+      "name": "initializationError",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Segment.SegmentsStatusAutoCloseTestSteps",
+      "newFailure": false,
+      "area": "Segment",
+      "cluster": "other",
+      "message": "software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Request ID: null) (SDK Attempt Count: 4)",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 PUT http://dk-project-quota-group-rest.nexus-ms-qa.dynata.com:8080/api/QuotaGroup/u1/quotaGroups/118932523/core\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Reques\u2026"
+    },
+    {
+      "name": "initializationError",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Segment.SegmentsValidationTestSteps",
+      "newFailure": false,
+      "area": "Segment",
+      "cluster": "other",
+      "message": "software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Request ID: null) (SDK Attempt Count: 4)",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 POST http://dk-project-quota-group-rest.nexus-ms-qa.dynata.com:8080/api/QuotaGroup/u1/quotaGroups\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Request ID: null) (S\u2026"
+    },
+    {
+      "name": "initializationError",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Segment.SegmentsWorkflowTestSteps",
+      "newFailure": false,
+      "area": "Segment",
+      "cluster": "other",
+      "message": "software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Request ID: null) (SDK Attempt Count: 4)",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups 500{ \"errors\" : [ { \"callChain\" : [ \"QGDates\", \"HTTP 500 PUT http://dk-project-quota-group-rest.nexus-ms-qa.dynata.com:8080/api/QuotaGroup/u1/quotaGroups/118932525/dates\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code:\u2026"
+    },
+    {
+      "name": "initializationError",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Survey.SurveyEndLinkSecurityTestSteps",
+      "newFailure": false,
+      "area": "Survey",
+      "cluster": "other",
+      "message": "software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Request ID: null) (SDK Attempt Count: 4)",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 PUT http://dk-project-quota-group-rest.nexus-ms-qa.dynata.com:8080/api/QuotaGroup/u1/quotaGroups/118932526/core\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Reques\u2026"
+    }
+  ],
   "rulesNutshell": {
-    "headline": "Nightly was healthy \u2014 no new unmuted failures",
-    "tone": "ok",
-    "severity": "none",
+    "headline": "4 continuing failure(s) \u2014 no new unmuted fails",
+    "tone": "warn",
+    "severity": "low",
     "bullets": [
-      "Change NXS-14611: gergely.gimesi \u00b7 QuotaGroup, Segment",
-      "Change NXS-14611: gergely.gimesi \u00b7 Segment"
+      "4\u00d7 other \u2014 software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Request ID: null) (SDK"
     ],
-    "investigation": "No unmuted failures.",
+    "investigation": "Failures: 4\u00d7 other (no dominant signature yet).",
     "detail": {
-      "investigation": "Build changes that touch the same packages as new fails (best-effort path match \u2014 not proof of blame):",
+      "investigation": "No new unmuted failures; 4 continuing from prior runs. Failure types (new-first): (1) 4\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Segment (3), Survey (1). 3 service(s) (29 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Segment: initializationError [other]; Segment: initializationError [other]; Segment: initializationError [other]; Survey: initializationError [other].",
       "bullets": [
-        "Change NXS-14611: gergely.gimesi \u00b7 QuotaGroup, Segment",
-        "Change NXS-14611: gergely.gimesi \u00b7 Segment",
-        "NXS-14611 57c3eacdeff5 by gergely.gimesi \u2192 areas QuotaGroup, Segment (0 new fails) \u00b7 QuotaGroupHelper.groovy, SegmentStatusClonePreservationTestSteps.groovy",
-        "NXS-14611 58babd548bcc by gergely.gimesi \u2192 areas Segment (0 new fails) \u00b7 SegmentStatusClonePreservationTestSteps.groovy"
+        "4\u00d7 other \u2014 software.amazon.awssdk.services.sns.model.SnsException:(Service: Sns, Status Code: 500, Request ID: null) (SDK",
+        "[QA deploy: DemandApi]  (2 commits) \u2014 DemandApi - default audience group name when null",
+        "[QA deploy: ResourcesForTesting]  (24 commits) \u2014 Added xlarge instanceType to OpenSearchDomain settings.",
+        "[QA deploy: NexusApiJ21]  (3 commits) \u2014 UCommunicationsApiAcceptanceTest - add import for communication model"
       ],
-      "newFailureAreas": [],
-      "likelyCauses": [
+      "newFailureAreas": [
         {
-          "version": "57c3eacdeff5",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14611",
-          "comment": "[NXS-14611] MS - AutoTest - segment counter units after adding a segment parameter to a launched audience",
-          "areas": [
-            "QuotaGroup",
-            "Segment"
-          ],
-          "hitNewFailures": 0,
-          "files": [
-            "QuotaGroupHelper.groovy",
-            "SegmentStatusClonePreservationTestSteps.groovy"
-          ]
+          "area": "Segment",
+          "newCount": 3
         },
         {
-          "version": "58babd548bcc",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14611",
-          "comment": "[NXS-14611] MS - AutoTest - assert current behaviour: GENDER segments get no new detailsTable units on a launched audience",
-          "areas": [
-            "Segment"
-          ],
-          "hitNewFailures": 0,
-          "files": [
-            "SegmentStatusClonePreservationTestSteps.groovy"
-          ]
+          "area": "Survey",
+          "newCount": 1
         }
-      ]
+      ],
+      "likelyCauses": []
     },
-    "suspectCommits": [
+    "suspectCommits": [],
+    "qaDeploySuspects": [
       {
-        "version": "073d652dd466",
-        "username": "105725861+gimesi13",
-        "comment": "Merge pull request #5806 from dynata/NXS-14611-segment-counter-units-after-launch",
-        "ticket": "NXS-14611",
-        "areas": []
+        "service": "DemandApi",
+        "version": "6a82a5a7abdc",
+        "username": "gabor.fial",
+        "comment": "DemandApi - default audience group name when null",
+        "ticket": "",
+        "deployedAt": "20261208T135053+0000",
+        "files": [
+          "ProgrammaticProjectAssembler.java",
+          "ProgrammaticProjectAssemblerTest.groovy"
+        ],
+        "scope": "qa-deploy"
       },
       {
-        "version": "58babd548bcc",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-14611] MS - AutoTest - assert current behaviour: GENDER segments get no new detailsTable units on a launched audience",
-        "ticket": "NXS-14611",
-        "areas": [
-          "Segment"
-        ]
+        "service": "DemandApi",
+        "version": "744eb5644162",
+        "username": "tamas.gyarmati",
+        "comment": "NXS-13931 - NxsSqsToMongoLambda read mongo before insert",
+        "ticket": "NXS-13931",
+        "deployedAt": "20261208T135053+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
       },
       {
-        "version": "57c3eacdeff5",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-14611] MS - AutoTest - segment counter units after adding a segment parameter to a launched audience",
-        "ticket": "NXS-14611",
-        "areas": [
-          "QuotaGroup",
-          "Segment"
-        ]
+        "service": "ResourcesForTesting",
+        "version": "a0cd7ba3dae2",
+        "username": "zsolt.remenyik",
+        "comment": "Added xlarge instanceType to OpenSearchDomain settings.",
+        "ticket": "",
+        "deployedAt": "20261208T125240+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "ResourcesForTesting",
+        "version": "2b0031aaab6d",
+        "username": "gandriys",
+        "comment": "Merge pull request #740 from dynata/DN-4778-move-preview-endpoint-to-gateway",
+        "ticket": "",
+        "deployedAt": "20261208T125240+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "ResourcesForTesting",
+        "version": "17c85b25ed4e",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4778] Expose POST segmentConditions preview on the project-backend-plus API gateway",
+        "ticket": "",
+        "deployedAt": "20261208T125240+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "ResourcesForTesting",
+        "version": "7f88373d0fbe",
+        "username": "rob.beattie",
+        "comment": "Merge pull request #725 from dynata/DQI-4763-report-ui",
+        "ticket": "",
+        "deployedAt": "20261208T125240+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "ResourcesForTesting",
+        "version": "347b204c2c0d",
+        "username": "rob.beattie",
+        "comment": "DQI-4763 Add report queue table and bucket to dq-report-api and split dq-report-ui listener rules",
+        "ticket": "",
+        "deployedAt": "20261208T125240+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "all.yml",
+          "dev.yml",
+          "production.yml",
+          "qa.yml",
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "ResourcesForTesting",
+        "version": "9bb9c643e036",
+        "username": "rob.beattie",
+        "comment": "DQI-4763 Set Entra tenant and client IDs for dq-report-ui",
+        "ticket": "",
+        "deployedAt": "20261208T125240+0000",
+        "files": [
+          "all.yml",
+          "dev.yml",
+          "production.yml",
+          "qa.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "ResourcesForTesting",
+        "version": "43a05293ebe5",
+        "username": "rob.beattie",
+        "comment": "DQI-4763 Add dq-report-ui deployment and route API paths for dq-report-api",
+        "ticket": "",
+        "deployedAt": "20261208T125240+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "cloud-formation.template.yml",
+          "all.yml",
+          "dev.yml",
+          "production.yml",
+          "qa.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "ResourcesForTesting",
+        "version": "96234a0e56e4",
+        "username": "brian.connolly",
+        "comment": "increase memory for log router",
+        "ticket": "",
+        "deployedAt": "20261208T125240+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
       }
-    ],
-    "qaDeploySuspects": []
+    ]
   },
   "contractDrift": {
-    "newCount": 3,
+    "newCount": 4,
     "baselineCount": 60,
-    "currentCount": 54,
+    "currentCount": 55,
     "examples": [
       "PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.",
+      "POST /u1/nexus/quotaGroups 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups'.",
       "POST /u1/nexus/quotaGroups/search/ids 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/ids'.",
       "POST /u1/nexus/quotaGroups/search/labels 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/labels'."
     ]
