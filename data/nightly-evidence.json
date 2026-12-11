@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-10T03:12Z",
+  "generatedAt": "2026-12-11T03:10Z",
   "build": {
-    "number": "3.0.2790",
-    "buildId": "9820126",
+    "number": "3.0.2791",
+    "buildId": "9821929",
     "status": "SUCCESS",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9820126",
-    "durationSec": 2389.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9821929",
+    "durationSec": 2369.0
   },
   "summary": {
     "tests": 1559,
@@ -17,171 +17,234 @@
     "muted": 64,
     "newFailed": 0,
     "passRate": 100.0,
-    "timeSec": 2389.0
+    "timeSec": 2369.0
   },
   "prior": {
-    "buildId": "9761799",
-    "number": "3.0.2789",
-    "status": "FAILURE",
-    "statusText": "Tests failed: 4, passed: 1436, muted: 61",
-    "startDate": "20261209T023006+0000",
-    "durationSec": 2438.0,
-    "failed": 4,
-    "passed": 1436,
+    "buildId": "9820126",
+    "number": "3.0.2790",
+    "status": "SUCCESS",
+    "statusText": "Tests passed: 1495, muted: 64",
+    "startDate": "20261210T023220+0000",
+    "durationSec": 2389.0,
+    "failed": 0,
+    "passed": 1495,
     "newFailed": 0
   },
   "changes": [],
   "qaDeployChanges": [
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiJ21",
+      "version": "71b2a023faf6",
+      "username": "andras.banszki",
+      "comment": "[NXS-14686] MS - NexusApi - depend on UNexusModel with preview percentScale",
+      "files": [
+        "gateway/unifiedApi/NexusApi/build.gradle",
+        "gateway/unifiedApi/NexusApi/src/integTest/groovy/com/dynata/rest/gateway/nexusapi/rest/api/u1/nexus/quotaGroups/UQuotaGroupConditionsApiAcceptanceTest.groovy"
+      ],
+      "deployedAt": "20261210T163833+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "e4c158208a17",
+      "username": "laszlo.szalkai",
+      "comment": "[AE-8120] Drop invalid header fields on the shared ALBs (#746)",
+      "files": [
+        "ae-edge-internal-load-balancer/cloud-formation.template.yml",
+        "ae-internal-load-balancer/cloud-formation.template.yml",
+        "ae-legacy-internal-load-balancer/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261210T163833+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "1aeefab2035e",
+      "username": "laszlo.szalkai",
+      "comment": "[AE-8118] Route the ALB on X-Dynata-Service (#731)",
+      "files": [
+        "ae-end-link-gateway/cloud-formation.template.yml",
+        "ae-end-link-gateway/group_vars/all.yml",
+        "ae-legacy-survey-flow-controller/group_vars/all.yml"
+      ],
+      "deployedAt": "20261210T163833+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "7f3e984349d3",
+      "username": "gandriys",
+      "comment": "Merge pull request #745 from dynata/DN-4793-move-api",
+      "files": [],
+      "deployedAt": "20261210T163833+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "f725694557a0",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4793] Expose PUT sourceSettings toggles on the project-backend-plus API gateway",
+      "files": [
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261210T163833+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "5b9b1ba4dfac",
+      "username": "sajak.upadhyaya",
+      "comment": "[FAI-571] fixing merge conflict",
+      "files": [
+        "ml-model-drift-monitor/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261210T163833+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "a167659eb0ac",
+      "username": "sajak.upadhyaya",
+      "comment": "[FAI-571] Bedrock flow for machine translation service",
+      "files": [
+        "ml-machine-translation-bedrock-flows/cloud-formation.template.yml",
+        "ml-machine-translation-bedrock-flows/group_vars/all.yml",
+        "ml-machine-translation-bedrock-flows/group_vars/production.yml",
+        "ml-model-drift-monitor/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261210T163833+0000"
+    },
+    {
+      "service": "NexusApiJ21",
       "version": "8ccc5f2b7753",
       "username": "laszlo.csontos",
       "comment": "[FAI-540] add model version",
       "files": [
         "ml-model-drift-monitor/group_vars/qa.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163833+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
-      "version": "9227b5cf42b8",
-      "username": "gyorgykrisztian.mitro",
-      "comment": "[NA-2107] DynataplusApi - High drop rate alert should be excluded from trigger | add fix",
+      "service": "NexusApiUI",
+      "version": "f66b607284ba",
+      "username": "andras.banszki",
+      "comment": "[NXS-14687] MS - NexusApiUI - depend on UNexusModel with preview percentScale",
       "files": [
-        "project/AlertTriggerRest/src/main/java/com/surveysampling/rest/alerttrigger/v1/configuration/CacheConfigurations.java",
-        "project/AlertTriggerRest/src/main/java/com/surveysampling/rest/alerttrigger/v1/messaging/AlertQuotaGroupEventProcessingHandler.java"
+        "gateway/unifiedApi/NexusApiUI/build.gradle",
+        "gateway/unifiedApi/NexusApiUI/src/integTest/groovy/com/dynata/rest/gateway/nexusuiapi/acceptance/u1/UQuotaGroupSegmentDetailsOldAccTest.groovy"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
-      "version": "c710b5e92dc2",
-      "username": "gyorgykrisztian.mitro",
-      "comment": "[NA-2107] DynataplusApi - High drop rate alert should be excluded from trigger",
-      "files": [
-        "project/AlertTriggerRest/src/main/java/com/surveysampling/rest/alerttrigger/v1/cache/ProjectCoreCache.java",
-        "project/AlertTriggerRest/src/main/java/com/surveysampling/rest/alerttrigger/v1/configuration/CacheConfigurations.java",
-        "project/AlertTriggerRest/src/main/java/com/surveysampling/rest/alerttrigger/v1/messaging/AlertQuotaGroupEventProcessingHandler.java",
-        "project/AlertTriggerRest/src/test/groovy/com/surveysampling/rest/alerttrigger/v1/messaging/AlertQuotaGroupEventProcessingHandlerTest.groovy"
-      ],
-      "deployedAt": "20261209T152308+0000"
-    },
-    {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "171334a1456a",
       "username": "attila.sikora",
       "comment": "[PAC-957]-EOS - SC - ProjectSearch not working with orderNumber/dubProjectId",
       "files": [
         "dk-project-project-search-rest/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "126d28d8291f",
       "username": "norbert.farkas",
       "comment": "sandbox prod 1 instance",
       "files": [
         "dk-project-sandbox-service-rest/group_vars/production.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "f4c46db09df4",
       "username": "csaba.deak",
       "comment": "Merge pull request #737 from dynata/NA-2066_Pes2QuotaGroupPollingService",
       "files": [],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "66a6f6c7fa89",
       "username": "brian.connolly",
       "comment": "Revert \"temporarily use cloudwatch logs to avoid sampling for qa testing\"",
       "files": [
         "ae-prioritization-engine/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "7a6fa10dcc96",
       "username": "brian.connolly",
       "comment": "add hijack",
       "files": [
         "ae-prioritization-engine-metrics/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "4147a2cc5352",
       "username": "brian.connolly",
       "comment": "disable the log router container temporarily.",
       "files": [
         "ae-prioritization-engine/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "8553501e212b",
       "username": "brian.connolly",
       "comment": "temporarily use cloudwatch logs to avoid sampling for qa testing",
       "files": [
         "ae-prioritization-engine/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "744eb5644162",
       "username": "tamas.gyarmati",
       "comment": "NXS-13931 - NxsSqsToMongoLambda read mongo before insert",
       "files": [
         "nxs-test-resources/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "a0cd7ba3dae2",
       "username": "zsolt.remenyik",
       "comment": "Added xlarge instanceType to OpenSearchDomain settings.",
       "files": [
         "st-parameter-service/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "2b0031aaab6d",
       "username": "gandriys",
       "comment": "Merge pull request #740 from dynata/DN-4778-move-preview-endpoint-to-gateway",
       "files": [],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "17c85b25ed4e",
       "username": "andrii.gorbatiuk",
       "comment": "[DN-4778] Expose POST segmentConditions preview on the project-backend-plus API gateway",
       "files": [
         "project-backend-plus-api-gateway/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "7f88373d0fbe",
       "username": "rob.beattie",
       "comment": "Merge pull request #725 from dynata/DQI-4763-report-ui",
       "files": [],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "347b204c2c0d",
       "username": "rob.beattie",
       "comment": "DQI-4763 Add report queue table and bucket to dq-report-api and split dq-report-ui listener rules",
@@ -194,10 +257,10 @@
         "dq-report-ui/cloud-formation.template.yml",
         "dq-report-ui/group_vars/all.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "9bb9c643e036",
       "username": "rob.beattie",
       "comment": "DQI-4763 Set Entra tenant and client IDs for dq-report-ui",
@@ -207,10 +270,10 @@
         "dq-report-ui/group_vars/production.yml",
         "dq-report-ui/group_vars/qa.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "43a05293ebe5",
       "username": "rob.beattie",
       "comment": "DQI-4763 Add dq-report-ui deployment and route API paths for dq-report-api",
@@ -222,82 +285,116 @@
         "dq-report-ui/group_vars/production.yml",
         "dq-report-ui/group_vars/qa.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "96234a0e56e4",
       "username": "brian.connolly",
       "comment": "increase memory for log router",
       "files": [
         "ae-prioritization-engine/cloud-formation.template.yml"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
+      "service": "NexusApiUI",
       "version": "65cdfde9d669",
       "username": "bradley.clawson",
       "comment": "Merge pull request #739 from dynata/DQI-4852VirtueJava25",
       "files": [],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T163026+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
-      "version": "d8d366e75856",
-      "username": "bradley.clawson",
-      "comment": "DQI-4852 Updating health Threshold",
+      "service": "SandboxServiceRestJ21",
+      "version": "bca0ea8cbb0a",
+      "username": "tamas.gyarmati",
+      "comment": "[NXS-14601] - SandboxServiceRest - scm valkey experiments",
       "files": [
-        "virtue/cloud-formation.template.yml"
+        "sandbox/SandboxServiceRest/build.gradle",
+        "sandbox/SandboxServiceRest/src/main/java/com/dynata/rest/gateway/nexusapisandbox/api/v1/sandbox/valkey/ValkeyController.java",
+        "sandbox/SandboxServiceRest/src/main/java/com/dynata/rest/gateway/nexusapisandbox/api/v1/sandbox/valkey/config/ValkeyCacheConfig.java",
+        "sandbox/SandboxServiceRest/src/main/java/com/surveysampling/rest/alertmonitoring/v2/SandboxServiceImpl.java",
+        "sandbox/SandboxServiceRest/src/main/java/com/surveysampling/rest/alertmonitoring/v2/component/SandboxSqsListener.java"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T153058+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
-      "version": "08fae1b4ef26",
-      "username": "richardlaszlo.sebok",
-      "comment": "[ST-4727] (ReplicationService) - Restore application logging to AWS cloudwatch.",
+      "service": "SandboxServiceRestJ21",
+      "version": "4de8d4408eb1",
+      "username": "norbert.farkas",
+      "comment": "force new build",
       "files": [
-        "st-replication-service/group_vars/dev.yml",
-        "st-replication-service/group_vars/prod.yml",
-        "st-replication-service/group_vars/qa.yml"
+        "sandbox/SandboxServiceRest/build.gradle"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T153058+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
-      "version": "f55f51a536dc",
-      "username": "weiqun.wang",
-      "comment": "Merge pull request #736 from dynata/cursor/ml-quality-score-endpoint-alarms-prod-only-4013",
-      "files": [],
-      "deployedAt": "20261209T152308+0000"
-    },
-    {
-      "service": "AlertTriggerRestJ21",
-      "version": "795ff3bf74fd",
-      "username": "cursoragent",
-      "comment": "fix(ml-quality-score-model): create endpoint alarms in prod only",
+      "service": "DetailsEditorRestJ21",
+      "version": "773070385323",
+      "username": "andras.banszki",
+      "comment": "[NXS-14684] MS - DetailsEditorRest - allow user requested decimal precision (#5843)",
       "files": [
-        "ml-quality-score-model/cloud-formation.template.yml"
+        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/defaults/USegmentedConditionsDefaultsService.java",
+        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/distribution/ParamGroups.java",
+        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/distribution/SegmentDistributor.java",
+        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/distribution/structure/ParameterCondition.java",
+        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/distribution/structure/base/ParameterGroup.java",
+        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/model/unifiedCopy/SegmentedParameterPreviewRequest.java",
+        "project/DetailsEditorRest/src/test/groovy/com/surveysampling/rest/detailseditor/u1/api/USegmentedConditionsDefaultsAPITest.groovy",
+        "project/DetailsEditorRest/src/test/groovy/com/surveysampling/rest/detailseditor/u1/components/defaults/USegmentedConditionsDefaultsServiceTest.groovy",
+        "project/DetailsEditorRest/src/test/groovy/com/surveysampling/rest/detailseditor/u1/components/distribution/ParamGroupsTest.groovy",
+        "project/DetailsEditorRest/src/test/groovy/com/surveysampling/rest/detailseditor/u1/components/distribution/SegmentDistributorTest.groovy",
+        "unified_api_j16/nxs_unified_api/UNexusModel/src/main/java/com/dynata/nexus/api/model/quotagroup/SegmentedParameterPreviewRequest.java"
       ],
-      "deployedAt": "20261209T152308+0000"
+      "deployedAt": "20261210T145954+0000"
     },
     {
-      "service": "AlertTriggerRestJ21",
-      "version": "2b08027a1cd4",
-      "username": "weiqun.wang",
-      "comment": "Merge pull request #733 from dynata/cursor/ml-quality-score-alarm-actions-prod-only-4013",
-      "files": [],
-      "deployedAt": "20261209T152308+0000"
+      "service": "CommunicationRestJ21",
+      "version": "c5470cd49d12",
+      "username": "norbert.farkas",
+      "comment": "communication templates metadata",
+      "files": [
+        "project/CommunicationRest/mongo_scripts/CommunicationTemplates_fill.js"
+      ],
+      "deployedAt": "20261210T125318+0000"
     }
   ],
   "qaDeployServices": [
     {
-      "service": "AlertTriggerRestJ21",
-      "commits": 25,
+      "service": "NexusApiJ21",
+      "commits": 8,
+      "latestTicket": "NXS-14686",
+      "latestComment": "[NXS-14686] MS - NexusApi - depend on UNexusModel with preview percentScale",
+      "deployedAt": "20261210T163833+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "commits": 18,
+      "latestTicket": "NXS-14687",
+      "latestComment": "[NXS-14687] MS - NexusApiUI - depend on UNexusModel with preview percentScale",
+      "deployedAt": "20261210T163026+0000"
+    },
+    {
+      "service": "SandboxServiceRestJ21",
+      "commits": 2,
+      "latestTicket": "NXS-14601",
+      "latestComment": "[NXS-14601] - SandboxServiceRest - scm valkey experiments",
+      "deployedAt": "20261210T153058+0000"
+    },
+    {
+      "service": "DetailsEditorRestJ21",
+      "commits": 1,
+      "latestTicket": "NXS-14684",
+      "latestComment": "[NXS-14684] MS - DetailsEditorRest - allow user requested decimal precision (#58",
+      "deployedAt": "20261210T145954+0000"
+    },
+    {
+      "service": "CommunicationRestJ21",
+      "commits": 7,
       "latestTicket": "",
-      "latestComment": "[FAI-540] add model version",
-      "deployedAt": "20261209T152308+0000"
+      "latestComment": "communication templates metadata",
+      "deployedAt": "20261210T125318+0000"
     }
   ],
   "clusters": [],
@@ -309,9 +406,13 @@
     "bullets": [],
     "investigation": "No unmuted failures.",
     "detail": {
-      "investigation": "1 service(s) (25 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra:",
+      "investigation": "5 service(s) (36 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra:",
       "bullets": [
-        "[QA deploy: AlertTriggerRestJ21]  (25 commits) \u2014 [FAI-540] add model version"
+        "[QA deploy: NexusApiJ21] NXS-14686 (8 commits) \u2014 [NXS-14686] MS - NexusApi - depend on UNexusModel with preview percentScale",
+        "[QA deploy: NexusApiUI] NXS-14687 (18 commits) \u2014 [NXS-14687] MS - NexusApiUI - depend on UNexusModel with preview percentScale",
+        "[QA deploy: SandboxServiceRestJ21] NXS-14601 (2 commits) \u2014 [NXS-14601] - SandboxServiceRest - scm valkey experiments",
+        "[QA deploy: DetailsEditorRestJ21] NXS-14684 (1 commit) \u2014 [NXS-14684] MS - DetailsEditorRest - allow user requested decimal precision (#58",
+        "[QA deploy: CommunicationRestJ21]  (7 commits) \u2014 communication templates metadata"
       ],
       "newFailureAreas": [],
       "likelyCauses": []
@@ -319,122 +420,127 @@
     "suspectCommits": [],
     "qaDeploySuspects": [
       {
-        "service": "AlertTriggerRestJ21",
+        "service": "NexusApiJ21",
+        "version": "71b2a023faf6",
+        "username": "andras.banszki",
+        "comment": "[NXS-14686] MS - NexusApi - depend on UNexusModel with preview percentScale",
+        "ticket": "NXS-14686",
+        "deployedAt": "20261210T163833+0000",
+        "files": [
+          "build.gradle",
+          "UQuotaGroupConditionsApiAcceptanceTest.groovy"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "e4c158208a17",
+        "username": "laszlo.szalkai",
+        "comment": "[AE-8120] Drop invalid header fields on the shared ALBs (#746)",
+        "ticket": "",
+        "deployedAt": "20261210T163833+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "cloud-formation.template.yml",
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "1aeefab2035e",
+        "username": "laszlo.szalkai",
+        "comment": "[AE-8118] Route the ALB on X-Dynata-Service (#731)",
+        "ticket": "",
+        "deployedAt": "20261210T163833+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "all.yml",
+          "all.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "7f3e984349d3",
+        "username": "gandriys",
+        "comment": "Merge pull request #745 from dynata/DN-4793-move-api",
+        "ticket": "",
+        "deployedAt": "20261210T163833+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "f725694557a0",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4793] Expose PUT sourceSettings toggles on the project-backend-plus API gateway",
+        "ticket": "",
+        "deployedAt": "20261210T163833+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "5b9b1ba4dfac",
+        "username": "sajak.upadhyaya",
+        "comment": "[FAI-571] fixing merge conflict",
+        "ticket": "",
+        "deployedAt": "20261210T163833+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
+        "version": "a167659eb0ac",
+        "username": "sajak.upadhyaya",
+        "comment": "[FAI-571] Bedrock flow for machine translation service",
+        "ticket": "",
+        "deployedAt": "20261210T163833+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "all.yml",
+          "production.yml",
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiJ21",
         "version": "8ccc5f2b7753",
         "username": "laszlo.csontos",
         "comment": "[FAI-540] add model version",
         "ticket": "",
-        "deployedAt": "20261209T152308+0000",
+        "deployedAt": "20261210T163833+0000",
         "files": [
           "qa.yml"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "AlertTriggerRestJ21",
-        "version": "9227b5cf42b8",
-        "username": "gyorgykrisztian.mitro",
-        "comment": "[NA-2107] DynataplusApi - High drop rate alert should be excluded from trigger | add fix",
-        "ticket": "",
-        "deployedAt": "20261209T152308+0000",
+        "service": "NexusApiUI",
+        "version": "f66b607284ba",
+        "username": "andras.banszki",
+        "comment": "[NXS-14687] MS - NexusApiUI - depend on UNexusModel with preview percentScale",
+        "ticket": "NXS-14687",
+        "deployedAt": "20261210T163026+0000",
         "files": [
-          "CacheConfigurations.java",
-          "AlertQuotaGroupEventProcessingHandler.java"
+          "build.gradle",
+          "UQuotaGroupSegmentDetailsOldAccTest.groovy"
         ],
         "scope": "qa-deploy"
       },
       {
-        "service": "AlertTriggerRestJ21",
-        "version": "c710b5e92dc2",
-        "username": "gyorgykrisztian.mitro",
-        "comment": "[NA-2107] DynataplusApi - High drop rate alert should be excluded from trigger",
-        "ticket": "",
-        "deployedAt": "20261209T152308+0000",
-        "files": [
-          "ProjectCoreCache.java",
-          "CacheConfigurations.java",
-          "AlertQuotaGroupEventProcessingHandler.java",
-          "AlertQuotaGroupEventProcessingHandlerTest.groovy"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "AlertTriggerRestJ21",
+        "service": "NexusApiUI",
         "version": "171334a1456a",
         "username": "attila.sikora",
         "comment": "[PAC-957]-EOS - SC - ProjectSearch not working with orderNumber/dubProjectId",
         "ticket": "",
-        "deployedAt": "20261209T152308+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "AlertTriggerRestJ21",
-        "version": "126d28d8291f",
-        "username": "norbert.farkas",
-        "comment": "sandbox prod 1 instance",
-        "ticket": "",
-        "deployedAt": "20261209T152308+0000",
-        "files": [
-          "production.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "AlertTriggerRestJ21",
-        "version": "f4c46db09df4",
-        "username": "csaba.deak",
-        "comment": "Merge pull request #737 from dynata/NA-2066_Pes2QuotaGroupPollingService",
-        "ticket": "",
-        "deployedAt": "20261209T152308+0000",
-        "files": [],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "AlertTriggerRestJ21",
-        "version": "66a6f6c7fa89",
-        "username": "brian.connolly",
-        "comment": "Revert \"temporarily use cloudwatch logs to avoid sampling for qa testing\"",
-        "ticket": "",
-        "deployedAt": "20261209T152308+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "AlertTriggerRestJ21",
-        "version": "7a6fa10dcc96",
-        "username": "brian.connolly",
-        "comment": "add hijack",
-        "ticket": "",
-        "deployedAt": "20261209T152308+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "AlertTriggerRestJ21",
-        "version": "4147a2cc5352",
-        "username": "brian.connolly",
-        "comment": "disable the log router container temporarily.",
-        "ticket": "",
-        "deployedAt": "20261209T152308+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "AlertTriggerRestJ21",
-        "version": "8553501e212b",
-        "username": "brian.connolly",
-        "comment": "temporarily use cloudwatch logs to avoid sampling for qa testing",
-        "ticket": "",
-        "deployedAt": "20261209T152308+0000",
+        "deployedAt": "20261210T163026+0000",
         "files": [
           "cloud-formation.template.yml"
         ],
