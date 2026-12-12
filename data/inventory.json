@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-12",
   "source": "source",
-  "features": 835,
-  "cases": 1579,
-  "specs": 119,
+  "features": 856,
+  "cases": 1600,
+  "specs": 120,
   "areas": 17,
-  "featuresWithSteps": 835,
-  "steps": 4118,
+  "featuresWithSteps": 856,
+  "steps": 4191,
   "byType": {
-    "CRUD": 259,
+    "CRUD": 267,
     "Validation": 228,
-    "Workflow": 159,
-    "Query": 104,
-    "Other": 70,
+    "Workflow": 169,
+    "Query": 105,
+    "Other": 72,
     "E2E": 15
   },
   "rows": [
@@ -2405,6 +2405,34 @@
     {
       "area": "Communication",
       "spec": "CommunicationCRUDTestSteps",
+      "name": "Cancelled communication is counted as cancelled for its quota group",
+      "type": "CRUD",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A quota group with one scheduled communication"
+        },
+        {
+          "phase": "when",
+          "label": "The quota group is cancelled on the communication"
+        },
+        {
+          "phase": "then",
+          "label": "The communication is counted as cancelled and no longer as scheduled"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
       "name": "Cancelling one quota group leaves the other quota group active",
       "type": "CRUD",
       "tags": [
@@ -2465,6 +2493,38 @@
     {
       "area": "Communication",
       "spec": "CommunicationCRUDTestSteps",
+      "name": "Communication counts of a quota group ignore the other quota groups of the communication",
+      "type": "CRUD",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "Two quota groups without communications"
+        },
+        {
+          "phase": "and",
+          "label": "One communication scheduled two days ahead for both, cancelled for the other quota group"
+        },
+        {
+          "phase": "when",
+          "label": "The communication status counts of the counted quota group are read"
+        },
+        {
+          "phase": "then",
+          "label": "Only its own entry is counted, as scheduled"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
       "name": "Communication without a schedule receives a near-future schedule",
       "type": "CRUD",
       "tags": [
@@ -2515,6 +2575,96 @@
         {
           "phase": "then",
           "label": "The communication is stored without custom text"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
+      "name": "Fieldwork shows no communications for a quota group without any",
+      "type": "CRUD",
+      "tags": [
+        "COMMUNICATION",
+        "FIELDWORK"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A quota group without communications"
+        },
+        {
+          "phase": "when",
+          "label": "The fieldwork of the quota group is opened"
+        },
+        {
+          "phase": "then",
+          "label": "Every communication status is listed with a zero count"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
+      "name": "Fieldwork shows the communication counts of the quota group",
+      "type": "CRUD",
+      "tags": [
+        "COMMUNICATION",
+        "FIELDWORK"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A quota group with one scheduled communication"
+        },
+        {
+          "phase": "when",
+          "label": "The fieldwork of the quota group is opened"
+        },
+        {
+          "phase": "then",
+          "label": "Fieldwork shows the scheduled communication with the same counts as the quota group"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
+      "name": "New communication is counted as scheduled for its quota group",
+      "type": "CRUD",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A quota group without communications"
+        },
+        {
+          "phase": "and",
+          "label": "A communication scheduled two days ahead for that quota group"
+        },
+        {
+          "phase": "when",
+          "label": "The communication status counts of the quota group are read"
+        },
+        {
+          "phase": "then",
+          "label": "Exactly one communication is counted and it is scheduled"
         }
       ]
     },
@@ -2603,6 +2753,59 @@
         {
           "phase": "and",
           "label": "The quota group is scheduled and the project list includes the communication"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
+      "name": "Saved communication is recorded in the project log",
+      "type": "CRUD",
+      "tags": [
+        "COMMUNICATION",
+        "CHANGE_ORDER"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A saved communication"
+        },
+        {
+          "phase": "when",
+          "label": "The project log records the new communication"
+        },
+        {
+          "phase": "then",
+          "label": "The entry belongs to the communication module of the project"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationCRUDTestSteps",
+      "name": "Template list offers the invite template",
+      "type": "Query",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "when",
+          "label": "The communication templates of the project are listed"
+        },
+        {
+          "phase": "then",
+          "label": "The invite template is offered with its display name"
         }
       ]
     },
@@ -3010,6 +3213,294 @@
         {
           "phase": "then",
           "label": "The communication is not found"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Cancelled quota group is not contacted while the other quota group is",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A second quota group that qualifies the same respondents"
+        },
+        {
+          "phase": "and",
+          "label": "An invite due at the next minute for both quota groups"
+        },
+        {
+          "phase": "when",
+          "label": "The second quota group is cancelled before the send time"
+        },
+        {
+          "phase": "then",
+          "label": "The active quota group is handed to Hermes"
+        },
+        {
+          "phase": "and",
+          "label": "The cancelled quota group gets no batch and stays cancelled"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Communication is handed to Hermes for the respondents of the quota group",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "An invite due at the next minute for a quota group that qualifies respondents from a value set"
+        },
+        {
+          "phase": "when",
+          "label": "The send time is reached"
+        },
+        {
+          "phase": "then",
+          "label": "The first batch is accepted by Hermes and carries its batch id"
+        },
+        {
+          "phase": "and",
+          "label": "The batch covers respondents from the qualified value set"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Failed communication is counted as an error for the quota group",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A quota group that does not qualify respondents from a value set"
+        },
+        {
+          "phase": "and",
+          "label": "An invite for that quota group that has failed to send"
+        },
+        {
+          "phase": "when",
+          "label": "The communication status counts of the quota group are read"
+        },
+        {
+          "phase": "then",
+          "label": "The failed communication is counted as an error and no longer as scheduled"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Hermes delivery progress is shown on the quota group",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "An invite that has been handed to Hermes"
+        },
+        {
+          "phase": "when",
+          "label": "Hermes reports progress for the batch"
+        },
+        {
+          "phase": "then",
+          "label": "The quota group shows the Hermes delivery state instead of scheduled"
+        },
+        {
+          "phase": "and",
+          "label": "The delivery summary accounts for every respondent handed to Hermes"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Invite without custom text is handed to Hermes",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "An invite due at the next minute without custom text"
+        },
+        {
+          "phase": "when",
+          "label": "The send time is reached"
+        },
+        {
+          "phase": "then",
+          "label": "The invite is accepted by Hermes"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Moving an invite to now sends it to the kept and the newly added quota group",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "An invite scheduled two days ahead for the quota group"
+        },
+        {
+          "phase": "and",
+          "label": "A second quota group that qualifies the same respondents"
+        },
+        {
+          "phase": "when",
+          "label": "The invite is moved to the next minute and the second quota group is added"
+        },
+        {
+          "phase": "then",
+          "label": "The kept quota group is handed to Hermes"
+        },
+        {
+          "phase": "and",
+          "label": "The added quota group is handed to Hermes"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Quota group without respondent IDs ends the communication in error",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "A quota group that does not qualify respondents from a value set"
+        },
+        {
+          "phase": "and",
+          "label": "An invite due at the next minute for that quota group"
+        },
+        {
+          "phase": "when",
+          "label": "The send time is reached"
+        },
+        {
+          "phase": "then",
+          "label": "A failed batch without a Hermes batch id is recorded"
+        },
+        {
+          "phase": "and",
+          "label": "The quota group shows the error"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Restoring a cancelled quota group sends the invite again",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "An invite due at the next minute whose quota group was cancelled"
+        },
+        {
+          "phase": "when",
+          "label": "The cancel flag is cleared before the send time"
+        },
+        {
+          "phase": "then",
+          "label": "The restored quota group is handed to Hermes"
+        }
+      ]
+    },
+    {
+      "area": "Communication",
+      "spec": "CommunicationWorkflowTestSteps",
+      "name": "Sent communication lists the Hermes batch of the quota group",
+      "type": "Workflow",
+      "tags": [
+        "COMMUNICATION"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "Communications",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "An invite that has been handed to Hermes"
+        },
+        {
+          "phase": "when",
+          "label": "The communication is read back"
+        },
+        {
+          "phase": "then",
+          "label": "The quota group lists the Hermes batch id"
         }
       ]
     },
@@ -7616,6 +8107,96 @@
     {
       "area": "PES",
       "spec": "Pes2NotificationTestSteps",
+      "name": "communication creation publishes COMMUNICATION_INSERTED on the Project FIFO topic",
+      "type": "Other",
+      "tags": [
+        "PES2",
+        "COMMUNICATION",
+        "PES"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "PES2 - quota group, project and survey change stream (per-entity FIFO topics)",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/Pes2NotificationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "communications are enabled with a topic for the project"
+        },
+        {
+          "phase": "when",
+          "label": "a communication is saved via the gateway"
+        },
+        {
+          "phase": "then",
+          "label": "a COMMUNICATION_INSERTED message carrying the saved communication is captured"
+        }
+      ]
+    },
+    {
+      "area": "PES",
+      "spec": "Pes2NotificationTestSteps",
+      "name": "communication topic update publishes COMMUNICATION_TOPIC_CHANGE on the Project FIFO topic",
+      "type": "CRUD",
+      "tags": [
+        "PES2",
+        "COMMUNICATION",
+        "PES"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "PES2 - quota group, project and survey change stream (per-entity FIFO topics)",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/Pes2NotificationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "a new topic translation for the project language"
+        },
+        {
+          "phase": "when",
+          "label": "the project communication topics are replaced via the gateway"
+        },
+        {
+          "phase": "then",
+          "label": "a COMMUNICATION_TOPIC_CHANGE message carrying the new topic is captured"
+        }
+      ]
+    },
+    {
+      "area": "PES",
+      "spec": "Pes2NotificationTestSteps",
+      "name": "communication update publishes COMMUNICATION_CHANGE on the Project FIFO topic",
+      "type": "CRUD",
+      "tags": [
+        "PES2",
+        "COMMUNICATION",
+        "PES"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "PES2 - quota group, project and survey change stream (per-entity FIFO topics)",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/Pes2NotificationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "a saved communication on a project with communications enabled"
+        },
+        {
+          "phase": "when",
+          "label": "the communication is updated via the gateway"
+        },
+        {
+          "phase": "then",
+          "label": "a COMMUNICATION_CHANGE message carrying the updated communication is captured"
+        }
+      ]
+    },
+    {
+      "area": "PES",
+      "spec": "Pes2NotificationTestSteps",
       "name": "default survey length update publishes SURVEY_LENGTH_CHANGE on the QuotaGroup FIFO topic",
       "type": "CRUD",
       "tags": [
@@ -7898,6 +8479,36 @@
         {
           "phase": "then",
           "label": "a TARGET_DATES_CHANGE message for this quota group is captured"
+        }
+      ]
+    },
+    {
+      "area": "PES",
+      "spec": "Pes2NotificationTestSteps",
+      "name": "quota group cancellation publishes COMMUNICATION_CHANGE on the Project FIFO topic",
+      "type": "Other",
+      "tags": [
+        "PES2",
+        "COMMUNICATION",
+        "PES"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "PES2 - quota group, project and survey change stream (per-entity FIFO topics)",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/Pes2NotificationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "a saved communication on a project with communications enabled"
+        },
+        {
+          "phase": "when",
+          "label": "the quota group is cancelled on the communication via the gateway"
+        },
+        {
+          "phase": "then",
+          "label": "a COMMUNICATION_CHANGE message showing the cancelled quota group is captured"
         }
       ]
     },
@@ -8307,6 +8918,36 @@
         {
           "phase": "then",
           "label": "a quotaGroupDetailsUpdated notification for bidIncidence is observed"
+        }
+      ]
+    },
+    {
+      "area": "PES",
+      "spec": "PesNotificationTestSteps",
+      "name": "communication topic update publishes projectPropertyUpdated notification",
+      "type": "Workflow",
+      "tags": [
+        "PES1",
+        "COMMUNICATION",
+        "PES"
+      ],
+      "owner": "Gergely Gimesi",
+      "feature": "PES1 - quota group, project and survey change notifications (notification bus)",
+      "cases": 1,
+      "file": "src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/PesNotificationTestSteps.groovy",
+      "ignored": false,
+      "steps": [
+        {
+          "phase": "given",
+          "label": "a new topic translation for the project language"
+        },
+        {
+          "phase": "when",
+          "label": "the project communication topics are replaced via the gateway"
+        },
+        {
+          "phase": "then",
+          "label": "a projectPropertyUpdated notification for communicationTopics is observed"
         }
       ]
     },

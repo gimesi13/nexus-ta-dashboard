@@ -1,552 +1,237 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T03:10Z",
+  "generatedAt": "2026-12-12T03:12Z",
   "build": {
-    "number": "3.0.2791",
-    "buildId": "9821929",
-    "status": "SUCCESS",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9821929",
-    "durationSec": 2369.0
+    "number": "3.0.2792",
+    "buildId": "9833938",
+    "status": "FAILURE",
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9833938",
+    "durationSec": 2481.0
   },
   "summary": {
-    "tests": 1559,
-    "passed": 1495,
-    "failures": 0,
+    "tests": 1580,
+    "passed": 1513,
+    "failures": 3,
     "errors": 0,
     "skipped": 0,
     "muted": 64,
-    "newFailed": 0,
-    "passRate": 100.0,
-    "timeSec": 2369.0
+    "newFailed": 3,
+    "passRate": 99.8,
+    "timeSec": 2481.0
   },
   "prior": {
-    "buildId": "9820126",
-    "number": "3.0.2790",
+    "buildId": "9821929",
+    "number": "3.0.2791",
     "status": "SUCCESS",
     "statusText": "Tests passed: 1495, muted: 64",
-    "startDate": "20261210T023220+0000",
-    "durationSec": 2389.0,
+    "startDate": "20261211T023028+0000",
+    "durationSec": 2369.0,
     "failed": 0,
     "passed": 1495,
     "newFailed": 0
   },
-  "changes": [],
-  "qaDeployChanges": [
+  "changes": [
     {
-      "service": "NexusApiJ21",
-      "version": "71b2a023faf6",
-      "username": "andras.banszki",
-      "comment": "[NXS-14686] MS - NexusApi - depend on UNexusModel with preview percentScale",
+      "version": "66842401386b",
+      "username": "gergely.gimesi",
+      "comment": "[NXS-14302] MS - AutoTest - link expected reds to NXS-14693 and NXS-14694",
       "files": [
-        "gateway/unifiedApi/NexusApi/build.gradle",
-        "gateway/unifiedApi/NexusApi/src/integTest/groovy/com/dynata/rest/gateway/nexusapi/rest/api/u1/nexus/quotaGroups/UQuotaGroupConditionsApiAcceptanceTest.groovy"
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy"
       ],
-      "deployedAt": "20261210T163833+0000"
+      "areas": [
+        "Communication"
+      ]
     },
     {
-      "service": "NexusApiJ21",
-      "version": "e4c158208a17",
-      "username": "laszlo.szalkai",
-      "comment": "[AE-8120] Drop invalid header fields on the shared ALBs (#746)",
+      "version": "6abc8a633401",
+      "username": "gergely.gimesi",
+      "comment": "[NXS-14302] MS - AutoTest - communication counts ignore the other quota groups of the communication",
       "files": [
-        "ae-edge-internal-load-balancer/cloud-formation.template.yml",
-        "ae-internal-load-balancer/cloud-formation.template.yml",
-        "ae-legacy-internal-load-balancer/cloud-formation.template.yml"
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy"
       ],
-      "deployedAt": "20261210T163833+0000"
+      "areas": [
+        "Communication"
+      ]
     },
     {
-      "service": "NexusApiJ21",
-      "version": "1aeefab2035e",
-      "username": "laszlo.szalkai",
-      "comment": "[AE-8118] Route the ALB on X-Dynata-Service (#731)",
+      "version": "37732d69e5f9",
+      "username": "gergely.gimesi",
+      "comment": "[NXS-14302] MS - AutoTest - CommunicationManager: Hermes hand-over, delivery status, counts, PES and project log",
       "files": [
-        "ae-end-link-gateway/cloud-formation.template.yml",
-        "ae-end-link-gateway/group_vars/all.yml",
-        "ae-legacy-survey-flow-controller/group_vars/all.yml"
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/CommunicationHelper.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/ConditionsHelper.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/ProjectHelper.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/specializedhelpers/PesMessagingHelper.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/config/TestKeys.java",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/QuotaGroupCommunicationsFeignClient.java",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/TestFeigns.java",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/Pes2NotificationTestSteps.groovy",
+        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/PesNotificationTestSteps.groovy"
       ],
-      "deployedAt": "20261210T163833+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "7f3e984349d3",
-      "username": "gandriys",
-      "comment": "Merge pull request #745 from dynata/DN-4793-move-api",
-      "files": [],
-      "deployedAt": "20261210T163833+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "f725694557a0",
-      "username": "andrii.gorbatiuk",
-      "comment": "[DN-4793] Expose PUT sourceSettings toggles on the project-backend-plus API gateway",
-      "files": [
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163833+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "5b9b1ba4dfac",
-      "username": "sajak.upadhyaya",
-      "comment": "[FAI-571] fixing merge conflict",
-      "files": [
-        "ml-model-drift-monitor/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163833+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "a167659eb0ac",
-      "username": "sajak.upadhyaya",
-      "comment": "[FAI-571] Bedrock flow for machine translation service",
-      "files": [
-        "ml-machine-translation-bedrock-flows/cloud-formation.template.yml",
-        "ml-machine-translation-bedrock-flows/group_vars/all.yml",
-        "ml-machine-translation-bedrock-flows/group_vars/production.yml",
-        "ml-model-drift-monitor/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163833+0000"
-    },
-    {
-      "service": "NexusApiJ21",
-      "version": "8ccc5f2b7753",
-      "username": "laszlo.csontos",
-      "comment": "[FAI-540] add model version",
-      "files": [
-        "ml-model-drift-monitor/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261210T163833+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "f66b607284ba",
-      "username": "andras.banszki",
-      "comment": "[NXS-14687] MS - NexusApiUI - depend on UNexusModel with preview percentScale",
-      "files": [
-        "gateway/unifiedApi/NexusApiUI/build.gradle",
-        "gateway/unifiedApi/NexusApiUI/src/integTest/groovy/com/dynata/rest/gateway/nexusuiapi/acceptance/u1/UQuotaGroupSegmentDetailsOldAccTest.groovy"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "171334a1456a",
-      "username": "attila.sikora",
-      "comment": "[PAC-957]-EOS - SC - ProjectSearch not working with orderNumber/dubProjectId",
-      "files": [
-        "dk-project-project-search-rest/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "126d28d8291f",
-      "username": "norbert.farkas",
-      "comment": "sandbox prod 1 instance",
-      "files": [
-        "dk-project-sandbox-service-rest/group_vars/production.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "f4c46db09df4",
-      "username": "csaba.deak",
-      "comment": "Merge pull request #737 from dynata/NA-2066_Pes2QuotaGroupPollingService",
-      "files": [],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "66a6f6c7fa89",
-      "username": "brian.connolly",
-      "comment": "Revert \"temporarily use cloudwatch logs to avoid sampling for qa testing\"",
-      "files": [
-        "ae-prioritization-engine/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "7a6fa10dcc96",
-      "username": "brian.connolly",
-      "comment": "add hijack",
-      "files": [
-        "ae-prioritization-engine-metrics/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "4147a2cc5352",
-      "username": "brian.connolly",
-      "comment": "disable the log router container temporarily.",
-      "files": [
-        "ae-prioritization-engine/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "8553501e212b",
-      "username": "brian.connolly",
-      "comment": "temporarily use cloudwatch logs to avoid sampling for qa testing",
-      "files": [
-        "ae-prioritization-engine/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "744eb5644162",
-      "username": "tamas.gyarmati",
-      "comment": "NXS-13931 - NxsSqsToMongoLambda read mongo before insert",
-      "files": [
-        "nxs-test-resources/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "a0cd7ba3dae2",
-      "username": "zsolt.remenyik",
-      "comment": "Added xlarge instanceType to OpenSearchDomain settings.",
-      "files": [
-        "st-parameter-service/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "2b0031aaab6d",
-      "username": "gandriys",
-      "comment": "Merge pull request #740 from dynata/DN-4778-move-preview-endpoint-to-gateway",
-      "files": [],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "17c85b25ed4e",
-      "username": "andrii.gorbatiuk",
-      "comment": "[DN-4778] Expose POST segmentConditions preview on the project-backend-plus API gateway",
-      "files": [
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "7f88373d0fbe",
-      "username": "rob.beattie",
-      "comment": "Merge pull request #725 from dynata/DQI-4763-report-ui",
-      "files": [],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "347b204c2c0d",
-      "username": "rob.beattie",
-      "comment": "DQI-4763 Add report queue table and bucket to dq-report-api and split dq-report-ui listener rules",
-      "files": [
-        "dq-report-api/cloud-formation.template.yml",
-        "dq-report-api/group_vars/all.yml",
-        "dq-report-api/group_vars/dev.yml",
-        "dq-report-api/group_vars/production.yml",
-        "dq-report-api/group_vars/qa.yml",
-        "dq-report-ui/cloud-formation.template.yml",
-        "dq-report-ui/group_vars/all.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "9bb9c643e036",
-      "username": "rob.beattie",
-      "comment": "DQI-4763 Set Entra tenant and client IDs for dq-report-ui",
-      "files": [
-        "dq-report-ui/group_vars/all.yml",
-        "dq-report-ui/group_vars/dev.yml",
-        "dq-report-ui/group_vars/production.yml",
-        "dq-report-ui/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "43a05293ebe5",
-      "username": "rob.beattie",
-      "comment": "DQI-4763 Add dq-report-ui deployment and route API paths for dq-report-api",
-      "files": [
-        "dq-report-api/cloud-formation.template.yml",
-        "dq-report-ui/cloud-formation.template.yml",
-        "dq-report-ui/group_vars/all.yml",
-        "dq-report-ui/group_vars/dev.yml",
-        "dq-report-ui/group_vars/production.yml",
-        "dq-report-ui/group_vars/qa.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "96234a0e56e4",
-      "username": "brian.connolly",
-      "comment": "increase memory for log router",
-      "files": [
-        "ae-prioritization-engine/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "NexusApiUI",
-      "version": "65cdfde9d669",
-      "username": "bradley.clawson",
-      "comment": "Merge pull request #739 from dynata/DQI-4852VirtueJava25",
-      "files": [],
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "SandboxServiceRestJ21",
-      "version": "bca0ea8cbb0a",
-      "username": "tamas.gyarmati",
-      "comment": "[NXS-14601] - SandboxServiceRest - scm valkey experiments",
-      "files": [
-        "sandbox/SandboxServiceRest/build.gradle",
-        "sandbox/SandboxServiceRest/src/main/java/com/dynata/rest/gateway/nexusapisandbox/api/v1/sandbox/valkey/ValkeyController.java",
-        "sandbox/SandboxServiceRest/src/main/java/com/dynata/rest/gateway/nexusapisandbox/api/v1/sandbox/valkey/config/ValkeyCacheConfig.java",
-        "sandbox/SandboxServiceRest/src/main/java/com/surveysampling/rest/alertmonitoring/v2/SandboxServiceImpl.java",
-        "sandbox/SandboxServiceRest/src/main/java/com/surveysampling/rest/alertmonitoring/v2/component/SandboxSqsListener.java"
-      ],
-      "deployedAt": "20261210T153058+0000"
-    },
-    {
-      "service": "SandboxServiceRestJ21",
-      "version": "4de8d4408eb1",
-      "username": "norbert.farkas",
-      "comment": "force new build",
-      "files": [
-        "sandbox/SandboxServiceRest/build.gradle"
-      ],
-      "deployedAt": "20261210T153058+0000"
-    },
-    {
-      "service": "DetailsEditorRestJ21",
-      "version": "773070385323",
-      "username": "andras.banszki",
-      "comment": "[NXS-14684] MS - DetailsEditorRest - allow user requested decimal precision (#5843)",
-      "files": [
-        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/defaults/USegmentedConditionsDefaultsService.java",
-        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/distribution/ParamGroups.java",
-        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/distribution/SegmentDistributor.java",
-        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/distribution/structure/ParameterCondition.java",
-        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/components/distribution/structure/base/ParameterGroup.java",
-        "project/DetailsEditorRest/src/main/java/com/surveysampling/rest/detailseditor/u1/model/unifiedCopy/SegmentedParameterPreviewRequest.java",
-        "project/DetailsEditorRest/src/test/groovy/com/surveysampling/rest/detailseditor/u1/api/USegmentedConditionsDefaultsAPITest.groovy",
-        "project/DetailsEditorRest/src/test/groovy/com/surveysampling/rest/detailseditor/u1/components/defaults/USegmentedConditionsDefaultsServiceTest.groovy",
-        "project/DetailsEditorRest/src/test/groovy/com/surveysampling/rest/detailseditor/u1/components/distribution/ParamGroupsTest.groovy",
-        "project/DetailsEditorRest/src/test/groovy/com/surveysampling/rest/detailseditor/u1/components/distribution/SegmentDistributorTest.groovy",
-        "unified_api_j16/nxs_unified_api/UNexusModel/src/main/java/com/dynata/nexus/api/model/quotagroup/SegmentedParameterPreviewRequest.java"
-      ],
-      "deployedAt": "20261210T145954+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "version": "c5470cd49d12",
-      "username": "norbert.farkas",
-      "comment": "communication templates metadata",
-      "files": [
-        "project/CommunicationRest/mongo_scripts/CommunicationTemplates_fill.js"
-      ],
-      "deployedAt": "20261210T125318+0000"
+      "areas": [
+        "Communication",
+        "Conditions",
+        "PES",
+        "Project"
+      ]
     }
   ],
-  "qaDeployServices": [
+  "qaDeployChanges": [],
+  "qaDeployServices": [],
+  "clusters": [
     {
-      "service": "NexusApiJ21",
-      "commits": 8,
-      "latestTicket": "NXS-14686",
-      "latestComment": "[NXS-14686] MS - NexusApi - depend on UNexusModel with preview percentScale",
-      "deployedAt": "20261210T163833+0000"
+      "label": "assert_fail",
+      "display": "assertion Condition not satisfied",
+      "count": 2,
+      "newCount": 2,
+      "sample": "",
+      "why": "Spock assertion failed (fixture or response shape)"
     },
     {
-      "service": "NexusApiUI",
-      "commits": 18,
-      "latestTicket": "NXS-14687",
-      "latestComment": "[NXS-14687] MS - NexusApiUI - depend on UNexusModel with preview percentScale",
-      "deployedAt": "20261210T163026+0000"
-    },
-    {
-      "service": "SandboxServiceRestJ21",
-      "commits": 2,
-      "latestTicket": "NXS-14601",
-      "latestComment": "[NXS-14601] - SandboxServiceRest - scm valkey experiments",
-      "deployedAt": "20261210T153058+0000"
-    },
-    {
-      "service": "DetailsEditorRestJ21",
-      "commits": 1,
-      "latestTicket": "NXS-14684",
-      "latestComment": "[NXS-14684] MS - DetailsEditorRest - allow user requested decimal precision (#58",
-      "deployedAt": "20261210T145954+0000"
-    },
-    {
-      "service": "CommunicationRestJ21",
-      "commits": 7,
-      "latestTicket": "",
-      "latestComment": "communication templates metadata",
-      "deployedAt": "20261210T125318+0000"
+      "label": "other",
+      "display": "other",
+      "count": 1,
+      "newCount": 1,
+      "sample": "contents must not be null",
+      "why": "no dominant signature yet \u2014 open TeamCity details"
     }
   ],
-  "clusters": [],
-  "failures": [],
+  "failures": [
+    {
+      "name": "Sent communication lists the Hermes batch of the quota group",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationWorkflowTestSteps",
+      "newFailure": true,
+      "area": "Communication",
+      "cluster": "assert_fail",
+      "message": "Condition not satisfied:",
+      "detailsExcerpt": "Condition not satisfied: audience.batchIds == [handedOver.batchId] | | | | | | null | | caeecb5c-2ad1-4f12-a3b9-4ae20d3a191b | | [batchCounter:1, batchId:caeecb5c-2ad1-4f12-a3b9-4ae20d3a191b, batchStatus:SUCCESS, valueCount:2, minRespondentId:1503055446, maxRespondentId:1503083345] | false <com.dynata.nexus.api.model.communication.QuotaGroupCommunication@24fc9aa5 quotaGroupId=118937562 canceled=f\u2026"
+    },
+    {
+      "name": "Failed communication is counted as an error for the quota group",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationWorkflowTestSteps",
+      "newFailure": true,
+      "area": "Communication",
+      "cluster": "assert_fail",
+      "message": "Condition not satisfied:",
+      "detailsExcerpt": "Condition not satisfied: counts[CommunicationStatus.ERROR] == 1 | || | | 0| false | class com.dynata.nexus.api.model.communication.CommunicationStatus [SCHEDULED:1, PENDING:0, ERROR:0, CANCELED:0, DELIVERED:0] at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationWorkflowTestSteps.Failed communication is counted as an error for the quota group(CommunicationWorkflowTestSt\u2026"
+    },
+    {
+      "name": "Invite without custom text is handed to Hermes",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationWorkflowTestSteps",
+      "newFailure": true,
+      "area": "Communication",
+      "cluster": "other",
+      "message": "contents must not be null",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/communications 400{ \"errors\" : [ { \"status\" : \"BAD_REQUEST\", \"message\" : \"contents must not be null\" } ], \"version\" : \"1.0\" } at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:37) at feign.InvocationContext.decodeError(InvocationContext.java:133) at feign.InvocationCo\u2026"
+    }
+  ],
   "rulesNutshell": {
-    "headline": "Nightly was healthy \u2014 no new unmuted failures",
-    "tone": "ok",
-    "severity": "none",
-    "bullets": [],
-    "investigation": "No unmuted failures.",
+    "headline": "3 new failures in Communication",
+    "tone": "warn",
+    "severity": "low",
+    "bullets": [
+      "2\u00d7 assertion Condition not satisfied",
+      "1\u00d7 other \u2014 contents must not be null",
+      "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
+      "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails"
+    ],
+    "investigation": "New fails: 2\u00d7 assertion Condition not satisfied; 1\u00d7 other (no dominant signature yet). Likely related to NXS-14302 gergely.gimesi `37732d69e5f9` (Communication, 3 new fails in overlap).",
     "detail": {
-      "investigation": "5 service(s) (36 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra:",
+      "investigation": "3 of 3 unmuted failures are new since the prior build (#3.0.2791, 0 fails). Failure types (new-first): (1) 2\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (2) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). Build changes that touch the same packages as new fails (best-effort path match \u2014 not proof of blame): Example new failures: Communication: Sent communication lists the Hermes batch of the quota group [assertion Condition not satisfied]; Communication: Failed communication is counted as an error for the quota group [assertion Condition not satisfied]; Communication: Invite without custom text is handed to Hermes [other].",
       "bullets": [
-        "[QA deploy: NexusApiJ21] NXS-14686 (8 commits) \u2014 [NXS-14686] MS - NexusApi - depend on UNexusModel with preview percentScale",
-        "[QA deploy: NexusApiUI] NXS-14687 (18 commits) \u2014 [NXS-14687] MS - NexusApiUI - depend on UNexusModel with preview percentScale",
-        "[QA deploy: SandboxServiceRestJ21] NXS-14601 (2 commits) \u2014 [NXS-14601] - SandboxServiceRest - scm valkey experiments",
-        "[QA deploy: DetailsEditorRestJ21] NXS-14684 (1 commit) \u2014 [NXS-14684] MS - DetailsEditorRest - allow user requested decimal precision (#58",
-        "[QA deploy: CommunicationRestJ21]  (7 commits) \u2014 communication templates metadata"
+        "2\u00d7 assertion Condition not satisfied",
+        "1\u00d7 other \u2014 contents must not be null",
+        "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
+        "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
+        "NXS-14302 37732d69e5f9 by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationHelper.groovy, ConditionsHelper.groovy, ProjectHelper.groovy, PesMessagingHelper.groovy, TestKeys.java, QuotaGroupCommunicationsFeignClient.java",
+        "NXS-14302 66842401386b by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationWorkflowTestSteps.groovy",
+        "NXS-14302 6abc8a633401 by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationCRUDTestSteps.groovy"
       ],
-      "newFailureAreas": [],
-      "likelyCauses": []
+      "newFailureAreas": [
+        {
+          "area": "Communication",
+          "newCount": 3
+        }
+      ],
+      "likelyCauses": [
+        {
+          "version": "37732d69e5f9",
+          "username": "gergely.gimesi",
+          "ticket": "NXS-14302",
+          "comment": "[NXS-14302] MS - AutoTest - CommunicationManager: Hermes hand-over, delivery status, counts, PES and project log",
+          "areas": [
+            "Communication"
+          ],
+          "hitNewFailures": 3,
+          "files": [
+            "CommunicationHelper.groovy",
+            "ConditionsHelper.groovy",
+            "ProjectHelper.groovy",
+            "PesMessagingHelper.groovy",
+            "TestKeys.java",
+            "QuotaGroupCommunicationsFeignClient.java"
+          ]
+        },
+        {
+          "version": "66842401386b",
+          "username": "gergely.gimesi",
+          "ticket": "NXS-14302",
+          "comment": "[NXS-14302] MS - AutoTest - link expected reds to NXS-14693 and NXS-14694",
+          "areas": [
+            "Communication"
+          ],
+          "hitNewFailures": 3,
+          "files": [
+            "CommunicationWorkflowTestSteps.groovy"
+          ]
+        },
+        {
+          "version": "6abc8a633401",
+          "username": "gergely.gimesi",
+          "ticket": "NXS-14302",
+          "comment": "[NXS-14302] MS - AutoTest - communication counts ignore the other quota groups of the communication",
+          "areas": [
+            "Communication"
+          ],
+          "hitNewFailures": 3,
+          "files": [
+            "CommunicationCRUDTestSteps.groovy"
+          ]
+        }
+      ]
     },
-    "suspectCommits": [],
-    "qaDeploySuspects": [
+    "suspectCommits": [
       {
-        "service": "NexusApiJ21",
-        "version": "71b2a023faf6",
-        "username": "andras.banszki",
-        "comment": "[NXS-14686] MS - NexusApi - depend on UNexusModel with preview percentScale",
-        "ticket": "NXS-14686",
-        "deployedAt": "20261210T163833+0000",
-        "files": [
-          "build.gradle",
-          "UQuotaGroupConditionsApiAcceptanceTest.groovy"
-        ],
-        "scope": "qa-deploy"
+        "version": "66842401386b",
+        "username": "gergely.gimesi",
+        "comment": "[NXS-14302] MS - AutoTest - link expected reds to NXS-14693 and NXS-14694",
+        "ticket": "NXS-14302",
+        "areas": [
+          "Communication"
+        ]
       },
       {
-        "service": "NexusApiJ21",
-        "version": "e4c158208a17",
-        "username": "laszlo.szalkai",
-        "comment": "[AE-8120] Drop invalid header fields on the shared ALBs (#746)",
-        "ticket": "",
-        "deployedAt": "20261210T163833+0000",
-        "files": [
-          "cloud-formation.template.yml",
-          "cloud-formation.template.yml",
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
+        "version": "6abc8a633401",
+        "username": "gergely.gimesi",
+        "comment": "[NXS-14302] MS - AutoTest - communication counts ignore the other quota groups of the communication",
+        "ticket": "NXS-14302",
+        "areas": [
+          "Communication"
+        ]
       },
       {
-        "service": "NexusApiJ21",
-        "version": "1aeefab2035e",
-        "username": "laszlo.szalkai",
-        "comment": "[AE-8118] Route the ALB on X-Dynata-Service (#731)",
-        "ticket": "",
-        "deployedAt": "20261210T163833+0000",
-        "files": [
-          "cloud-formation.template.yml",
-          "all.yml",
-          "all.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "7f3e984349d3",
-        "username": "gandriys",
-        "comment": "Merge pull request #745 from dynata/DN-4793-move-api",
-        "ticket": "",
-        "deployedAt": "20261210T163833+0000",
-        "files": [],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "f725694557a0",
-        "username": "andrii.gorbatiuk",
-        "comment": "[DN-4793] Expose PUT sourceSettings toggles on the project-backend-plus API gateway",
-        "ticket": "",
-        "deployedAt": "20261210T163833+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "5b9b1ba4dfac",
-        "username": "sajak.upadhyaya",
-        "comment": "[FAI-571] fixing merge conflict",
-        "ticket": "",
-        "deployedAt": "20261210T163833+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "a167659eb0ac",
-        "username": "sajak.upadhyaya",
-        "comment": "[FAI-571] Bedrock flow for machine translation service",
-        "ticket": "",
-        "deployedAt": "20261210T163833+0000",
-        "files": [
-          "cloud-formation.template.yml",
-          "all.yml",
-          "production.yml",
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiJ21",
-        "version": "8ccc5f2b7753",
-        "username": "laszlo.csontos",
-        "comment": "[FAI-540] add model version",
-        "ticket": "",
-        "deployedAt": "20261210T163833+0000",
-        "files": [
-          "qa.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiUI",
-        "version": "f66b607284ba",
-        "username": "andras.banszki",
-        "comment": "[NXS-14687] MS - NexusApiUI - depend on UNexusModel with preview percentScale",
-        "ticket": "NXS-14687",
-        "deployedAt": "20261210T163026+0000",
-        "files": [
-          "build.gradle",
-          "UQuotaGroupSegmentDetailsOldAccTest.groovy"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "NexusApiUI",
-        "version": "171334a1456a",
-        "username": "attila.sikora",
-        "comment": "[PAC-957]-EOS - SC - ProjectSearch not working with orderNumber/dubProjectId",
-        "ticket": "",
-        "deployedAt": "20261210T163026+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
+        "version": "37732d69e5f9",
+        "username": "gergely.gimesi",
+        "comment": "[NXS-14302] MS - AutoTest - CommunicationManager: Hermes hand-over, delivery status, counts, PES and project log",
+        "ticket": "NXS-14302",
+        "areas": [
+          "Communication"
+        ]
       }
-    ]
+    ],
+    "qaDeploySuspects": []
   },
   "contractDrift": {
     "newCount": 3,
