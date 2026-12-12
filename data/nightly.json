@@ -1785,28 +1785,22 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "3 new failures in Communication",
+    "headline": "3 new Communication failures, all in tests reworked by NXS-14302",
     "tone": "warn",
     "severity": "low",
     "cause": "code_change",
-    "causeText": "Possibly NXS-14302 by gergely.gimesi \u2014 touches Communication (3 overlapping new fails). Correlation only.",
-    "investigation": "New fails: 2\u00d7 assertion Condition not satisfied; 1\u00d7 other (no dominant signature yet). Likely related to NXS-14302 gergely.gimesi `37732d69e5f9` (Communication, 3 new fails in overlap).",
+    "causeText": "NXS-14302 (gergely.gimesi) reworked the Communication AutoTest steps/helpers and directly touches all 3 failing CommunicationWorkflow tests; not infra.",
+    "investigation": "All 3 new fails are in CommunicationWorkflowTestSteps \u2014 2 Spock assertions (Hermes batchIds; counts[ERROR]==1 got 0) and one 400 'contents must not be null' \u2014 matching files changed under NXS-14302.",
     "bullets": [
-      "2\u00d7 assertion Condition not satisfied",
-      "1\u00d7 other \u2014 contents must not be null",
-      "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
-      "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails"
+      "2\u00d7 assertion (Hermes batchIds; counts[ERROR]==1 got 0), 1\u00d7 400 'contents must not be null'",
+      "NXS-14302 \u00b7 gergely.gimesi touched CommunicationWorkflowTestSteps.groovy + Communication helpers (3/3 new fails)"
     ],
     "detail": {
-      "investigation": "3 of 3 unmuted failures are new since the prior build (#3.0.2791, 0 fails). Failure types (new-first): (1) 2\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (2) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). Build changes that touch the same packages as new fails (best-effort path match \u2014 not proof of blame): Example new failures: Communication: Sent communication lists the Hermes batch of the quota group [assertion Condition not satisfied]; Communication: Failed communication is counted as an error for the quota group [assertion Condition not satisfied]; Communication: Invite without custom text is handed to Hermes [other].",
+      "investigation": "All 3 new failures (vs 0 in #3.0.2791) are in CommunicationWorkflowTestSteps: two Spock assertions \u2014 audience.batchIds vs the handed-over Hermes batch, and counts[ERROR]==1 returning 0 \u2014 plus a 400 BAD_REQUEST 'contents must not be null' on POST /u1/nexus/projects/communications. All three map to NXS-14302 AutoTest commits by gergely.gimesi that reworked the same Communication steps/helpers (Hermes hand-over, delivery counts); none are infra (no timeouts/502/504).",
       "bullets": [
-        "2\u00d7 assertion Condition not satisfied",
-        "1\u00d7 other \u2014 contents must not be null",
-        "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
-        "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
-        "NXS-14302 37732d69e5f9 by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationHelper.groovy, ConditionsHelper.groovy, ProjectHelper.groovy, PesMessagingHelper.groovy, TestKeys.java, QuotaGroupCommunicationsFeignClient.java",
-        "NXS-14302 66842401386b by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationWorkflowTestSteps.groovy",
-        "NXS-14302 6abc8a633401 by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationCRUDTestSteps.groovy"
+        "Communication / CommunicationWorkflowTestSteps: 2\u00d7 Condition not satisfied (Hermes batchIds; counts[ERROR]==1 got 0)",
+        "Communication: 400 'contents must not be null' on POST /u1/nexus/projects/communications \u2014 request now missing contents",
+        "NXS-14302 gergely.gimesi (37732d69e5f9, 66842401386b, 6abc8a633401) changed the failing step classes + helpers \u2014 3/3 new fails overlap"
       ],
       "newFailureAreas": [
         {
@@ -1910,8 +1904,8 @@
     ],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2026-12-12T03:12Z",
+    "source": "llm",
+    "generatedAt": "2026-12-12T03:12:00Z",
     "buildNumber": "3.0.2792",
     "buildId": "9833938",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9833938",
