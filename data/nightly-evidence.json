@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-12T03:12Z",
+  "generatedAt": "2026-12-13T03:11Z",
   "build": {
-    "number": "3.0.2792",
-    "buildId": "9833938",
+    "number": "3.0.2793",
+    "buildId": "9834882",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9833938",
-    "durationSec": 2481.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9834882",
+    "durationSec": 2411.0
   },
   "summary": {
     "tests": 1580,
@@ -15,69 +15,22 @@
     "errors": 0,
     "skipped": 0,
     "muted": 64,
-    "newFailed": 3,
+    "newFailed": 0,
     "passRate": 99.8,
-    "timeSec": 2481.0
+    "timeSec": 2411.0
   },
   "prior": {
-    "buildId": "9821929",
-    "number": "3.0.2791",
-    "status": "SUCCESS",
-    "statusText": "Tests passed: 1495, muted: 64",
-    "startDate": "20261211T023028+0000",
-    "durationSec": 2369.0,
-    "failed": 0,
-    "passed": 1495,
-    "newFailed": 0
+    "buildId": "9833938",
+    "number": "3.0.2792",
+    "status": "FAILURE",
+    "statusText": "Tests failed: 3 (3 new), passed: 1513, muted: 64",
+    "startDate": "20261212T023022+0000",
+    "durationSec": 2481.0,
+    "failed": 3,
+    "passed": 1513,
+    "newFailed": 3
   },
-  "changes": [
-    {
-      "version": "66842401386b",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-14302] MS - AutoTest - link expected reds to NXS-14693 and NXS-14694",
-      "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy"
-      ],
-      "areas": [
-        "Communication"
-      ]
-    },
-    {
-      "version": "6abc8a633401",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-14302] MS - AutoTest - communication counts ignore the other quota groups of the communication",
-      "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy"
-      ],
-      "areas": [
-        "Communication"
-      ]
-    },
-    {
-      "version": "37732d69e5f9",
-      "username": "gergely.gimesi",
-      "comment": "[NXS-14302] MS - AutoTest - CommunicationManager: Hermes hand-over, delivery status, counts, PES and project log",
-      "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/CommunicationHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/ConditionsHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/ProjectHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/specializedhelpers/PesMessagingHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/config/TestKeys.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/QuotaGroupCommunicationsFeignClient.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/TestFeigns.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationCRUDTestSteps.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/Communication/CommunicationWorkflowTestSteps.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/Pes2NotificationTestSteps.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/steps/PES/PesNotificationTestSteps.groovy"
-      ],
-      "areas": [
-        "Communication",
-        "Conditions",
-        "PES",
-        "Project"
-      ]
-    }
-  ],
+  "changes": [],
   "qaDeployChanges": [],
   "qaDeployServices": [],
   "clusters": [
@@ -102,16 +55,16 @@
     {
       "name": "Sent communication lists the Hermes batch of the quota group",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationWorkflowTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "assert_fail",
       "message": "Condition not satisfied:",
-      "detailsExcerpt": "Condition not satisfied: audience.batchIds == [handedOver.batchId] | | | | | | null | | caeecb5c-2ad1-4f12-a3b9-4ae20d3a191b | | [batchCounter:1, batchId:caeecb5c-2ad1-4f12-a3b9-4ae20d3a191b, batchStatus:SUCCESS, valueCount:2, minRespondentId:1503055446, maxRespondentId:1503083345] | false <com.dynata.nexus.api.model.communication.QuotaGroupCommunication@24fc9aa5 quotaGroupId=118937562 canceled=f\u2026"
+      "detailsExcerpt": "Condition not satisfied: audience.batchIds == [handedOver.batchId] | | | | | | null | | 98a35478-7f9d-43c4-ac65-db488154d518 | | [batchCounter:1, batchId:98a35478-7f9d-43c4-ac65-db488154d518, batchStatus:SUCCESS, valueCount:2, minRespondentId:1503055446, maxRespondentId:1503083345] | false <com.dynata.nexus.api.model.communication.QuotaGroupCommunication@116efe65 quotaGroupId=118937562 canceled=f\u2026"
     },
     {
       "name": "Failed communication is counted as an error for the quota group",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationWorkflowTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "assert_fail",
       "message": "Condition not satisfied:",
@@ -120,7 +73,7 @@
     {
       "name": "Invite without custom text is handed to Hermes",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Communication.CommunicationWorkflowTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "Communication",
       "cluster": "other",
       "message": "contents must not be null",
@@ -128,26 +81,19 @@
     }
   ],
   "rulesNutshell": {
-    "headline": "3 new failures in Communication",
+    "headline": "3 continuing failure(s) \u2014 no new unmuted fails",
     "tone": "warn",
     "severity": "low",
     "bullets": [
       "2\u00d7 assertion Condition not satisfied",
-      "1\u00d7 other \u2014 contents must not be null",
-      "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
-      "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails"
+      "1\u00d7 other \u2014 contents must not be null"
     ],
-    "investigation": "New fails: 2\u00d7 assertion Condition not satisfied; 1\u00d7 other (no dominant signature yet). Likely related to NXS-14302 gergely.gimesi `37732d69e5f9` (Communication, 3 new fails in overlap).",
+    "investigation": "Failures: 2\u00d7 assertion Condition not satisfied; 1\u00d7 other (no dominant signature yet).",
     "detail": {
-      "investigation": "3 of 3 unmuted failures are new since the prior build (#3.0.2791, 0 fails). Failure types (new-first): (1) 2\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (2) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). Build changes that touch the same packages as new fails (best-effort path match \u2014 not proof of blame): Example new failures: Communication: Sent communication lists the Hermes batch of the quota group [assertion Condition not satisfied]; Communication: Failed communication is counted as an error for the quota group [assertion Condition not satisfied]; Communication: Invite without custom text is handed to Hermes [other].",
+      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 2\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (2) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). Example new failures: Communication: Sent communication lists the Hermes batch of the quota group [assertion Condition not satisfied]; Communication: Failed communication is counted as an error for the quota group [assertion Condition not satisfied]; Communication: Invite without custom text is handed to Hermes [other].",
       "bullets": [
         "2\u00d7 assertion Condition not satisfied",
-        "1\u00d7 other \u2014 contents must not be null",
-        "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
-        "Change NXS-14302: gergely.gimesi \u00b7 Communication \u00b7 3 overlapping new fails",
-        "NXS-14302 37732d69e5f9 by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationHelper.groovy, ConditionsHelper.groovy, ProjectHelper.groovy, PesMessagingHelper.groovy, TestKeys.java, QuotaGroupCommunicationsFeignClient.java",
-        "NXS-14302 66842401386b by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationWorkflowTestSteps.groovy",
-        "NXS-14302 6abc8a633401 by gergely.gimesi \u2192 areas Communication (3 new fails) \u00b7 CommunicationCRUDTestSteps.groovy"
+        "1\u00d7 other \u2014 contents must not be null"
       ],
       "newFailureAreas": [
         {
@@ -155,82 +101,9 @@
           "newCount": 3
         }
       ],
-      "likelyCauses": [
-        {
-          "version": "37732d69e5f9",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14302",
-          "comment": "[NXS-14302] MS - AutoTest - CommunicationManager: Hermes hand-over, delivery status, counts, PES and project log",
-          "areas": [
-            "Communication"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "CommunicationHelper.groovy",
-            "ConditionsHelper.groovy",
-            "ProjectHelper.groovy",
-            "PesMessagingHelper.groovy",
-            "TestKeys.java",
-            "QuotaGroupCommunicationsFeignClient.java"
-          ]
-        },
-        {
-          "version": "66842401386b",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14302",
-          "comment": "[NXS-14302] MS - AutoTest - link expected reds to NXS-14693 and NXS-14694",
-          "areas": [
-            "Communication"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "CommunicationWorkflowTestSteps.groovy"
-          ]
-        },
-        {
-          "version": "6abc8a633401",
-          "username": "gergely.gimesi",
-          "ticket": "NXS-14302",
-          "comment": "[NXS-14302] MS - AutoTest - communication counts ignore the other quota groups of the communication",
-          "areas": [
-            "Communication"
-          ],
-          "hitNewFailures": 3,
-          "files": [
-            "CommunicationCRUDTestSteps.groovy"
-          ]
-        }
-      ]
+      "likelyCauses": []
     },
-    "suspectCommits": [
-      {
-        "version": "66842401386b",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-14302] MS - AutoTest - link expected reds to NXS-14693 and NXS-14694",
-        "ticket": "NXS-14302",
-        "areas": [
-          "Communication"
-        ]
-      },
-      {
-        "version": "6abc8a633401",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-14302] MS - AutoTest - communication counts ignore the other quota groups of the communication",
-        "ticket": "NXS-14302",
-        "areas": [
-          "Communication"
-        ]
-      },
-      {
-        "version": "37732d69e5f9",
-        "username": "gergely.gimesi",
-        "comment": "[NXS-14302] MS - AutoTest - CommunicationManager: Hermes hand-over, delivery status, counts, PES and project log",
-        "ticket": "NXS-14302",
-        "areas": [
-          "Communication"
-        ]
-      }
-    ],
+    "suspectCommits": [],
     "qaDeploySuspects": []
   },
   "contractDrift": {
