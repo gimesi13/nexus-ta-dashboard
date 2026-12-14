@@ -1785,28 +1785,24 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "3 continuing failure(s) \u2014 no new unmuted fails",
+    "headline": "3 continuing Communication failures \u2014 no new failures, no infra timeouts",
     "tone": "warn",
     "severity": "low",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness.",
-    "investigation": "Failures: 2\u00d7 assertion Condition not satisfied; 1\u00d7 other (no dominant signature yet).",
+    "causeText": "No code changes and no QA deploys in the window, and no infra timeouts/502/504 \u2014 the three continuing Communication failures are Spock assertions and one 400 bad-request, pointing to test/data.",
+    "investigation": "All three failures are continuing (none new): 2\u00d7 Spock 'Condition not satisfied' assertions and 1\u00d7 400 'contents must not be null', all in Communication.",
     "bullets": [
-      "2\u00d7 assertion Condition not satisfied",
-      "1\u00d7 other \u2014 contents must not be null"
+      "2\u00d7 Spock assertion 'Condition not satisfied' (Communication) \u2014 not infra",
+      "1\u00d7 400 'contents must not be null' \u2014 test/data, not a timeout/502/504"
     ],
     "detail": {
-      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 2\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (2) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). Example new failures: Communication: Sent communication lists the Hermes batch of the quota group [assertion Condition not satisfied]; Communication: Failed communication is counted as an error for the quota group [assertion Condition not satisfied]; Communication: Invite without custom text is handed to Hermes [other].",
+      "investigation": "No new failures; all three are continuing from prior runs and all in Communication. The real messages are assertion/test-data, not infra: two Spock 'Condition not satisfied' assertions and one HTTP 400 BAD_REQUEST ('contents must not be null') \u2014 no SocketTimeout/502/504 \u2014 and `changes`/`qaDeployChanges` are empty, so no commit is implicated.",
       "bullets": [
-        "2\u00d7 assertion Condition not satisfied",
-        "1\u00d7 other \u2014 contents must not be null"
+        "Communication 'Sent communication lists the Hermes batch of the quota group' \u2014 Spock 'Condition not satisfied' (assertion)",
+        "Communication 'Failed communication is counted as an error for the quota group' \u2014 Spock 'Condition not satisfied' (assertion)",
+        "Communication 'Invite without custom text is handed to Hermes' \u2014 400 'contents must not be null' (test/data payload)"
       ],
-      "newFailureAreas": [
-        {
-          "area": "Communication",
-          "newCount": 3
-        }
-      ],
+      "newFailureAreas": [],
       "likelyCauses": []
     },
     "clusters": [
@@ -1830,8 +1826,8 @@
     "suspectCommits": [],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2026-12-14T03:15Z",
+    "source": "llm",
+    "generatedAt": "2026-12-14T03:16:00Z",
     "buildNumber": "3.0.2794",
     "buildId": "9835195",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9835195",
