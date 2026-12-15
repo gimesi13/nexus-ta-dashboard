@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-14T03:15Z",
+  "generatedAt": "2026-12-15T03:14Z",
   "build": {
-    "number": "3.0.2794",
-    "buildId": "9835195",
+    "number": "3.0.2795",
+    "buildId": "9840861",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9835195",
-    "durationSec": 2533.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9840861",
+    "durationSec": 2462.0
   },
   "summary": {
     "tests": 1580,
@@ -17,22 +17,394 @@
     "muted": 62,
     "newFailed": 0,
     "passRate": 99.8,
-    "timeSec": 2533.0
+    "timeSec": 2462.0
   },
   "prior": {
-    "buildId": "9834882",
-    "number": "3.0.2793",
+    "buildId": "9835195",
+    "number": "3.0.2794",
     "status": "FAILURE",
-    "statusText": "Tests failed: 3, passed: 1513, muted: 64",
-    "startDate": "20261213T023024+0000",
-    "durationSec": 2411.0,
+    "statusText": "Tests failed: 3, passed: 1515, muted: 62",
+    "startDate": "20261214T023243+0000",
+    "durationSec": 2533.0,
     "failed": 3,
-    "passed": 1513,
+    "passed": 1515,
     "newFailed": 0
   },
   "changes": [],
-  "qaDeployChanges": [],
-  "qaDeployServices": [],
+  "qaDeployChanges": [
+    {
+      "service": "NexusApiUI",
+      "version": "d15e0614e5c3",
+      "username": "81168944+mohacsiadam",
+      "comment": "Merge pull request #752 from dynata/ams-param-fix",
+      "files": [],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "d58b6ae79831",
+      "username": "adamlaszlo.mohacsi",
+      "comment": "[ams-param-fix]",
+      "files": [
+        "ams/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "3cea0f01e0d6",
+      "username": "60962201+gyarmatitamas",
+      "comment": "[NXS-14702] - NexusApiUI - use enableCommunicationMenu feature toggle (#5851)",
+      "files": [
+        "gateway/unifiedApi/NexusApiUI/src/main/java/com/dynata/rest/gateway/nexusuiapi/u1/nexus/projects/projectid/UProjectController.java",
+        "gateway/unifiedApi/NexusApiUI/src/test/groovy/com/dynata/rest/gateway/nexusuiapi/u1/UProjectsImplTest.groovy"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "b0945287a33e",
+      "username": "bresalio.nagy",
+      "comment": "Deleting ae-glue-jobs code",
+      "files": [
+        "ae-glue-jobs/cloud-formation.template.yml",
+        "ae-glue-jobs/group_vars/all.yml",
+        "ae-glue-jobs/group_vars/dev.yml",
+        "ae-glue-jobs/group_vars/production.yml",
+        "ae-glue-jobs/group_vars/qa.yml",
+        "ae-glue-jobs/pre_tasks.yml",
+        "ae-glue-jobs/publish.yml",
+        "ae-glue-jobs/resources/libs/retrying-1.3.4-py3-none-any.whl",
+        "ae-glue-jobs/resources/libs/snowflake_connector_python-2.3.8-py3-none-any.whl",
+        "ae-glue-jobs/resources/scripts/ae-transaction-manager-backfill-missing-transactions.py",
+        "ae-glue-jobs/resources/scripts/ae-transaction-manager-choice-backfill.py",
+        "ae-glue-jobs/resources/scripts/ae-transaction-manager-choice-export.py",
+        "ae-glue-jobs/resources/scripts/test.py",
+        "ae-glue-jobs/templates/s3bucket.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "1908ad3b7520",
+      "username": "rob.beattie",
+      "comment": "Merge pull request #751 from dynata/DQI-4763-report-ui-grace-period",
+      "files": [],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "2ae4a24a3852",
+      "username": "rob.beattie",
+      "comment": "DQI-4763 Give dq-report-ui tasks a health check grace period and deployment circuit breaker",
+      "files": [
+        "dq-report-ui/cloud-formation.template.yml",
+        "dq-report-ui/group_vars/all.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "06e6be0a5cf3",
+      "username": "lajos.pajger",
+      "comment": "[AE-8345] [TC] store unit of work sns messages in S3",
+      "files": [
+        "ae-traffic-control-sns-s3/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "64327e0af1a8",
+      "username": "lajos.pajger",
+      "comment": "[AE-8345] [TC] store unit of work sns messages in S3 (#750)",
+      "files": [
+        "ae-traffic-control-sns-s3/cloud-formation.template.yml",
+        "ae-traffic-control-sns-s3/group_vars/all.yml",
+        "ae-traffic-control-sns-s3/group_vars/dev.yml",
+        "ae-traffic-control-sns-s3/group_vars/production.yml",
+        "ae-traffic-control-sns-s3/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "ba4f22af07bc",
+      "username": "andras.banszki",
+      "comment": "[NXS-14697] MS - NexusApiUI - update swagger tag for AVAILABLE_DISTRIBUTIONS",
+      "files": [
+        "gateway/unifiedApi/NexusApiUI/src/main/java/com/dynata/rest/gateway/nexusuiapi/swagger/ApiDescriptions.java",
+        "gateway/unifiedApi/NexusApiUI/src/main/java/com/dynata/rest/gateway/nexusuiapi/u1/nexus/quotagroups/UQuotaGroupSegmentDetailsController.java"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "760eebee0e38",
+      "username": "norbert.farkas",
+      "comment": "[ST-5076] - MMRIncentive SQS filter policy fix",
+      "files": [
+        "supply-offer-service/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "91dbdabf4f7f",
+      "username": "matt.spencer",
+      "comment": "Merge pull request #748 from dynata/DQI-4854-autoscaling-cluster",
+      "files": [],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "450f1fdd4dc4",
+      "username": "cursoragent",
+      "comment": "DQI-4854: Use the imported ECS cluster for autoscaling and alarms",
+      "files": [
+        "dq-verify-service/cloud-formation.template.yml",
+        "dq-verify-service/group_vars/all.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "37f738c14fd4",
+      "username": "matt.spencer",
+      "comment": "Merge pull request #743 from dynata/DQI-4854-verify-service",
+      "files": [],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "d88d66a96fac",
+      "username": "cursoragent",
+      "comment": "DQI-4854: Trim AE references from comments",
+      "files": [
+        "dq-verify-service/cloud-formation.template.yml",
+        "dq-verify-service/group_vars/all.yml",
+        "dq-verify-service/group_vars/dev.yml",
+        "dq-verify-service/group_vars/production.yml",
+        "dq-verify-service/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "50ff468e77b8",
+      "username": "cursoragent",
+      "comment": "DQI-4854: Rename verify-service to dq-verify-service",
+      "files": [
+        "dq-verify-service/cloud-formation.template.yml",
+        "dq-verify-service/group_vars/all.yml",
+        "dq-verify-service/group_vars/dev.yml",
+        "dq-verify-service/group_vars/production.yml",
+        "dq-verify-service/group_vars/qa.yml",
+        "verify-service/cloud-formation.template.yml",
+        "verify-service/group_vars/all.yml",
+        "verify-service/group_vars/dev.yml",
+        "verify-service/group_vars/production.yml",
+        "verify-service/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "b81e294149f6",
+      "username": "eddy.chiang",
+      "comment": "Fix typo in RDS cluster parameter group name",
+      "files": [
+        "ae-drop-service-rds/group_vars/all.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "80370e3fd3f5",
+      "username": "eddy.chiang",
+      "comment": "Add RDS instance class to QA configuration",
+      "files": [
+        "ae-traffic-control-rds/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "d41b98251525",
+      "username": "eddy.chiang",
+      "comment": "Update RDS parameter group names and versions for 8.4",
+      "files": [
+        "ae-traffic-control-rds/group_vars/all.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "54b690fdbbd4",
+      "username": "eddy.chiang",
+      "comment": "Update RDS parameter group and engine version to 8.4",
+      "files": [
+        "ae-drop-service-rds/group_vars/all.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "db61efeb0ea4",
+      "username": "cursoragent",
+      "comment": "DQI-4854: give verify-service its own dedupe Firehose",
+      "files": [
+        "verify-service/cloud-formation.template.yml",
+        "verify-service/group_vars/all.yml",
+        "verify-service/group_vars/dev.yml",
+        "verify-service/group_vars/production.yml",
+        "verify-service/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "38311b1ce08d",
+      "username": "cursoragent",
+      "comment": "DQI-4854 - verify-service: carry over request-count autoscaling",
+      "files": [
+        "verify-service/cloud-formation.template.yml",
+        "verify-service/group_vars/all.yml",
+        "verify-service/group_vars/dev.yml",
+        "verify-service/group_vars/production.yml",
+        "verify-service/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiUI",
+      "version": "f7da6c4cdbef",
+      "username": "cursoragent",
+      "comment": "DQI-4854 - verify-service: add DQ deployment inventory",
+      "files": [
+        "verify-service/cloud-formation.template.yml",
+        "verify-service/group_vars/all.yml",
+        "verify-service/group_vars/dev.yml",
+        "verify-service/group_vars/production.yml",
+        "verify-service/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "eefe4da7b87b",
+      "username": "bence.csepe",
+      "comment": "[NXS-14672] MS - Change ProjectRest to set communicationSupported=true for all multiphase projects (#5849)",
+      "files": [
+        "gateway/unifiedApi/NexusApi/README.md",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/UProjectImpl.java",
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/projects/projectid/UProjectImplTest.groovy"
+      ],
+      "deployedAt": "20261214T125257+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "version": "f9b87de20751",
+      "username": "60962201+gyarmatitamas",
+      "comment": "[NXS-14606] - NexusApi - propagation should mark FAILED when source a\u2026 (#5835)",
+      "files": [
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/tracker/StartPropagationListener.java",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/tracker/components/ExclusionRulePropagator.java",
+        "gateway/unifiedApi/NexusApi/src/main/java/com/dynata/rest/gateway/nexusapi/api/u1/nexus/tracker/components/PropagationProgressReporter.java",
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/tracker/StartPropagationListenerTest.groovy",
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/tracker/components/ExclusionRulePropagatorTest.groovy",
+        "gateway/unifiedApi/NexusApi/src/test/groovy/com/dynata/rest/gateway/nexusapi/api/u1/nexus/tracker/components/PropagationProgressReporterTest.groovy"
+      ],
+      "deployedAt": "20261214T125257+0000"
+    },
+    {
+      "service": "NexusApiBosJ21",
+      "version": "0fd7cbd2d199",
+      "username": "bence.csepe",
+      "comment": "[NXS-14701] MS - NexusApiBos - move CrmFields QuoteDetails constructor to NexusApiBos (#5848)",
+      "files": [
+        "gateway/unifiedApi/NexusApiBos/README.md",
+        "gateway/unifiedApi/NexusApiBos/src/main/java/com/dynata/rest/gateway/nexusapibos/v1/api/D365ApiImpl.java",
+        "gateway/unifiedApi/NexusApiBos/src/test/groovy/com/dynata/rest/gateway/nexusapibos/v1/api/D365ApiTest.groovy"
+      ],
+      "deployedAt": "20261214T124237+0000"
+    },
+    {
+      "service": "NexusApiBosJ21",
+      "version": "e4c158208a17",
+      "username": "laszlo.szalkai",
+      "comment": "[AE-8120] Drop invalid header fields on the shared ALBs (#746)",
+      "files": [
+        "ae-edge-internal-load-balancer/cloud-formation.template.yml",
+        "ae-internal-load-balancer/cloud-formation.template.yml",
+        "ae-legacy-internal-load-balancer/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261214T124237+0000"
+    },
+    {
+      "service": "NexusApiBosJ21",
+      "version": "1aeefab2035e",
+      "username": "laszlo.szalkai",
+      "comment": "[AE-8118] Route the ALB on X-Dynata-Service (#731)",
+      "files": [
+        "ae-end-link-gateway/cloud-formation.template.yml",
+        "ae-end-link-gateway/group_vars/all.yml",
+        "ae-legacy-survey-flow-controller/group_vars/all.yml"
+      ],
+      "deployedAt": "20261214T124237+0000"
+    },
+    {
+      "service": "NexusApiBosJ21",
+      "version": "7f3e984349d3",
+      "username": "gandriys",
+      "comment": "Merge pull request #745 from dynata/DN-4793-move-api",
+      "files": [],
+      "deployedAt": "20261214T124237+0000"
+    },
+    {
+      "service": "NexusApiBosJ21",
+      "version": "f725694557a0",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4793] Expose PUT sourceSettings toggles on the project-backend-plus API gateway",
+      "files": [
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261214T124237+0000"
+    },
+    {
+      "service": "NexusApiBosJ21",
+      "version": "5b9b1ba4dfac",
+      "username": "sajak.upadhyaya",
+      "comment": "[FAI-571] fixing merge conflict",
+      "files": [
+        "ml-model-drift-monitor/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261214T124237+0000"
+    }
+  ],
+  "qaDeployServices": [
+    {
+      "service": "NexusApiUI",
+      "commits": 22,
+      "latestTicket": "",
+      "latestComment": "Merge pull request #752 from dynata/ams-param-fix",
+      "deployedAt": "20261214T150410+0000"
+    },
+    {
+      "service": "NexusApiJ21",
+      "commits": 2,
+      "latestTicket": "NXS-14672",
+      "latestComment": "[NXS-14672] MS - Change ProjectRest to set communicationSupported=true for all m",
+      "deployedAt": "20261214T125257+0000"
+    },
+    {
+      "service": "NexusApiBosJ21",
+      "commits": 9,
+      "latestTicket": "NXS-14701",
+      "latestComment": "[NXS-14701] MS - NexusApiBos - move CrmFields QuoteDetails constructor to NexusA",
+      "deployedAt": "20261214T124237+0000"
+    }
+  ],
   "clusters": [
     {
       "label": "assert_fail",
@@ -59,7 +431,7 @@
       "area": "Communication",
       "cluster": "assert_fail",
       "message": "Condition not satisfied:",
-      "detailsExcerpt": "Condition not satisfied: audience.batchIds == [handedOver.batchId] | | | | | | null | | 62030588-c711-40bd-9dd2-819f0d92bd58 | | [batchCounter:1, batchId:62030588-c711-40bd-9dd2-819f0d92bd58, batchStatus:SUCCESS, valueCount:2, minRespondentId:1503055446, maxRespondentId:1503083345] | false <com.dynata.nexus.api.model.communication.QuotaGroupCommunication@28941a68 quotaGroupId=118937562 canceled=f\u2026"
+      "detailsExcerpt": "Condition not satisfied: audience.batchIds == [handedOver.batchId] | | | | | | null | | dba36e09-fc4b-462b-8328-410fe94b3c7d | | [batchCounter:1, batchId:dba36e09-fc4b-462b-8328-410fe94b3c7d, batchStatus:SUCCESS, valueCount:2, minRespondentId:1503055446, maxRespondentId:1503083345] | false <com.dynata.nexus.api.model.communication.QuotaGroupCommunication@b859355 quotaGroupId=118937562 canceled=fa\u2026"
     },
     {
       "name": "Failed communication is counted as an error for the quota group",
@@ -90,10 +462,13 @@
     ],
     "investigation": "Failures: 2\u00d7 assertion Condition not satisfied; 1\u00d7 other (no dominant signature yet).",
     "detail": {
-      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 2\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (2) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). Example new failures: Communication: Sent communication lists the Hermes batch of the quota group [assertion Condition not satisfied]; Communication: Failed communication is counted as an error for the quota group [assertion Condition not satisfied]; Communication: Invite without custom text is handed to Hermes [other].",
+      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 2\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (2) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). 3 service(s) (33 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Communication: Sent communication lists the Hermes batch of the quota group [assertion Condition not satisfied]; Communication: Failed communication is counted as an error for the quota group [assertion Condition not satisfied]; Communication: Invite without custom text is handed to Hermes [other].",
       "bullets": [
         "2\u00d7 assertion Condition not satisfied",
-        "1\u00d7 other \u2014 contents must not be null"
+        "1\u00d7 other \u2014 contents must not be null",
+        "[QA deploy: NexusApiUI]  (22 commits) \u2014 Merge pull request #752 from dynata/ams-param-fix",
+        "[QA deploy: NexusApiJ21] NXS-14672 (2 commits) \u2014 [NXS-14672] MS - Change ProjectRest to set communicationSupported=true for all m",
+        "[QA deploy: NexusApiBosJ21] NXS-14701 (9 commits) \u2014 [NXS-14701] MS - NexusApiBos - move CrmFields QuoteDetails constructor to NexusA"
       ],
       "newFailureAreas": [
         {
@@ -104,7 +479,136 @@
       "likelyCauses": []
     },
     "suspectCommits": [],
-    "qaDeploySuspects": []
+    "qaDeploySuspects": [
+      {
+        "service": "NexusApiUI",
+        "version": "d15e0614e5c3",
+        "username": "81168944+mohacsiadam",
+        "comment": "Merge pull request #752 from dynata/ams-param-fix",
+        "ticket": "",
+        "deployedAt": "20261214T150410+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "d58b6ae79831",
+        "username": "adamlaszlo.mohacsi",
+        "comment": "[ams-param-fix]",
+        "ticket": "",
+        "deployedAt": "20261214T150410+0000",
+        "files": [
+          "qa.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "3cea0f01e0d6",
+        "username": "60962201+gyarmatitamas",
+        "comment": "[NXS-14702] - NexusApiUI - use enableCommunicationMenu feature toggle (#5851)",
+        "ticket": "NXS-14702",
+        "deployedAt": "20261214T150410+0000",
+        "files": [
+          "UProjectController.java",
+          "UProjectsImplTest.groovy"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "b0945287a33e",
+        "username": "bresalio.nagy",
+        "comment": "Deleting ae-glue-jobs code",
+        "ticket": "",
+        "deployedAt": "20261214T150410+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "all.yml",
+          "dev.yml",
+          "production.yml",
+          "qa.yml",
+          "pre_tasks.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "1908ad3b7520",
+        "username": "rob.beattie",
+        "comment": "Merge pull request #751 from dynata/DQI-4763-report-ui-grace-period",
+        "ticket": "",
+        "deployedAt": "20261214T150410+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "2ae4a24a3852",
+        "username": "rob.beattie",
+        "comment": "DQI-4763 Give dq-report-ui tasks a health check grace period and deployment circuit breaker",
+        "ticket": "",
+        "deployedAt": "20261214T150410+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "all.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "06e6be0a5cf3",
+        "username": "lajos.pajger",
+        "comment": "[AE-8345] [TC] store unit of work sns messages in S3",
+        "ticket": "",
+        "deployedAt": "20261214T150410+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "64327e0af1a8",
+        "username": "lajos.pajger",
+        "comment": "[AE-8345] [TC] store unit of work sns messages in S3 (#750)",
+        "ticket": "",
+        "deployedAt": "20261214T150410+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "all.yml",
+          "dev.yml",
+          "production.yml",
+          "qa.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "ba4f22af07bc",
+        "username": "andras.banszki",
+        "comment": "[NXS-14697] MS - NexusApiUI - update swagger tag for AVAILABLE_DISTRIBUTIONS",
+        "ticket": "NXS-14697",
+        "deployedAt": "20261214T150410+0000",
+        "files": [
+          "ApiDescriptions.java",
+          "UQuotaGroupSegmentDetailsController.java"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "NexusApiUI",
+        "version": "760eebee0e38",
+        "username": "norbert.farkas",
+        "comment": "[ST-5076] - MMRIncentive SQS filter policy fix",
+        "ticket": "",
+        "deployedAt": "20261214T150410+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      }
+    ]
   },
   "contractDrift": {
     "newCount": 3,
