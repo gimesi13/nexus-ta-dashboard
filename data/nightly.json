@@ -1785,31 +1785,24 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "3 continuing failure(s) \u2014 no new unmuted fails",
+    "headline": "3 continuing Communication failures, no new fails \u2014 stable vs the prior night.",
     "tone": "warn",
     "severity": "low",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness. NOTE: 3 service(s) were deployed to QA in this window (NexusApiUI, NexusApiJ21, NexusApiBosJ21) and were not evaluated against the failing endpoints \u2014 a backend regression cannot be ruled out (a TA-module path match is not proof of a product cause).",
-    "investigation": "Failures: 2\u00d7 assertion Condition not satisfied; 1\u00d7 other (no dominant signature yet).",
+    "causeText": "Pre-existing test/data drift in Communication (two Spock 'Condition not satisfied' assertions and one 400 'contents must not be null'), not infra and not from last evening's QA deploys, which landed after the same 3 failures already appeared in prior build 3.0.2794.",
+    "investigation": "All 3 failures are continuing (none new), confined to Communication, and show assertion/request-shape signatures with no timeout/502/504 \u2014 pointing to test/data rather than infra or tonight's deploys.",
     "bullets": [
-      "2\u00d7 assertion Condition not satisfied",
-      "1\u00d7 other \u2014 contents must not be null"
+      "2\u00d7 Spock 'Condition not satisfied' + 1\u00d7 400 'contents must not be null' \u2014 all Communication, all continuing",
+      "Same 3 failures in prior build 3.0.2794; QA deploys landed after, so not tonight's regression"
     ],
     "detail": {
-      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 2\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). (2) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Communication (3). 3 service(s) (33 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: Communication: Sent communication lists the Hermes batch of the quota group [assertion Condition not satisfied]; Communication: Failed communication is counted as an error for the quota group [assertion Condition not satisfied]; Communication: Invite without custom text is handed to Hermes [other].",
+      "investigation": "No new unmuted failures \u2014 all 3 continue from prior build 3.0.2794 and sit in Communication: two Spock 'Condition not satisfied' assertions and one 400 'contents must not be null' on POST /NexusApi/u1/nexus/projects/communications, with no timeout/502/504 infra signature. They predate last evening's QA deploys (prior run started 02:32, deploys at 15:04), so the signature is test fixture/request-shape drift rather than a fresh code regression; separately, contract drift shows 3 endpoints returning undefined 500s.",
       "bullets": [
-        "2\u00d7 assertion Condition not satisfied",
-        "1\u00d7 other \u2014 contents must not be null",
-        "[QA deploy: NexusApiUI]  (22 commits) \u2014 Merge pull request #752 from dynata/ams-param-fix",
-        "[QA deploy: NexusApiJ21] NXS-14672 (2 commits) \u2014 [NXS-14672] MS - Change ProjectRest to set communicationSupported=true for all m",
-        "[QA deploy: NexusApiBosJ21] NXS-14701 (9 commits) \u2014 [NXS-14701] MS - NexusApiBos - move CrmFields QuoteDetails constructor to NexusA"
+        "Communication: 2\u00d7 Spock 'Condition not satisfied' (Sent communication lists Hermes batch; Failed communication counted as error) \u2014 assertion/fixture",
+        "Communication: 1\u00d7 400 'contents must not be null' on POST .../projects/communications \u2014 request/data shape, not infra",
+        "Contract drift (separate lane): 3 endpoints returning undefined 500s \u2014 endlinkSecurity, quotaGroups/search/ids, quotaGroups/search/labels"
       ],
-      "newFailureAreas": [
-        {
-          "area": "Communication",
-          "newCount": 3
-        }
-      ],
+      "newFailureAreas": [],
       "likelyCauses": []
     },
     "clusters": [
@@ -1984,8 +1977,8 @@
         "deployedAt": "20261214T124237+0000"
       }
     ],
-    "source": "investigator",
-    "generatedAt": "2026-12-15T03:14Z",
+    "source": "llm",
+    "generatedAt": "2026-12-15T03:14:00Z",
     "buildNumber": "3.0.2795",
     "buildId": "9840861",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9840861",
