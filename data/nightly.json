@@ -1851,22 +1851,24 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "9 new failures \u2014 mainly QuotaGroup",
+    "headline": "9 new QuotaGroup failures \u2014 8 blocked by a read-only test project, 1 delivery-mode assertion.",
     "tone": "bad",
     "severity": "high",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness. NOTE: 1 service(s) were deployed to QA in this window (DynataPlusApiGateway) and were not evaluated against the failing endpoints \u2014 a backend regression cannot be ruled out (a TA-module path match is not proof of a product cause).",
-    "investigation": "New fails: 8\u00d7 other (no dominant signature yet); 1\u00d7 assertion Condition not satisfied. Vs prior #3.0.2795: up 6 total fails.",
+    "causeText": "The 8 \"Project is readonly!\" failures are all HTTP 409 CONFLICT against one quota-group project (118880143), i.e. a read-only test fixture \u2014 not QA infra (no timeouts/502/504) and not a product regression. The lone assertion failure (deliveryMode was STANDARD, expected ACCELERATED) is a separate response/fixture issue. The only QA deploy in the window (DN-4794, andrii.gorbatiuk) touches just a cloud-formation template on DynataPlusApiGateway for qualification sortOrder and does not map to the failing NexusApi quotaGroups/schedules endpoints, so it is not implicated.",
+    "investigation": "8\u00d7 QuotaGroup scheduling-validation tests fail with a 409 \"Project is readonly!\" on project 118880143 (read-only fixture, not infra); 1\u00d7 QuotaGroupDelivery assertion got deliveryMode STANDARD, expected ACCELERATED. No QA deploy in the window maps to these endpoints.",
     "bullets": [
-      "8\u00d7 other \u2014 Project is readonly!",
-      "1\u00d7 assertion Condition not satisfied"
+      "8\u00d7 QuotaGroup scheduling tests \u2014 409 \"Project is readonly!\" on project 118880143 (read-only fixture)",
+      "1\u00d7 QuotaGroupDelivery assertion \u2014 deliveryMode STANDARD, expected ACCELERATED"
     ],
     "detail": {
-      "investigation": "9 of 9 unmuted failures are new since the prior build (#3.0.2795, 3 fails). Failure types (new-first): (1) 8\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 1\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). Hot areas among new fails: QuotaGroup (9). 1 service(s) (2 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: QuotaGroup: Update quota group delivery settings: com.dynata.rest.gateway.nexusapi.rest.tests.steps.Qu [assertion Condition not satisfied]; QuotaGroup: Traffic schedule in the past is rejected [other]; QuotaGroup: More than two traffic schedules are rejected [other]; QuotaGroup: Two Start Traffic schedules are rejected [other].",
+      "investigation": "All 9 unmuted failures are new since prior build #3.0.2795 (3 fails) and all sit in QuotaGroup. (1) 8\u00d7 QuotaGroupSchedulingValidationTestSteps fail identically: each write to quotaGroups/118880143/schedules (and one saveDatesAndSchedules) returns HTTP 409 CONFLICT with \"Project is readonly!\". A single shared project being read-only blocks every scheduling write, so this is a test-data/fixture state problem (the project is locked/closed), not QA infra \u2014 there are no timeouts, SocketTimeout, 502 or 504. (2) 1\u00d7 QuotaGroupDeliveryTestSteps \"Update quota group delivery settings\" is a Spock assertion: updatedDelivery.deliveryMode == newDeliveryMode failed with STANDARD vs expected ACCELERATED \u2014 a response-shape/fixture assertion, unrelated to the readonly conflicts. (3) No code change is implicated: this test module had no commits (changes empty), and the one QA deploy in the window \u2014 DynataPlusApiGateway DN-4794 by andrii.gorbatiuk \u2014 only edits cloud-formation.template.yml to expose a qualification sortOrder path, which does not map to the failing quotaGroups/schedules endpoints. (4) Separately, contract drift shows 3 new endpoints returning undefined 500s (PATCH projects/{}/endlinkSecurity, POST quotaGroups/search/ids, POST quotaGroups/search/labels) \u2014 a distinct lane from these test failures.",
       "bullets": [
-        "8\u00d7 other \u2014 Project is readonly!",
-        "1\u00d7 assertion Condition not satisfied",
-        "[QA deploy: DynataPlusApiGateway]  (2 commits) \u2014 [DN-4794] Name the sortOrder path parameter audienceId"
+        "8\u00d7 QuotaGroupSchedulingValidationTestSteps \u2014 409 CONFLICT \"Project is readonly!\" on project 118880143 (schedules / saveDatesAndSchedules)",
+        "Read-only project is a shared fixture/data state, not infra \u2014 no timeouts/502/504 in any message",
+        "1\u00d7 QuotaGroupDeliveryTestSteps assertion \u2014 deliveryMode STANDARD, expected ACCELERATED (response/fixture)",
+        "No test-module commits; QA deploy DN-4794 (andrii.gorbatiuk) edits only a cloud-formation template for qualification sortOrder \u2014 does not map to quotaGroups/schedules",
+        "Contract drift (separate lane): 3 new undefined-500 endpoints \u2014 endlinkSecurity, quotaGroups/search/ids, quotaGroups/search/labels"
       ],
       "newFailureAreas": [
         {
@@ -1930,8 +1932,8 @@
         "deployedAt": "20261215T150111+0000"
       }
     ],
-    "source": "investigator",
-    "generatedAt": "2026-12-16T03:12Z",
+    "source": "llm",
+    "generatedAt": "2026-12-16T03:13Z",
     "buildNumber": "3.0.2796",
     "buildId": "9939641",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9939641",
