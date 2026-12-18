@@ -1851,23 +1851,28 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "9 new failures \u2014 mainly QuotaGroup",
+    "headline": "9 new QuotaGroup scheduling failures \u2014 QA project 118880140 is readonly (409 CONFLICT), not infra.",
     "tone": "bad",
     "severity": "high",
-    "cause": "mixed",
-    "causeText": "VCS changes present but none map onto the failing packages \u2014 likely test/data, correlate manually.",
-    "investigation": "New fails: 8\u00d7 other (no dominant signature yet); 1\u00d7 QA 504 timeout (QA gateway timed out (504)). Vs prior #3.0.2797: up 9 total fails.",
+    "cause": "test",
+    "causeText": "All 9 new failures are QuotaGroup scheduling writes rejected with HTTP 409 CONFLICT 'Project is readonly!' against the shared QA project 118880140 \u2014 a locked test-data/environment state, not an infra timeout (the 'QA 504' cluster label is wrong; the response body is a 409, not a 502/504/SocketTimeout). The only VCS changes are two NexusApiRegressionTests-own commits (NXS-14726, gergely.gimesi) touching automation/dashboard/docs and Communication contract helpers, none of which map to QuotaGroup scheduling, so no product code is implicated.",
+    "investigation": "Every new failure hits quotaGroups/118880140/schedules (one via /saveDatesAndSchedules) and returns 409 'Project is readonly!', so the project is locked rather than the gateway timing out. Unlock/reset project 118880140 (or retarget the suite at a writable project) and rerun; no product fix is indicated.",
     "bullets": [
-      "8\u00d7 other \u2014 Project is readonly!",
-      "1\u00d7 QA 504 timeout \u2014 Project is readonly!"
+      "9\u00d7 QuotaGroup scheduling \u2014 HTTP 409 CONFLICT 'Project is readonly!' on project 118880140",
+      "Not infra: the 'QA 504 timeout' cluster entry is actually a 409, no timeout/502/504 present",
+      "No product code implicated \u2014 NXS-14726 commits are test-module-only (dashboard/docs/Communication)"
     ],
     "detail": {
-      "investigation": "9 of 9 unmuted failures are new since the prior build (#3.0.2797, 0 fails). Failure types (new-first): (1) 8\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 1\u00d7 QA 504 timeout \u2014 QA gateway timed out (504) \u2014 infra / overloaded dependency. Hot areas among new fails: QuotaGroup (9). Build has VCS changes but none mapped cleanly onto failing step packages \u2014 correlate manually in TeamCity Changes. Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
+      "investigation": "All 9 of 9 unmuted failures are new versus the prior green build (#3.0.2797, 0 fails) and every one is in QuotaGroup (QuotaGroupSchedulingTestSteps). The real response in each stack trace is identical: HTTP 409 CONFLICT with body 'Project is readonly!' from quotaGroups/118880140/schedules (and /saveDatesAndSchedules for one case) \u2014 a deliberate backend business-rule rejection, not a SocketTimeout/502/504. The cluster signatures ('other', 'QA 504 timeout') are therefore misleading; none of these are infra timeouts. Root cause is test-data/environment state: the shared QA project 118880140 is locked readonly, so every scheduling write conflicts and the whole QuotaGroup scheduling spec fails together. The window's only VCS changes are two NexusApiRegressionTests-own commits by gergely.gimesi (NXS-14726) touching automation, dashboard, docs and Communication-area contract-validation helpers \u2014 none touch QuotaGroup scheduling and, as this test module's own code, cannot cause product failures. No qaDeploy product commits are recorded for the window. Remediation: unlock/reset project 118880140 (or retarget the suite at a writable project) and rerun; no product fix is indicated.",
       "bullets": [
-        "8\u00d7 other \u2014 Project is readonly!",
-        "1\u00d7 QA 504 timeout \u2014 Project is readonly!",
-        "NXS-14726: gergely.gimesi \u2014 NXS-14726-ta-dashboard-live-openapi-coverage trim to minimal fix",
-        "NXS-14726: gergely.gimesi \u2014 NXS-14726-ta-dashboard-live-openapi-coverage derive tested flag from nightly hits"
+        "9\u00d7 QuotaGroup scheduling writes rejected with HTTP 409 CONFLICT 'Project is readonly!' (project 118880140)",
+        "8 via /quotaGroups/118880140/schedules, 1 via /saveDatesAndSchedules \u2014 same readonly conflict",
+        "Not infra: no timeout/502/504; the 'QA 504 timeout' cluster label contradicts the 409 response body",
+        "Cause = test-data/environment: the shared QA project 118880140 is locked readonly",
+        "No product code implicated: NXS-14726 commits are test-module-only (automation/dashboard/docs/Communication helpers), none map to QuotaGroup",
+        "No qaDeploy backend commits recorded in the window",
+        "Contract drift (separate lane): 3 new OpenAPI response-schema violations vs baseline (e.g. PATCH \u2026/endlinkSecurity 500)",
+        "Fix: unlock/reset project 118880140 or point the suite at a writable project, then rerun"
       ],
       "newFailureAreas": [
         {
@@ -1913,7 +1918,7 @@
     ],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
+    "source": "llm",
     "generatedAt": "2026-12-18T03:13Z",
     "buildNumber": "3.0.2798",
     "buildId": "9962363",
