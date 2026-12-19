@@ -1851,27 +1851,24 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
+    "headline": "9 continuing QuotaGroup scheduling failures \u2014 test project 118880140 is read-only; no new fails.",
     "tone": "warn",
     "severity": "low",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness. NOTE: 1 service(s) were deployed to QA in this window (DynataPlusApiGateway) and were not evaluated against the failing endpoints \u2014 a backend regression cannot be ruled out (a TA-module path match is not proof of a product cause).",
-    "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
+    "causeText": "All 9 failures are QuotaGroup scheduling tests hitting HTTP 409 \"Project is readonly!\" on test project 118880140 \u2014 a test-data/environment state issue, not infra (no timeouts/502/504) and not a product code regression.",
+    "investigation": "No new failures; the 9 continuing fails all return 409 CONFLICT \"Project is readonly!\" when saving schedules, so the fixture project is locked rather than an endpoint being broken.",
     "bullets": [
-      "9\u00d7 other \u2014 Project is readonly!"
+      "9\u00d7 QuotaGroup scheduling \u2014 409 \"Project is readonly!\" on project 118880140",
+      "QA-deployed DynataPlusApiGateway commits (DN-4793/4794, andrii.gorbatiuk) touch gateway routing only \u2014 not these NexusApi quotaGroup endpoints"
     ],
     "detail": {
-      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). 1 service(s) (4 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
+      "investigation": "All 9 failures are continuing (newFailed=0) in QuotaGroupSchedulingTestSteps, each returning HTTP 409 CONFLICT \"Project is readonly!\" when POSTing to quotaGroups/118880140/schedules or saveDatesAndSchedules \u2014 the shared test project is in a read-only state, a test-data/environment issue rather than infra (no timeout/502/504) or a product regression. The QA-deployed DynataPlusApiGateway commits (DN-4793/DN-4794 by andrii.gorbatiuk) only edit cloud-formation.template.yml gateway routing for project-backend-plus and don't map to these NexusApi quotaGroup scheduling endpoints, so they aren't implicated.",
       "bullets": [
-        "9\u00d7 other \u2014 Project is readonly!",
-        "[QA deploy: DynataPlusApiGateway]  (4 commits) \u2014 [DN-4793] Require projectId on countries, parameter and audience template label "
+        "9\u00d7 QuotaGroup \u2014 409 CONFLICT \"Project is readonly!\" saving schedules on project 118880140",
+        "0 new unmuted failures; all 9 continue from prior build 3.0.2798",
+        "Contract drift (separate lane): 3 new endpoints returning undefined 500s \u2014 endlinkSecurity, quotaGroups/search/ids, quotaGroups/search/labels"
       ],
-      "newFailureAreas": [
-        {
-          "area": "QuotaGroup",
-          "newCount": 9
-        }
-      ],
+      "newFailureAreas": [],
       "likelyCauses": []
     },
     "clusters": [
@@ -1944,8 +1941,8 @@
         "deployedAt": "20261218T142144+0000"
       }
     ],
-    "source": "investigator",
-    "generatedAt": "2026-12-19T03:13Z",
+    "source": "llm",
+    "generatedAt": "2026-12-19T03:13:00Z",
     "buildNumber": "3.0.2799",
     "buildId": "9963365",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9963365",
