@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T03:13Z",
+  "generatedAt": "2026-12-19T03:13Z",
   "build": {
-    "number": "3.0.2798",
-    "buildId": "9962363",
+    "number": "3.0.2799",
+    "buildId": "9963365",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9962363",
-    "durationSec": 2402.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9963365",
+    "durationSec": 2542.0
   },
   "summary": {
     "tests": 1580,
@@ -15,100 +15,88 @@
     "errors": 0,
     "skipped": 0,
     "muted": 66,
-    "newFailed": 9,
+    "newFailed": 0,
     "passRate": 99.4,
-    "timeSec": 2402.0
+    "timeSec": 2542.0
   },
   "prior": {
-    "buildId": "9944519",
-    "number": "3.0.2797",
-    "status": "SUCCESS",
-    "statusText": "Tests passed: 1515, muted: 65",
-    "startDate": "20261217T023252+0000",
-    "durationSec": 2352.0,
-    "failed": 0,
-    "passed": 1515,
-    "newFailed": 0
+    "buildId": "9962363",
+    "number": "3.0.2798",
+    "status": "FAILURE",
+    "statusText": "Tests failed: 9 (9 new), passed: 1505, muted: 66",
+    "startDate": "20261218T023216+0000",
+    "durationSec": 2402.0,
+    "failed": 9,
+    "passed": 1505,
+    "newFailed": 9
   },
-  "changes": [
+  "changes": [],
+  "qaDeployChanges": [
     {
-      "version": "53b732fc9f66",
-      "username": "gergely.gimesi",
-      "comment": "NXS-14726-ta-dashboard-live-openapi-coverage trim to minimal fix",
+      "service": "DynataPlusApiGateway",
+      "version": "0bf0f0d1240a",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4793] Require projectId on countries, parameter and audience template label routes",
       "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/automation/agent-jobs/dashboard-publish.sh",
-        "gateway/unifiedApi/NexusApiRegressionTests/automation/generate_endpoint_coverage.py",
-        "gateway/unifiedApi/NexusApiRegressionTests/automation/tc_fetch_endpoint_hits.py",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/README.md",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/coverage.js",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/data/coverage.json",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/tools/generate_coverage.py",
-        "gateway/unifiedApi/NexusApiRegressionTests/docs/CONTRACT_TESTING.md",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/ContractValidatingFeignBuilder.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/CommunicationHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidator.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/TestFeigns.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidatorSpec.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/ta-runtime/.gitignore"
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
       ],
-      "areas": [
-        "Communication"
-      ]
+      "deployedAt": "20261218T142144+0000"
     },
     {
-      "version": "9cec2a749822",
-      "username": "gergely.gimesi",
-      "comment": "NXS-14726-ta-dashboard-live-openapi-coverage derive tested flag from nightly hits",
+      "service": "DynataPlusApiGateway",
+      "version": "6ef0f6278bff",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4793] Expose condition updates and quota group feasibility on the project-backend-plus API gateway",
       "files": [
-        "gateway/unifiedApi/NexusApiRegressionTests/automation/agent-jobs/dashboard-publish.sh",
-        "gateway/unifiedApi/NexusApiRegressionTests/automation/coverage_gate.py",
-        "gateway/unifiedApi/NexusApiRegressionTests/automation/generate_endpoint_coverage.py",
-        "gateway/unifiedApi/NexusApiRegressionTests/automation/tc_fetch_endpoint_hits.py",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/README.md",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/coverage.js",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/data/coverage-baseline.json",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/data/coverage.json",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/data/endpoints-overlay.json",
-        "gateway/unifiedApi/NexusApiRegressionTests/dashboard/tools/generate_coverage.py",
-        "gateway/unifiedApi/NexusApiRegressionTests/docs/CONTRACT_TESTING.md",
-        "gateway/unifiedApi/NexusApiRegressionTests/docs/openapi-nexus-unified-api-qa.json",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/ContractValidatingFeignBuilder.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/coredomainhelpers/CommunicationHelper.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidator.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/main/java/com/dynata/rest/gateway/nexusapi/rest/tests/helpers/feign/TestFeigns.java",
-        "gateway/unifiedApi/NexusApiRegressionTests/src/test/groovy/com/dynata/rest/gateway/nexusapi/rest/tests/utils/OpenApiContractValidatorSpec.groovy",
-        "gateway/unifiedApi/NexusApiRegressionTests/ta-runtime/.gitignore"
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
       ],
-      "areas": [
-        "Communication"
-      ]
+      "deployedAt": "20261218T142144+0000"
+    },
+    {
+      "service": "DynataPlusApiGateway",
+      "version": "287a92625c08",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4794] Name the sortOrder path parameter audienceId",
+      "files": [
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261218T142144+0000"
+    },
+    {
+      "service": "DynataPlusApiGateway",
+      "version": "d6072e773ec2",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4794] Expose PUT qualification path sortOrder on the project-backend-plus API gateway",
+      "files": [
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261218T142144+0000"
     }
   ],
-  "qaDeployChanges": [],
-  "qaDeployServices": [],
+  "qaDeployServices": [
+    {
+      "service": "DynataPlusApiGateway",
+      "commits": 4,
+      "latestTicket": "",
+      "latestComment": "[DN-4793] Require projectId on countries, parameter and audience template label ",
+      "deployedAt": "20261218T142144+0000"
+    }
+  ],
   "clusters": [
     {
       "label": "other",
       "display": "other",
-      "count": 8,
-      "newCount": 8,
+      "count": 9,
+      "newCount": 9,
       "sample": "Project is readonly!",
       "why": "no dominant signature yet \u2014 open TeamCity details"
-    },
-    {
-      "label": "infra_504",
-      "display": "QA 504 timeout",
-      "count": 1,
-      "newCount": 1,
-      "sample": "Project is readonly!",
-      "why": "QA gateway timed out (504) \u2014 infra / overloaded dependency"
     }
   ],
   "failures": [
     {
       "name": "Start Traffic schedule is saved together with new fieldwork dates",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
       "cluster": "other",
       "message": "Project is readonly!",
@@ -117,7 +105,7 @@
     {
       "name": "Start and Stop Traffic schedules are saved together",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
       "cluster": "other",
       "message": "Project is readonly!",
@@ -126,7 +114,7 @@
     {
       "name": "A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps.A single START Traffic schedule can be set on its own",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
       "cluster": "other",
       "message": "Project is readonly!",
@@ -135,7 +123,7 @@
     {
       "name": "A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps.A single STOP Traffic schedule can be set on its own",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
       "cluster": "other",
       "message": "Project is readonly!",
@@ -144,7 +132,7 @@
     {
       "name": "A pending Start Traffic schedule can be moved to a new time",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
       "cluster": "other",
       "message": "Project is readonly!",
@@ -153,7 +141,7 @@
     {
       "name": "Saving a Start Traffic time without the existing schedule replaces that schedule",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
       "cluster": "other",
       "message": "Project is readonly!",
@@ -162,7 +150,7 @@
     {
       "name": "Clearing removes every traffic schedule",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
       "cluster": "other",
       "message": "Project is readonly!",
@@ -171,16 +159,16 @@
     {
       "name": "Changing traffic schedules does not change the fieldwork dates",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
-      "cluster": "infra_504",
+      "cluster": "other",
       "message": "Project is readonly!",
       "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups/118880140/saveDatesAndSchedules 409{ \"errors\" : [ { \"status\" : \"CONFLICT\", \"message\" : \"Project is readonly!\" } ], \"version\" : \"1.0\" } at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:37) at com.dynata.rest.gateway.nexusapi.rest.tests.ContractValidatingErrorDecode\u2026"
     },
     {
       "name": "Traffic schedules are visible on the whole quota group",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
-      "newFailure": true,
+      "newFailure": false,
       "area": "QuotaGroup",
       "cluster": "other",
       "message": "Project is readonly!",
@@ -188,21 +176,18 @@
     }
   ],
   "rulesNutshell": {
-    "headline": "9 new failures \u2014 mainly QuotaGroup",
-    "tone": "bad",
-    "severity": "high",
+    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
+    "tone": "warn",
+    "severity": "low",
     "bullets": [
-      "8\u00d7 other \u2014 Project is readonly!",
-      "1\u00d7 QA 504 timeout \u2014 Project is readonly!"
+      "9\u00d7 other \u2014 Project is readonly!"
     ],
-    "investigation": "New fails: 8\u00d7 other (no dominant signature yet); 1\u00d7 QA 504 timeout (QA gateway timed out (504)). Vs prior #3.0.2797: up 9 total fails.",
+    "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
     "detail": {
-      "investigation": "9 of 9 unmuted failures are new since the prior build (#3.0.2797, 0 fails). Failure types (new-first): (1) 8\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 1\u00d7 QA 504 timeout \u2014 QA gateway timed out (504) \u2014 infra / overloaded dependency. Hot areas among new fails: QuotaGroup (9). Build has VCS changes but none mapped cleanly onto failing step packages \u2014 correlate manually in TeamCity Changes. Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
+      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). 1 service(s) (4 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
       "bullets": [
-        "8\u00d7 other \u2014 Project is readonly!",
-        "1\u00d7 QA 504 timeout \u2014 Project is readonly!",
-        "NXS-14726: gergely.gimesi \u2014 NXS-14726-ta-dashboard-live-openapi-coverage trim to minimal fix",
-        "NXS-14726: gergely.gimesi \u2014 NXS-14726-ta-dashboard-live-openapi-coverage derive tested flag from nightly hits"
+        "9\u00d7 other \u2014 Project is readonly!",
+        "[QA deploy: DynataPlusApiGateway]  (4 commits) \u2014 [DN-4793] Require projectId on countries, parameter and audience template label "
       ],
       "newFailureAreas": [
         {
@@ -212,23 +197,57 @@
       ],
       "likelyCauses": []
     },
-    "suspectCommits": [
+    "suspectCommits": [],
+    "qaDeploySuspects": [
       {
-        "version": "53b732fc9f66",
-        "username": "gergely.gimesi",
-        "comment": "NXS-14726-ta-dashboard-live-openapi-coverage trim to minimal fix",
-        "ticket": "NXS-14726",
-        "areas": []
+        "service": "DynataPlusApiGateway",
+        "version": "0bf0f0d1240a",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4793] Require projectId on countries, parameter and audience template label routes",
+        "ticket": "",
+        "deployedAt": "20261218T142144+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
       },
       {
-        "version": "9cec2a749822",
-        "username": "gergely.gimesi",
-        "comment": "NXS-14726-ta-dashboard-live-openapi-coverage derive tested flag from nightly hits",
-        "ticket": "NXS-14726",
-        "areas": []
+        "service": "DynataPlusApiGateway",
+        "version": "6ef0f6278bff",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4793] Expose condition updates and quota group feasibility on the project-backend-plus API gateway",
+        "ticket": "",
+        "deployedAt": "20261218T142144+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DynataPlusApiGateway",
+        "version": "287a92625c08",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4794] Name the sortOrder path parameter audienceId",
+        "ticket": "",
+        "deployedAt": "20261218T142144+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DynataPlusApiGateway",
+        "version": "d6072e773ec2",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4794] Expose PUT qualification path sortOrder on the project-backend-plus API gateway",
+        "ticket": "",
+        "deployedAt": "20261218T142144+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
       }
-    ],
-    "qaDeploySuspects": []
+    ]
   },
   "contractDrift": {
     "newCount": 3,

@@ -1,8 +1,10 @@
-**9 new QuotaGroup scheduling failures — QA project 118880140 is readonly (409 CONFLICT), not infra**
+**9 continuing failure(s) — no new unmuted fails**
 
-_Likely cause: the shared QA project 118880140 is locked readonly, so every QuotaGroup scheduling write returns 409 CONFLICT — test-data/environment state, no product code or infra involved._
+_Likely cause: No build changes — likely test/data or environment flakiness._
 
-- 9× QuotaGroup scheduling — HTTP 409 CONFLICT "Project is readonly!" on project 118880140
-- Not infra and no product code: the "QA 504" entry is actually a 409; NXS-14726 commits are test-module-only
+- 9× other — Project is readonly!
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) - [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9962363)
+⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
+- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9963365)
