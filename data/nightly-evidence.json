@@ -1,87 +1,38 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-19T03:13Z",
+  "generatedAt": "2026-12-20T05:00Z",
   "build": {
-    "number": "3.0.2799",
-    "buildId": "9963365",
+    "number": "3.0.2800",
+    "buildId": "9962094",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9963365",
-    "durationSec": 2542.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9962094",
+    "durationSec": 2421.0
   },
   "summary": {
     "tests": 1580,
-    "passed": 1505,
+    "passed": 1504,
     "failures": 9,
     "errors": 0,
     "skipped": 0,
-    "muted": 66,
+    "muted": 67,
     "newFailed": 0,
     "passRate": 99.4,
-    "timeSec": 2542.0
+    "timeSec": 2421.0
   },
   "prior": {
-    "buildId": "9962363",
-    "number": "3.0.2798",
+    "buildId": "9963365",
+    "number": "3.0.2799",
     "status": "FAILURE",
-    "statusText": "Tests failed: 9 (9 new), passed: 1505, muted: 66",
-    "startDate": "20261218T023216+0000",
-    "durationSec": 2402.0,
+    "statusText": "Tests failed: 9, passed: 1505, muted: 66",
+    "startDate": "20261219T023013+0000",
+    "durationSec": 2542.0,
     "failed": 9,
     "passed": 1505,
-    "newFailed": 9
+    "newFailed": 0
   },
   "changes": [],
-  "qaDeployChanges": [
-    {
-      "service": "DynataPlusApiGateway",
-      "version": "0bf0f0d1240a",
-      "username": "andrii.gorbatiuk",
-      "comment": "[DN-4793] Require projectId on countries, parameter and audience template label routes",
-      "files": [
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261218T142144+0000"
-    },
-    {
-      "service": "DynataPlusApiGateway",
-      "version": "6ef0f6278bff",
-      "username": "andrii.gorbatiuk",
-      "comment": "[DN-4793] Expose condition updates and quota group feasibility on the project-backend-plus API gateway",
-      "files": [
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261218T142144+0000"
-    },
-    {
-      "service": "DynataPlusApiGateway",
-      "version": "287a92625c08",
-      "username": "andrii.gorbatiuk",
-      "comment": "[DN-4794] Name the sortOrder path parameter audienceId",
-      "files": [
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261218T142144+0000"
-    },
-    {
-      "service": "DynataPlusApiGateway",
-      "version": "d6072e773ec2",
-      "username": "andrii.gorbatiuk",
-      "comment": "[DN-4794] Expose PUT qualification path sortOrder on the project-backend-plus API gateway",
-      "files": [
-        "project-backend-plus-api-gateway/cloud-formation.template.yml"
-      ],
-      "deployedAt": "20261218T142144+0000"
-    }
-  ],
-  "qaDeployServices": [
-    {
-      "service": "DynataPlusApiGateway",
-      "commits": 4,
-      "latestTicket": "",
-      "latestComment": "[DN-4793] Require projectId on countries, parameter and audience template label ",
-      "deployedAt": "20261218T142144+0000"
-    }
-  ],
+  "qaDeployChanges": [],
+  "qaDeployServices": [],
   "clusters": [
     {
       "label": "other",
@@ -184,10 +135,9 @@
     ],
     "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
     "detail": {
-      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). 1 service(s) (4 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
+      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
       "bullets": [
-        "9\u00d7 other \u2014 Project is readonly!",
-        "[QA deploy: DynataPlusApiGateway]  (4 commits) \u2014 [DN-4793] Require projectId on countries, parameter and audience template label "
+        "9\u00d7 other \u2014 Project is readonly!"
       ],
       "newFailureAreas": [
         {
@@ -198,56 +148,7 @@
       "likelyCauses": []
     },
     "suspectCommits": [],
-    "qaDeploySuspects": [
-      {
-        "service": "DynataPlusApiGateway",
-        "version": "0bf0f0d1240a",
-        "username": "andrii.gorbatiuk",
-        "comment": "[DN-4793] Require projectId on countries, parameter and audience template label routes",
-        "ticket": "",
-        "deployedAt": "20261218T142144+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "DynataPlusApiGateway",
-        "version": "6ef0f6278bff",
-        "username": "andrii.gorbatiuk",
-        "comment": "[DN-4793] Expose condition updates and quota group feasibility on the project-backend-plus API gateway",
-        "ticket": "",
-        "deployedAt": "20261218T142144+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "DynataPlusApiGateway",
-        "version": "287a92625c08",
-        "username": "andrii.gorbatiuk",
-        "comment": "[DN-4794] Name the sortOrder path parameter audienceId",
-        "ticket": "",
-        "deployedAt": "20261218T142144+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      },
-      {
-        "service": "DynataPlusApiGateway",
-        "version": "d6072e773ec2",
-        "username": "andrii.gorbatiuk",
-        "comment": "[DN-4794] Expose PUT qualification path sortOrder on the project-backend-plus API gateway",
-        "ticket": "",
-        "deployedAt": "20261218T142144+0000",
-        "files": [
-          "cloud-formation.template.yml"
-        ],
-        "scope": "qa-deploy"
-      }
-    ]
+    "qaDeploySuspects": []
   },
   "contractDrift": {
     "newCount": 3,
