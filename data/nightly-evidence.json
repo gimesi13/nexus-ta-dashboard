@@ -1,33 +1,33 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-20T05:00Z",
+  "generatedAt": "2026-12-21T03:16Z",
   "build": {
-    "number": "3.0.2800",
-    "buildId": "9962094",
+    "number": "3.0.2801",
+    "buildId": "9964875",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9962094",
-    "durationSec": 2421.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9964875",
+    "durationSec": 2582.0
   },
   "summary": {
     "tests": 1580,
-    "passed": 1504,
-    "failures": 9,
+    "passed": 1505,
+    "failures": 11,
     "errors": 0,
     "skipped": 0,
-    "muted": 67,
-    "newFailed": 0,
-    "passRate": 99.4,
-    "timeSec": 2421.0
+    "muted": 64,
+    "newFailed": 2,
+    "passRate": 99.3,
+    "timeSec": 2582.0
   },
   "prior": {
-    "buildId": "9963365",
-    "number": "3.0.2799",
+    "buildId": "9962094",
+    "number": "3.0.2800",
     "status": "FAILURE",
-    "statusText": "Tests failed: 9, passed: 1505, muted: 66",
-    "startDate": "20261219T023013+0000",
-    "durationSec": 2542.0,
+    "statusText": "Tests failed: 9, passed: 1504, muted: 67",
+    "startDate": "20261220T023232+0000",
+    "durationSec": 2421.0,
     "failed": 9,
-    "passed": 1505,
+    "passed": 1504,
     "newFailed": 0
   },
   "changes": [],
@@ -38,12 +38,46 @@
       "label": "other",
       "display": "other",
       "count": 9,
-      "newCount": 9,
-      "sample": "Project is readonly!",
+      "newCount": 1,
+      "sample": "java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr",
       "why": "no dominant signature yet \u2014 open TeamCity details"
+    },
+    {
+      "label": "infra_502",
+      "display": "QA 502 Bad Gateway",
+      "count": 1,
+      "newCount": 1,
+      "sample": "java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result",
+      "why": "QA gateway returned HTML 502 \u2014 infra during the run, not a product regression"
+    },
+    {
+      "label": "infra_504",
+      "display": "QA 504 timeout",
+      "count": 1,
+      "newCount": 0,
+      "sample": "",
+      "why": "QA gateway timed out (504) \u2014 infra / overloaded dependency"
     }
   ],
   "failures": [
+    {
+      "name": "Undelete audience group with valid undelete: com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupCRUDLifecycleTestSteps.Undelete audience group with valid undelete",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupCRUDLifecycleTestSteps",
+      "newFailure": true,
+      "area": "AudienceGroup",
+      "cluster": "other",
+      "message": "java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=true after 15 s \u2014 read-after-write convergence did \u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=1749806 but GET still reports isDeleted=true after 15 s \u2014 read-after-write convergence did not complete. at com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.AudienceGroupHelper.undeleteAudienceGroup(AudienceGroupHelper.groovy:98) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGr\u2026"
+    },
+    {
+      "name": "Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment soldQuotas: com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaWorkflowTestSteps.Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment soldQuotas",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaWorkflowTestSteps",
+      "newFailure": true,
+      "area": "Quota",
+      "cluster": "infra_502",
+      "message": "java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result",
+      "detailsExcerpt": "java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result at com.dynata.rest.gateway.nexusapi.rest.tests.utils.WaitUtil.until(WaitUtil.java:74) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaWorkflowTestSteps.Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment soldQuotas(SoldQuotaWorkflowTes\u2026"
+    },
     {
       "name": "Start Traffic schedule is saved together with new fieldwork dates",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
@@ -112,7 +146,7 @@
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
       "newFailure": false,
       "area": "QuotaGroup",
-      "cluster": "other",
+      "cluster": "infra_504",
       "message": "Project is readonly!",
       "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups/118880140/saveDatesAndSchedules 409{ \"errors\" : [ { \"status\" : \"CONFLICT\", \"message\" : \"Project is readonly!\" } ], \"version\" : \"1.0\" } at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:37) at com.dynata.rest.gateway.nexusapi.rest.tests.ContractValidatingErrorDecode\u2026"
     },
@@ -127,22 +161,28 @@
     }
   ],
   "rulesNutshell": {
-    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
+    "headline": "2 new failures in AudienceGroup",
     "tone": "warn",
     "severity": "low",
     "bullets": [
-      "9\u00d7 other \u2014 Project is readonly!"
+      "1\u00d7 other \u2014 java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr",
+      "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result"
     ],
-    "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
+    "investigation": "New fails: 1\u00d7 other (no dominant signature yet); 1\u00d7 QA 502 Bad Gateway (QA gateway returned HTML 502). Vs prior #3.0.2800: up 2 total fails.",
     "detail": {
-      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
+      "investigation": "2 of 11 unmuted failures are new since the prior build (#3.0.2800, 9 fails). Failure types (new-first): (1) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 1\u00d7 QA 502 Bad Gateway \u2014 QA gateway returned HTML 502 \u2014 infra during the run, not a product regression. Hot areas among new fails: AudienceGroup (1), Quota (1). Example new failures: AudienceGroup: Undelete audience group with valid undelete: com.dynata.rest.gateway.nexusapi.rest.tests.s [other]; Quota: Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment [QA 502 Bad Gateway].",
       "bullets": [
-        "9\u00d7 other \u2014 Project is readonly!"
+        "1\u00d7 other \u2014 java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr",
+        "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result"
       ],
       "newFailureAreas": [
         {
-          "area": "QuotaGroup",
-          "newCount": 9
+          "area": "AudienceGroup",
+          "newCount": 1
+        },
+        {
+          "area": "Quota",
+          "newCount": 1
         }
       ],
       "likelyCauses": []
