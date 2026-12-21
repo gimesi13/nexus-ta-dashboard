@@ -1873,21 +1873,22 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "2 new failures in AudienceGroup",
+    "headline": "2 new failures (AudienceGroup, Quota) with no code changes \u2014 one QA infra timeout and one read-after-write convergence flake.",
     "tone": "warn",
     "severity": "low",
-    "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness.",
-    "investigation": "New fails: 1\u00d7 other (no dominant signature yet); 1\u00d7 QA 502 Bad Gateway (QA gateway returned HTML 502). Vs prior #3.0.2800: up 2 total fails.",
+    "cause": "mixed",
+    "causeText": "No code changes in this window (`changes` and `qaDeployChanges` empty), so no commit is implicated; the two new failures are a Quota async-wait timeout (clustered QA 502, infra) and an AudienceGroup undelete read-after-write convergence flake (test/environment).",
+    "investigation": "Both new fails are non-deterministic and there are no changes to blame: Quota timed out after 30s on an async condition (QA 502) and AudienceGroup undelete did not converge within 15s.",
     "bullets": [
-      "1\u00d7 other \u2014 java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr",
-      "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result"
+      "AudienceGroup \u2014 undelete PUT succeeded but GET still reports isDeleted=true after 15s (read-after-write convergence, test/env)",
+      "Quota \u2014 timeout after 30s waiting on a condition (clustered QA 502 Bad Gateway, infra)"
     ],
     "detail": {
-      "investigation": "2 of 11 unmuted failures are new since the prior build (#3.0.2800, 9 fails). Failure types (new-first): (1) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 1\u00d7 QA 502 Bad Gateway \u2014 QA gateway returned HTML 502 \u2014 infra during the run, not a product regression. Hot areas among new fails: AudienceGroup (1), Quota (1). Example new failures: AudienceGroup: Undelete audience group with valid undelete: com.dynata.rest.gateway.nexusapi.rest.tests.s [other]; Quota: Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment [QA 502 Bad Gateway].",
+      "investigation": "2 of 11 unmuted failures are new vs prior #3.0.2800 (9 fails), and `changes`/`qaDeployChanges`/`qaDeployServices` are all empty, so no commit or QA deploy can be implicated. The AudienceGroup undelete failed because the PUT succeeded but the GET still reported isDeleted=true after 15s (read-after-write convergence did not complete \u2014 environment/data flakiness), and the Quota nesting test timed out after 30s on an async condition (clustered QA 502 \u2014 infra); neither is an assertion regression.",
       "bullets": [
-        "1\u00d7 other \u2014 java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr",
-        "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result"
+        "AudienceGroup \u2014 undelete PUT succeeded but GET still reports isDeleted=true after 15s: read-after-write convergence did not complete (test/environment, not an assertion)",
+        "Quota \u2014 WaitUtil timeout after 30s, \u201cCondition never returned a non-null result\u201d, clustered QA 502 Bad Gateway (infra)",
+        "Separate lane \u2014 contract drift: 3 new endpoints returning undocumented 500s (e.g. PATCH /u1/nexus/projects/{}/endlinkSecurity); tracked apart from the test failures"
       ],
       "newFailureAreas": [
         {
@@ -1930,8 +1931,8 @@
     "suspectCommits": [],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2026-12-21T03:16Z",
+    "source": "llm",
+    "generatedAt": "2026-12-21T03:17Z",
     "buildNumber": "3.0.2801",
     "buildId": "9964875",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9964875",

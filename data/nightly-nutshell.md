@@ -1,10 +1,7 @@
-**2 new failures in AudienceGroup**
+**2 new failures (AudienceGroup, Quota) with no code changes — one QA infra timeout and one read-after-write convergence flake.**
 
-_Likely cause: No build changes — likely test/data or environment flakiness._
+_Likely cause: No code changes this window; a Quota async-wait timeout (QA 502, infra) and an AudienceGroup undelete read-after-write convergence flake (test/env)._
 
-- 1× other — java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr
+- AudienceGroup — undelete PUT succeeded but GET still reports isDeleted=true after 15s
 
-⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
-- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
-
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9964875)
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) - [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9964875)
