@@ -218,7 +218,7 @@
     "AudienceGroup::AudienceGroupManagementQueryTestSteps::Get audience group IDs for project with isDeleted false": "passed",
     "AudienceGroup::AudienceGroupManagementQueryTestSteps::Get audience group IDs for project with isDeleted true": "passed",
     "Communication::CommunicationRuleValidationTestSteps::Communication is rejected when the schedule is in the past": "passed",
-    "AudienceGroup::AudienceGroupE2ECloneRestoreReorderTestSteps::Audience group E2E \u2014 quota, template, rename, clone, deleted list, undelete, reorder": "passed",
+    "AudienceGroup::AudienceGroupE2ECloneRestoreReorderTestSteps::Audience group E2E — quota, template, rename, clone, deleted list, undelete, reorder": "passed",
     "Communication::CommunicationRuleValidationTestSteps::Cancel is rejected for a quota group that is not on the communication": "passed",
     "AudienceGroup::AudienceGroupManagementQueryTestSteps::Reorder audience groups with valid order": "muted",
     "Communication::CommunicationRuleValidationTestSteps::Update is rejected when the new schedule is in the past": "passed",
@@ -1059,7 +1059,7 @@
     "AudienceGroupManagementQueryTestSteps::Get audience group IDs for project with isDeleted false": "passed",
     "AudienceGroupManagementQueryTestSteps::Get audience group IDs for project with isDeleted true": "passed",
     "CommunicationRuleValidationTestSteps::Communication is rejected when the schedule is in the past": "passed",
-    "AudienceGroupE2ECloneRestoreReorderTestSteps::Audience group E2E \u2014 quota, template, rename, clone, deleted list, undelete, reorder": "passed",
+    "AudienceGroupE2ECloneRestoreReorderTestSteps::Audience group E2E — quota, template, rename, clone, deleted list, undelete, reorder": "passed",
     "CommunicationRuleValidationTestSteps::Cancel is rejected for a quota group that is not on the communication": "passed",
     "AudienceGroupManagementQueryTestSteps::Reorder audience groups with valid order": "muted",
     "CommunicationRuleValidationTestSteps::Update is rejected when the new schedule is in the past": "passed",
@@ -1869,19 +1869,26 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "5 new failures \u2014 mainly Tracker, QuotaGroup",
+    "headline": "5 new failures in Tracker and QuotaGroup, all backend HTTP 500s from QA services, with no code changes in the window.",
     "tone": "bad",
     "severity": "high",
-    "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness.",
-    "investigation": "New fails: 5\u00d7 other (no dominant signature yet). Vs prior #3.0.2801: up 3 total fails.",
+    "cause": "infra",
+    "causeText": "All 5 new failures are HTTP 500 INTERNAL_SERVER_ERROR responses from downstream QA services, not assertions and not timeouts/502/504: 3 Tracker tests fail at setup on GET bosapi-qa quoting/Quotes, and 2 QuotaGroup tests fail on the feasibility-data-store calculateAdhoc endpoint. No test-module or QA-deploy commits landed in the window (changes and qaDeployChanges are empty), so no code change can be implicated. This reads as a QA backend/environment fault rather than a code regression.",
+    "investigation": "New fails split Tracker 3 (bosapi quoting 500 at setup) and QuotaGroup 2 (feasibility-data-store calculateAdhoc 500); no commits in the window to attribute. The older 'Project is readonly!' 409s are a pre-existing data-state issue, not new.",
     "bullets": [
-      "5\u00d7 other \u2014 [AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:"
+      "Tracker (3): initializationError - GET bosapi-qa quoting/Quotes/44d47278... returns HTTP 500",
+      "QuotaGroup (2): calculateAdhoc - feasibility-data-store returns HTTP 500 (AsyncError calculatePrice)",
+      "No test-module or QA-deploy commits in the window - no code change to blame"
     ],
     "detail": {
-      "investigation": "5 of 14 unmuted failures are new since the prior build (#3.0.2801, 11 fails). Failure types (new-first): (1) 5\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Tracker (3), QuotaGroup (2). Example new failures: QuotaGroup: Adhoc feasibility and live feasibility job can both be calculated [other]; QuotaGroup: Adhoc feasibility calculation returns a feasibility result [other]; Tracker: initializationError [other]; Tracker: initializationError [other].",
+      "investigation": "Of 14 unmuted failures, 5 are new since #3.0.2801, and all 5 are server-side HTTP 500 INTERNAL_SERVER_ERROR responses from downstream QA backends - not assertions and not timeouts/502/504. (1) Tracker (3 new): TrackerArtifactPropagationTestSteps, TrackerPropagationValidationTestSteps and TrackerPropagationWorkflowTestSteps all fail as initializationError because their setup GET https://bosapi-qa.dynata.com/quoting/1.0/Quotes/44d47278-7405-f011-bae1-6045bd0246c7 returns 500 with '(no error message)'. (2) QuotaGroup (2 new): 'Adhoc feasibility and live feasibility job can both be calculated' and 'Adhoc feasibility calculation returns a feasibility result' fail on POST .../feasibility/quotaGroups/calculateAdhoc 500, surfaced as AsyncError runnableName='calculatePrice' from dk-project-feasibility-data-store.nexus-ms-qa. No commits landed in the window - both changes and qaDeployChanges are empty - so no code change can be implicated; this reads as a QA backend/environment fault. The remaining 9 non-new failures are all 'Project is readonly!' 409 conflicts on QuotaGroup scheduling against one shared project (118880140), a pre-existing test-data state issue.",
       "bullets": [
-        "5\u00d7 other \u2014 [AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:"
+        "5 new failures, all HTTP 500 from downstream QA services - no assertions, no timeouts/502/504",
+        "Tracker (3 new): initializationError - setup GET bosapi-qa quoting/Quotes/44d47278... -> 500 '(no error message)'",
+        "QuotaGroup (2 new): calculateAdhoc -> 500 from dk-project-feasibility-data-store (AsyncError calculatePrice)",
+        "changes=[] and qaDeployChanges=[] - no code in the window to attribute; no code regression we can name",
+        "9 pre-existing (non-new) failures: 'Project is readonly!' 409 on QuotaGroup scheduling, project 118880140 - test-data state",
+        "Separate lane - contract drift: 4 new response-schema violations vs baseline, incl. calculateAdhoc 500 overlapping the QuotaGroup backend 500"
       ],
       "newFailureAreas": [
         {
@@ -1902,13 +1909,13 @@
         "count": 14,
         "newCount": 5,
         "sample": "[AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:",
-        "why": "no dominant signature yet \u2014 open TeamCity details"
+        "why": "no dominant signature yet — open TeamCity details"
       }
     ],
     "suspectCommits": [],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
+    "source": "llm",
     "generatedAt": "2026-12-22T03:15Z",
     "buildNumber": "3.0.2802",
     "buildId": "9982799",
