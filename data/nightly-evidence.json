@@ -1,34 +1,34 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-21T03:16Z",
+  "generatedAt": "2026-12-22T03:15Z",
   "build": {
-    "number": "3.0.2801",
-    "buildId": "9964875",
+    "number": "3.0.2802",
+    "buildId": "9982799",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9964875",
-    "durationSec": 2582.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9982799",
+    "durationSec": 2529.0
   },
   "summary": {
-    "tests": 1580,
-    "passed": 1505,
-    "failures": 11,
+    "tests": 1562,
+    "passed": 1484,
+    "failures": 14,
     "errors": 0,
     "skipped": 0,
     "muted": 64,
-    "newFailed": 2,
-    "passRate": 99.3,
-    "timeSec": 2582.0
+    "newFailed": 5,
+    "passRate": 99.1,
+    "timeSec": 2529.0
   },
   "prior": {
-    "buildId": "9962094",
-    "number": "3.0.2800",
+    "buildId": "9964875",
+    "number": "3.0.2801",
     "status": "FAILURE",
-    "statusText": "Tests failed: 9, passed: 1504, muted: 67",
-    "startDate": "20261220T023232+0000",
-    "durationSec": 2421.0,
-    "failed": 9,
-    "passed": 1504,
-    "newFailed": 0
+    "statusText": "Tests failed: 11 (2 new), passed: 1505, muted: 64",
+    "startDate": "20261221T023251+0000",
+    "durationSec": 2582.0,
+    "failed": 11,
+    "passed": 1505,
+    "newFailed": 2
   },
   "changes": [],
   "qaDeployChanges": [],
@@ -37,46 +37,21 @@
     {
       "label": "other",
       "display": "other",
-      "count": 9,
-      "newCount": 1,
-      "sample": "java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr",
+      "count": 14,
+      "newCount": 5,
+      "sample": "[AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:",
       "why": "no dominant signature yet \u2014 open TeamCity details"
-    },
-    {
-      "label": "infra_502",
-      "display": "QA 502 Bad Gateway",
-      "count": 1,
-      "newCount": 1,
-      "sample": "java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result",
-      "why": "QA gateway returned HTML 502 \u2014 infra during the run, not a product regression"
-    },
-    {
-      "label": "infra_504",
-      "display": "QA 504 timeout",
-      "count": 1,
-      "newCount": 0,
-      "sample": "",
-      "why": "QA gateway timed out (504) \u2014 infra / overloaded dependency"
     }
   ],
   "failures": [
     {
-      "name": "Undelete audience group with valid undelete: com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupCRUDLifecycleTestSteps.Undelete audience group with valid undelete",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupCRUDLifecycleTestSteps",
+      "name": "Adhoc feasibility and live feasibility job can both be calculated",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupCommercialWorkflowTestSteps",
       "newFailure": true,
-      "area": "AudienceGroup",
+      "area": "QuotaGroup",
       "cluster": "other",
-      "message": "java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=true after 15 s \u2014 read-after-write convergence did \u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=1749806 but GET still reports isDeleted=true after 15 s \u2014 read-after-write convergence did not complete. at com.dynata.rest.gateway.nexusapi.rest.tests.helpers.coredomainhelpers.AudienceGroupHelper.undeleteAudienceGroup(AudienceGroupHelper.groovy:98) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGr\u2026"
-    },
-    {
-      "name": "Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment soldQuotas: com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaWorkflowTestSteps.Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment soldQuotas",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaWorkflowTestSteps",
-      "newFailure": true,
-      "area": "Quota",
-      "cluster": "infra_502",
-      "message": "java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result",
-      "detailsExcerpt": "java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result at com.dynata.rest.gateway.nexusapi.rest.tests.utils.WaitUtil.until(WaitUtil.java:74) at com.dynata.rest.gateway.nexusapi.rest.tests.steps.Quota.SoldQuotaWorkflowTestSteps.Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment soldQuotas(SoldQuotaWorkflowTes\u2026"
+      "message": "[AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException: https://microservices-qa.dynata.com/NexusApi/v1/\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/feasibility/quotaGroups/calculateAdhoc 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 POST http://dk-project-feasibility-data-store.nexus-ms-qa.dynata.com:8080/api/FeasibilityDataStore/u1/feasibility/quotaGroups/calculateAdhoc\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"[AsyncError{runnableName='calculatePri\u2026"
     },
     {
       "name": "Start Traffic schedule is saved together with new fieldwork dates",
@@ -146,7 +121,7 @@
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
       "newFailure": false,
       "area": "QuotaGroup",
-      "cluster": "infra_504",
+      "cluster": "other",
       "message": "Project is readonly!",
       "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups/118880140/saveDatesAndSchedules 409{ \"errors\" : [ { \"status\" : \"CONFLICT\", \"message\" : \"Project is readonly!\" } ], \"version\" : \"1.0\" } at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:37) at com.dynata.rest.gateway.nexusapi.rest.tests.ContractValidatingErrorDecode\u2026"
     },
@@ -158,31 +133,65 @@
       "cluster": "other",
       "message": "Project is readonly!",
       "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups/118880140/schedules 409{ \"errors\" : [ { \"status\" : \"CONFLICT\", \"message\" : \"Project is readonly!\" } ], \"version\" : \"1.0\" } at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:37) at com.dynata.rest.gateway.nexusapi.rest.tests.ContractValidatingErrorDecoder.decode(Con\u2026"
+    },
+    {
+      "name": "Adhoc feasibility calculation returns a feasibility result",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupPricingTestSteps",
+      "newFailure": true,
+      "area": "QuotaGroup",
+      "cluster": "other",
+      "message": "[AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException: https://microservices-qa.dynata.com/NexusApi/v1/\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/feasibility/quotaGroups/calculateAdhoc 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 POST http://dk-project-feasibility-data-store.nexus-ms-qa.dynata.com:8080/api/FeasibilityDataStore/u1/feasibility/quotaGroups/calculateAdhoc\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"[AsyncError{runnableName='calculatePri\u2026"
+    },
+    {
+      "name": "initializationError",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerArtifactPropagationTestSteps",
+      "newFailure": true,
+      "area": "Tracker",
+      "cluster": "other",
+      "message": "(no error message)",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/v1/nexus/d365/quotes/44d47278-7405-f011-bae1-6045bd0246c7?testProject=true 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 GET https://bosapi-qa.dynata.com/quoting/1.0/Quotes/44d47278-7405-f011-bae1-6045bd0246c7\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"(no error message)\" } ], \"version\" : \"1.0\" } at com.dynata.nexu\u2026"
+    },
+    {
+      "name": "initializationError",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerPropagationValidationTestSteps",
+      "newFailure": true,
+      "area": "Tracker",
+      "cluster": "other",
+      "message": "(no error message)",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/v1/nexus/d365/quotes/44d47278-7405-f011-bae1-6045bd0246c7?testProject=true 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 GET https://bosapi-qa.dynata.com/quoting/1.0/Quotes/44d47278-7405-f011-bae1-6045bd0246c7\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"(no error message)\" } ], \"version\" : \"1.0\" } at com.dynata.nexu\u2026"
+    },
+    {
+      "name": "initializationError",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerPropagationWorkflowTestSteps",
+      "newFailure": true,
+      "area": "Tracker",
+      "cluster": "other",
+      "message": "(no error message)",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/v1/nexus/d365/quotes/44d47278-7405-f011-bae1-6045bd0246c7?testProject=true 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 GET https://bosapi-qa.dynata.com/quoting/1.0/Quotes/44d47278-7405-f011-bae1-6045bd0246c7\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"(no error message)\" } ], \"version\" : \"1.0\" } at com.dynata.nexu\u2026"
     }
   ],
   "rulesNutshell": {
-    "headline": "2 new failures in AudienceGroup",
-    "tone": "warn",
-    "severity": "low",
+    "headline": "5 new failures \u2014 mainly Tracker, QuotaGroup",
+    "tone": "bad",
+    "severity": "high",
     "bullets": [
-      "1\u00d7 other \u2014 java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr",
-      "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result"
+      "5\u00d7 other \u2014 [AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:"
     ],
-    "investigation": "New fails: 1\u00d7 other (no dominant signature yet); 1\u00d7 QA 502 Bad Gateway (QA gateway returned HTML 502). Vs prior #3.0.2800: up 2 total fails.",
+    "investigation": "New fails: 5\u00d7 other (no dominant signature yet). Vs prior #3.0.2801: up 3 total fails.",
     "detail": {
-      "investigation": "2 of 11 unmuted failures are new since the prior build (#3.0.2800, 9 fails). Failure types (new-first): (1) 1\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 1\u00d7 QA 502 Bad Gateway \u2014 QA gateway returned HTML 502 \u2014 infra during the run, not a product regression. Hot areas among new fails: AudienceGroup (1), Quota (1). Example new failures: AudienceGroup: Undelete audience group with valid undelete: com.dynata.rest.gateway.nexusapi.rest.tests.s [other]; Quota: Nesting parameters (when soldQuota is not locked) triggers feasibility and updates segment [QA 502 Bad Gateway].",
+      "investigation": "5 of 14 unmuted failures are new since the prior build (#3.0.2801, 11 fails). Failure types (new-first): (1) 5\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Tracker (3), QuotaGroup (2). Example new failures: QuotaGroup: Adhoc feasibility and live feasibility job can both be calculated [other]; QuotaGroup: Adhoc feasibility calculation returns a feasibility result [other]; Tracker: initializationError [other]; Tracker: initializationError [other].",
       "bullets": [
-        "1\u00d7 other \u2014 java.lang.RuntimeException: Undelete PUT succeeded for audienceGroupId=<id> but GET still reports isDeleted=tr",
-        "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException: Timeout after waiting 30 seconds: Condition never returned a non-null result"
+        "5\u00d7 other \u2014 [AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:"
       ],
       "newFailureAreas": [
         {
-          "area": "AudienceGroup",
-          "newCount": 1
+          "area": "Tracker",
+          "newCount": 3
         },
         {
-          "area": "Quota",
-          "newCount": 1
+          "area": "QuotaGroup",
+          "newCount": 2
         }
       ],
       "likelyCauses": []
@@ -191,11 +200,12 @@
     "qaDeploySuspects": []
   },
   "contractDrift": {
-    "newCount": 3,
+    "newCount": 4,
     "baselineCount": 60,
-    "currentCount": 54,
+    "currentCount": 55,
     "examples": [
       "PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.",
+      "POST /u1/nexus/feasibility/quotaGroups/calculateAdhoc 500 :: Response status 500 not defined for path '/u1/nexus/feasibility/quotaGroups/calculateAdhoc'.",
       "POST /u1/nexus/quotaGroups/search/ids 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/ids'.",
       "POST /u1/nexus/quotaGroups/search/labels 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/labels'."
     ]
