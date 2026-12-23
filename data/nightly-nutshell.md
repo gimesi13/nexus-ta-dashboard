@@ -1,8 +1,10 @@
-**5 new failures in Tracker and QuotaGroup, all backend HTTP 500s from QA services, with no code changes in the window.**
+**9 continuing failure(s) — no new unmuted fails**
 
-_Likely cause: QA backend 500s (bosapi quoting + feasibility-data-store); no test or QA-deploy commits in the window to blame._
+_Likely cause: No build changes — likely test/data or environment flakiness._
 
-- Tracker (3): initializationError — bosapi-qa quoting returns HTTP 500 at setup
-- QuotaGroup (2): calculateAdhoc 500 from feasibility-data-store (AsyncError calculatePrice)
+- 9× other — Project is readonly!
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9982799)
+⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
+- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9983368)

@@ -1,34 +1,34 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-22T03:15Z",
+  "generatedAt": "2026-12-23T03:15Z",
   "build": {
-    "number": "3.0.2802",
-    "buildId": "9982799",
+    "number": "3.0.2803",
+    "buildId": "9983368",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9982799",
-    "durationSec": 2529.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9983368",
+    "durationSec": 2521.0
   },
   "summary": {
-    "tests": 1562,
-    "passed": 1484,
-    "failures": 14,
+    "tests": 1580,
+    "passed": 1505,
+    "failures": 9,
     "errors": 0,
     "skipped": 0,
-    "muted": 64,
-    "newFailed": 5,
-    "passRate": 99.1,
-    "timeSec": 2529.0
+    "muted": 66,
+    "newFailed": 0,
+    "passRate": 99.4,
+    "timeSec": 2521.0
   },
   "prior": {
-    "buildId": "9964875",
-    "number": "3.0.2801",
+    "buildId": "9982799",
+    "number": "3.0.2802",
     "status": "FAILURE",
-    "statusText": "Tests failed: 11 (2 new), passed: 1505, muted: 64",
-    "startDate": "20261221T023251+0000",
-    "durationSec": 2582.0,
-    "failed": 11,
-    "passed": 1505,
-    "newFailed": 2
+    "statusText": "Tests failed: 14 (5 new), passed: 1484, muted: 64",
+    "startDate": "20261222T023219+0000",
+    "durationSec": 2529.0,
+    "failed": 14,
+    "passed": 1484,
+    "newFailed": 5
   },
   "changes": [],
   "qaDeployChanges": [],
@@ -37,22 +37,13 @@
     {
       "label": "other",
       "display": "other",
-      "count": 14,
-      "newCount": 5,
-      "sample": "[AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:",
+      "count": 9,
+      "newCount": 9,
+      "sample": "Project is readonly!",
       "why": "no dominant signature yet \u2014 open TeamCity details"
     }
   ],
   "failures": [
-    {
-      "name": "Adhoc feasibility and live feasibility job can both be calculated",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupCommercialWorkflowTestSteps",
-      "newFailure": true,
-      "area": "QuotaGroup",
-      "cluster": "other",
-      "message": "[AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException: https://microservices-qa.dynata.com/NexusApi/v1/\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/feasibility/quotaGroups/calculateAdhoc 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 POST http://dk-project-feasibility-data-store.nexus-ms-qa.dynata.com:8080/api/FeasibilityDataStore/u1/feasibility/quotaGroups/calculateAdhoc\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"[AsyncError{runnableName='calculatePri\u2026"
-    },
     {
       "name": "Start Traffic schedule is saved together with new fieldwork dates",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
@@ -133,65 +124,25 @@
       "cluster": "other",
       "message": "Project is readonly!",
       "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/quotaGroups/118880140/schedules 409{ \"errors\" : [ { \"status\" : \"CONFLICT\", \"message\" : \"Project is readonly!\" } ], \"version\" : \"1.0\" } at com.dynata.nexus.test.feignj16.TestFeignErrorDecoder.decode(TestFeignErrorDecoder.java:37) at com.dynata.rest.gateway.nexusapi.rest.tests.ContractValidatingErrorDecoder.decode(Con\u2026"
-    },
-    {
-      "name": "Adhoc feasibility calculation returns a feasibility result",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupPricingTestSteps",
-      "newFailure": true,
-      "area": "QuotaGroup",
-      "cluster": "other",
-      "message": "[AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException: https://microservices-qa.dynata.com/NexusApi/v1/\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/feasibility/quotaGroups/calculateAdhoc 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 POST http://dk-project-feasibility-data-store.nexus-ms-qa.dynata.com:8080/api/FeasibilityDataStore/u1/feasibility/quotaGroups/calculateAdhoc\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"[AsyncError{runnableName='calculatePri\u2026"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerArtifactPropagationTestSteps",
-      "newFailure": true,
-      "area": "Tracker",
-      "cluster": "other",
-      "message": "(no error message)",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/v1/nexus/d365/quotes/44d47278-7405-f011-bae1-6045bd0246c7?testProject=true 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 GET https://bosapi-qa.dynata.com/quoting/1.0/Quotes/44d47278-7405-f011-bae1-6045bd0246c7\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"(no error message)\" } ], \"version\" : \"1.0\" } at com.dynata.nexu\u2026"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerPropagationValidationTestSteps",
-      "newFailure": true,
-      "area": "Tracker",
-      "cluster": "other",
-      "message": "(no error message)",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/v1/nexus/d365/quotes/44d47278-7405-f011-bae1-6045bd0246c7?testProject=true 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 GET https://bosapi-qa.dynata.com/quoting/1.0/Quotes/44d47278-7405-f011-bae1-6045bd0246c7\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"(no error message)\" } ], \"version\" : \"1.0\" } at com.dynata.nexu\u2026"
-    },
-    {
-      "name": "initializationError",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.Tracker.TrackerPropagationWorkflowTestSteps",
-      "newFailure": true,
-      "area": "Tracker",
-      "cluster": "other",
-      "message": "(no error message)",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/v1/nexus/d365/quotes/44d47278-7405-f011-bae1-6045bd0246c7?testProject=true 500{ \"errors\" : [ { \"callChain\" : [ \"HTTP 500 GET https://bosapi-qa.dynata.com/quoting/1.0/Quotes/44d47278-7405-f011-bae1-6045bd0246c7\" ], \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"(no error message)\" } ], \"version\" : \"1.0\" } at com.dynata.nexu\u2026"
     }
   ],
   "rulesNutshell": {
-    "headline": "5 new failures \u2014 mainly Tracker, QuotaGroup",
-    "tone": "bad",
-    "severity": "high",
+    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
+    "tone": "warn",
+    "severity": "low",
     "bullets": [
-      "5\u00d7 other \u2014 [AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:"
+      "9\u00d7 other \u2014 Project is readonly!"
     ],
-    "investigation": "New fails: 5\u00d7 other (no dominant signature yet). Vs prior #3.0.2801: up 3 total fails.",
+    "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
     "detail": {
-      "investigation": "5 of 14 unmuted failures are new since the prior build (#3.0.2801, 11 fails). Failure types (new-first): (1) 5\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: Tracker (3), QuotaGroup (2). Example new failures: QuotaGroup: Adhoc feasibility and live feasibility job can both be calculated [other]; QuotaGroup: Adhoc feasibility calculation returns a feasibility result [other]; Tracker: initializationError [other]; Tracker: initializationError [other].",
+      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
       "bullets": [
-        "5\u00d7 other \u2014 [AsyncError{runnableName='calculatePrice', exception=com.surveysampling.api.exceptions.FeignResponseException:"
+        "9\u00d7 other \u2014 Project is readonly!"
       ],
       "newFailureAreas": [
         {
-          "area": "Tracker",
-          "newCount": 3
-        },
-        {
           "area": "QuotaGroup",
-          "newCount": 2
+          "newCount": 9
         }
       ],
       "likelyCauses": []
@@ -200,12 +151,11 @@
     "qaDeploySuspects": []
   },
   "contractDrift": {
-    "newCount": 4,
+    "newCount": 3,
     "baselineCount": 60,
-    "currentCount": 55,
+    "currentCount": 54,
     "examples": [
       "PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.",
-      "POST /u1/nexus/feasibility/quotaGroups/calculateAdhoc 500 :: Response status 500 not defined for path '/u1/nexus/feasibility/quotaGroups/calculateAdhoc'.",
       "POST /u1/nexus/quotaGroups/search/ids 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/ids'.",
       "POST /u1/nexus/quotaGroups/search/labels 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/labels'."
     ]
