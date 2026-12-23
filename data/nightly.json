@@ -1851,26 +1851,24 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
+    "headline": "9 continuing QuotaGroup scheduling failures \u2014 all 409 'Project is readonly!', no new fails",
     "tone": "warn",
     "severity": "low",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness.",
-    "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
+    "causeText": "All 9 are the same continuing QuotaGroupScheduling tests getting HTTP 409 'Project is readonly!' on test project 118880140 \u2014 a test-data/state issue, not infra (no timeout/502/504) and not a code change (changes and qaDeployChanges both empty).",
+    "investigation": "Every failure is QuotaGroupSchedulingTestSteps returning 409 'Project is readonly!' \u2014 a test-state problem, with 0 new fails and no module or QA-deploy commits in the window.",
     "bullets": [
-      "9\u00d7 other \u2014 Project is readonly!"
+      "9\u00d7 QuotaGroupScheduling \u2014 409 CONFLICT 'Project is readonly!' (test project 118880140 locked)",
+      "0 new failures; changes[] and qaDeployChanges[] both empty \u2014 no code change implicated"
     ],
     "detail": {
-      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
+      "investigation": "All 9 failures come from QuotaGroupSchedulingTestSteps calling .../quotaGroups/118880140/schedules (and /saveDatesAndSchedules) and receiving HTTP 409 CONFLICT 'Project is readonly!', which is a test-project state/data problem rather than a QA timeout/502/504 or an assertion failure. There were no new unmuted failures (newFailed 0; all carried over from the prior run of 14 failed / 5 new) and no commits in this test module or the QA deploy window, so no code change can be blamed; separately, contract drift flags 3 new endpoints diverging from the OpenAPI contract (PATCH endlinkSecurity 500, POST quotaGroups/search/ids and /labels 500).",
       "bullets": [
-        "9\u00d7 other \u2014 Project is readonly!"
+        "9\u00d7 QuotaGroupScheduling \u2014 409 CONFLICT 'Project is readonly!' on project 118880140 (schedules / saveDatesAndSchedules)",
+        "No new fails (newFailed 0); all 9 continuing from prior run (14 failed / 5 new)",
+        "No code change implicated \u2014 changes[] and qaDeployChanges[] both empty"
       ],
-      "newFailureAreas": [
-        {
-          "area": "QuotaGroup",
-          "newCount": 9
-        }
-      ],
+      "newFailureAreas": [],
       "likelyCauses": []
     },
     "clusters": [
@@ -1886,8 +1884,8 @@
     "suspectCommits": [],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2026-12-23T03:15Z",
+    "source": "llm",
+    "generatedAt": "2026-12-23T03:17:00Z",
     "buildNumber": "3.0.2803",
     "buildId": "9983368",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9983368",
