@@ -1,38 +1,307 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T03:15Z",
+  "generatedAt": "2026-12-24T05:03Z",
   "build": {
-    "number": "3.0.2803",
-    "buildId": "9983368",
+    "number": "3.0.2804",
+    "buildId": "9982458",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9983368",
-    "durationSec": 2521.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9982458",
+    "durationSec": 2489.0
   },
   "summary": {
     "tests": 1580,
-    "passed": 1505,
+    "passed": 1507,
     "failures": 9,
     "errors": 0,
     "skipped": 0,
-    "muted": 66,
+    "muted": 64,
     "newFailed": 0,
     "passRate": 99.4,
-    "timeSec": 2521.0
+    "timeSec": 2489.0
   },
   "prior": {
-    "buildId": "9982799",
-    "number": "3.0.2802",
+    "buildId": "9983368",
+    "number": "3.0.2803",
     "status": "FAILURE",
-    "statusText": "Tests failed: 14 (5 new), passed: 1484, muted: 64",
-    "startDate": "20261222T023219+0000",
-    "durationSec": 2529.0,
-    "failed": 14,
-    "passed": 1484,
-    "newFailed": 5
+    "statusText": "Tests failed: 9, passed: 1505, muted: 66",
+    "startDate": "20261223T023217+0000",
+    "durationSec": 2521.0,
+    "failed": 9,
+    "passed": 1505,
+    "newFailed": 0
   },
   "changes": [],
-  "qaDeployChanges": [],
-  "qaDeployServices": [],
+  "qaDeployChanges": [
+    {
+      "service": "DemandApi",
+      "version": "1c0bafaaf8a5",
+      "username": "adam.veres",
+      "comment": "FEAS increase feasCalc container memory in prod",
+      "files": [
+        "feasibility-calculator/production.json"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "a819ba2754e3",
+      "username": "gandriys",
+      "comment": "Merge pull request #777 from dynata/DN-4793-move-api-all",
+      "files": [],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "0bf0f0d1240a",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4793] Require projectId on countries, parameter and audience template label routes",
+      "files": [
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "c4464228f0e0",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "[AE-8325] Remove ProjectEventForwarder IAM user (#778)",
+      "files": [
+        "ae-iam-resources/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "cc0214e42ec8",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "[AE-8325] Remove AwardJobs IAM user (#773)",
+      "files": [
+        "ae-iam-resources/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "cda8ee29709c",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "[AE-8325] Remove unused NexusProjectEventForwarderRole (#779)",
+      "files": [
+        "ae-project-event-stream/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "6ef0f6278bff",
+      "username": "andrii.gorbatiuk",
+      "comment": "[DN-4793] Expose condition updates and quota group feasibility on the project-backend-plus API gateway",
+      "files": [
+        "project-backend-plus-api-gateway/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "6cf769847318",
+      "username": "gandriys",
+      "comment": "Merge pull request #763 from dynata/DN-4794-refactor-to-new-endpoints-for-reordering-criteria-groups",
+      "files": [],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "0a0e1e3f0aca",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "[AE-8356] Grant write-service TaskRole SSM read access to filter-engine ShardCount (#776)",
+      "files": [
+        "ae-project-evaluator-write-service/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "b51c2a87bc63",
+      "username": "sajak.upadhyaya",
+      "comment": "[FAI-567] S3 bucket for Machine translation service",
+      "files": [
+        "ml-machine-translation-bucket/cloud-formation.template.yml",
+        "ml-machine-translation-bucket/group_vars/all.yml",
+        "ml-machine-translation-bucket/group_vars/production.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "a04f45d444da",
+      "username": "adam.veres",
+      "comment": "FEAS increase feasCalc desired count in prod",
+      "files": [
+        "feasibility-calculator/production.json"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "b7a0a161ca0a",
+      "username": "cursoragent",
+      "comment": "[FAI-541] ml-model-drift-monitor: set production MonitoredModelVersion",
+      "files": [
+        "ml-model-drift-monitor/group_vars/production.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "0a07a1abaa05",
+      "username": "weiqun.wang",
+      "comment": "[FAI-637] adjust survey guard model low invocation alert",
+      "files": [],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "43ed63d57b6d",
+      "username": "mark.pal",
+      "comment": "[ PAC-954 ] Fixed unitTest",
+      "files": [
+        "gateway/unifiedApi/DemandApi/src/test/groovy/com/surveysampling/rest/demandapi/v1/service/ProgrammaticProjectAssemblerTest.groovy"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "cc16d4254f12",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "chore(external-dynamix): remove unused stack config (#771)",
+      "files": [
+        "external-dynamix/cloud-formation.template.yml",
+        "external-dynamix/group_vars/all.yml",
+        "external-dynamix/group_vars/dev.yml",
+        "external-dynamix/group_vars/production.yml",
+        "external-dynamix/group_vars/qa.yml",
+        "external-dynamix/inventory.ini"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "15620c91f086",
+      "username": "lambert.lesko",
+      "comment": "[AE-8225] Remove HTTP listeners in dev and QA (prod-only for now) (#730)",
+      "files": [
+        "ae-internal-load-balancer/cloud-formation.template.yml",
+        "ae-legacy-internal-load-balancer/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "6a8a5096fc46",
+      "username": "weiqun.wang",
+      "comment": "ml-survey-guard-model: alert after six 10-minute periods with zero invocations",
+      "files": [
+        "ml-survey-guard-model/cloud-formation.template.yml",
+        "ml-survey-guard-model/group_vars/all.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "26afc9c5968b",
+      "username": "weiqun.wang",
+      "comment": "ml-survey-guard-model: alarm on low invocations only after a sustained hour",
+      "files": [
+        "ml-survey-guard-model/cloud-formation.template.yml",
+        "ml-survey-guard-model/group_vars/all.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "36e2b21dfbc4",
+      "username": "matt.spencer",
+      "comment": "Merge pull request #769 from dynata/DQI-4854-firehose-error-prefix",
+      "files": [],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "70f749fb8293",
+      "username": "cursoragent",
+      "comment": "[DQI-4854] Point dedupe Firehose error output at BI-granted prefix",
+      "files": [
+        "dq-verify-service/cloud-formation.template.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "38d3cb748ad0",
+      "username": "szabolcs.fekete",
+      "comment": "[AE-8353] decomm hazelcast-sfc",
+      "files": [
+        "ae-legacy-hazelcast-sfc/cloud-formation.template.yml",
+        "ae-legacy-hazelcast-sfc/group_vars/all.yml",
+        "ae-legacy-hazelcast-sfc/group_vars/dev.yml",
+        "ae-legacy-hazelcast-sfc/group_vars/production.yml",
+        "ae-legacy-hazelcast-sfc/group_vars/qa.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "25bf0a0a11ef",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "fix(ae-missing-rewards-queue): drop shared role from queue policies (#764)",
+      "files": [
+        "ae-missing-rewards-queue/cloud-formation.template.yml",
+        "ae-missing-rewards-queue/group_vars/all.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "6ab135f45b20",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "fix(fmas-svc): use own ExecutionRole as task role (AE-8215) (#765)",
+      "files": [
+        "fmas-svc/cloud-formation.template.yml",
+        "fmas-svc/group_vars/all.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "59ad23a33ebf",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "fix(project-member-details-service): own ExecutionRole instead of shared role (AE-8215) (#766)",
+      "files": [
+        "project-member-details-service/cloud-formation.template.yml",
+        "project-member-details-service/group_vars/all.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    },
+    {
+      "service": "DemandApi",
+      "version": "929294cbfdcb",
+      "username": "84325812+bresalio-nagy-dynata",
+      "comment": "fix(offer-service): use own ExecutionRole as task role (AE-8215) (#767)",
+      "files": [
+        "offer-service/cloud-formation.template.yml",
+        "offer-service/group_vars/all.yml"
+      ],
+      "deployedAt": "20261223T091102+0000"
+    }
+  ],
+  "qaDeployServices": [
+    {
+      "service": "DemandApi",
+      "commits": 25,
+      "latestTicket": "",
+      "latestComment": "FEAS increase feasCalc container memory in prod",
+      "deployedAt": "20261223T091102+0000"
+    }
+  ],
   "clusters": [
     {
       "label": "other",
@@ -135,9 +404,10 @@
     ],
     "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
     "detail": {
-      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
+      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). 1 service(s) (25 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
       "bullets": [
-        "9\u00d7 other \u2014 Project is readonly!"
+        "9\u00d7 other \u2014 Project is readonly!",
+        "[QA deploy: DemandApi]  (25 commits) \u2014 FEAS increase feasCalc container memory in prod"
       ],
       "newFailureAreas": [
         {
@@ -148,7 +418,126 @@
       "likelyCauses": []
     },
     "suspectCommits": [],
-    "qaDeploySuspects": []
+    "qaDeploySuspects": [
+      {
+        "service": "DemandApi",
+        "version": "1c0bafaaf8a5",
+        "username": "adam.veres",
+        "comment": "FEAS increase feasCalc container memory in prod",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [
+          "production.json"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "a819ba2754e3",
+        "username": "gandriys",
+        "comment": "Merge pull request #777 from dynata/DN-4793-move-api-all",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "0bf0f0d1240a",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4793] Require projectId on countries, parameter and audience template label routes",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "c4464228f0e0",
+        "username": "84325812+bresalio-nagy-dynata",
+        "comment": "[AE-8325] Remove ProjectEventForwarder IAM user (#778)",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "cc0214e42ec8",
+        "username": "84325812+bresalio-nagy-dynata",
+        "comment": "[AE-8325] Remove AwardJobs IAM user (#773)",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "cda8ee29709c",
+        "username": "84325812+bresalio-nagy-dynata",
+        "comment": "[AE-8325] Remove unused NexusProjectEventForwarderRole (#779)",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "6ef0f6278bff",
+        "username": "andrii.gorbatiuk",
+        "comment": "[DN-4793] Expose condition updates and quota group feasibility on the project-backend-plus API gateway",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "6cf769847318",
+        "username": "gandriys",
+        "comment": "Merge pull request #763 from dynata/DN-4794-refactor-to-new-endpoints-for-reordering-criteria-groups",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "0a0e1e3f0aca",
+        "username": "84325812+bresalio-nagy-dynata",
+        "comment": "[AE-8356] Grant write-service TaskRole SSM read access to filter-engine ShardCount (#776)",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [
+          "cloud-formation.template.yml"
+        ],
+        "scope": "qa-deploy"
+      },
+      {
+        "service": "DemandApi",
+        "version": "b51c2a87bc63",
+        "username": "sajak.upadhyaya",
+        "comment": "[FAI-567] S3 bucket for Machine translation service",
+        "ticket": "",
+        "deployedAt": "20261223T091102+0000",
+        "files": [
+          "cloud-formation.template.yml",
+          "all.yml",
+          "production.yml"
+        ],
+        "scope": "qa-deploy"
+      }
+    ]
   },
   "contractDrift": {
     "newCount": 3,
