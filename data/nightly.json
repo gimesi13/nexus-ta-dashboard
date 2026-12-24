@@ -1851,27 +1851,24 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
+    "headline": "9 continuing QuotaGroup scheduling failures (Project is readonly) — 0 new fails",
     "tone": "warn",
     "severity": "low",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness. NOTE: 1 service(s) were deployed to QA in this window (DemandApi) and were not evaluated against the failing endpoints \u2014 a backend regression cannot be ruled out (a TA-module path match is not proof of a product cause).",
-    "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
+    "causeText": "All 9 are pre-existing QuotaGroup scheduling tests failing with HTTP 409 'Project is readonly!' on test project 118880140 — a test-fixture/data-state issue, not QA infra and not a product regression (DemandApi deploys were IAM/config only).",
+    "investigation": "Every failure is a 409 CONFLICT 'Project is readonly!' (not a timeout/502/504, not an assertion), so these are test-data/project-state failures rather than infra.",
     "bullets": [
-      "9\u00d7 other \u2014 Project is readonly!"
+      "9× QuotaGroup scheduling — 409 'Project is readonly!' (project 118880140), all continuing, 0 new",
+      "Separate lane — contract drift: 3 new undefined-500 endpoints vs the OpenAPI contract"
     ],
     "detail": {
-      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). 1 service(s) (25 commit(s)) were deployed to QA in the window under test (whole monorepo, not just this module) \u2014 the blame above only covers the test module, so match the failing endpoints to one of these services before concluding infra: Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
+      "investigation": "No new unmuted failures; all 9 are continuing QuotaGroup scheduling tests that fail with HTTP 409 CONFLICT 'Project is readonly!' when POSTing schedules/saveDatesAndSchedules against test project 118880140 — a fixture/data-state problem, not a QA timeout/502/504 and not a 'Condition not satisfied' assertion. DemandApi (25 commits) was deployed to QA in the window, but those changes are IAM/CloudFormation/config and none map to quota-group scheduling, so no product regression and no developer is implicated.",
       "bullets": [
-        "9\u00d7 other \u2014 Project is readonly!",
-        "[QA deploy: DemandApi]  (25 commits) \u2014 FEAS increase feasCalc container memory in prod"
+        "9× QuotaGroup scheduling → 409 CONFLICT 'Project is readonly!' on project 118880140 — all pre-existing (newFailure=false), 0 new",
+        "Not infra and not an assertion: the message is a 409, not a SocketTimeout/502/504 or 'Condition not satisfied'",
+        "Contract drift (separate lane): 3 new undefined-500 endpoints vs OpenAPI (endlinkSecurity, quotaGroups/search/ids, quotaGroups/search/labels)"
       ],
-      "newFailureAreas": [
-        {
-          "area": "QuotaGroup",
-          "newCount": 9
-        }
-      ],
+      "newFailureAreas": [],
       "likelyCauses": []
     },
     "clusters": [
@@ -2014,8 +2011,8 @@
         "deployedAt": "20261223T091102+0000"
       }
     ],
-    "source": "investigator",
-    "generatedAt": "2026-12-24T05:03Z",
+    "source": "llm",
+    "generatedAt": "2026-12-24T05:04Z",
     "buildNumber": "3.0.2804",
     "buildId": "9982458",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9982458",
