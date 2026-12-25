@@ -1862,19 +1862,22 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "1 new failure in AudienceGroup",
+    "headline": "1 new failure in AudienceGroup \u2014 a rename-to-special-character assertion timed out (test/timing, no code changes)",
     "tone": "warn",
     "severity": "low",
     "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness.",
-    "investigation": "New fails: 1\u00d7 assertion Condition not satisfied. Vs prior #3.0.2804: up 1 total fails.",
+    "causeText": "No product or test-module changes in the window; the one new failure is a Spock waitFor(5) timeout on an AudienceGroup rename-to-special-character check, pointing to test/data or timing flakiness rather than infra or a code regression.",
+    "investigation": "1 new AudienceGroup failure \u2014 a waitFor(5) rename assertion timed out; the other 9 are the ongoing QuotaGroup '409 Project is readonly!' fails, unchanged from prior #3.0.2804.",
     "bullets": [
-      "1\u00d7 assertion Condition not satisfied"
+      "1\u00d7 new: AudienceGroup rename-to-special-char waitFor(5) timed out (test/timing, not a 502/504 infra signature)",
+      "9\u00d7 pre-existing QuotaGroup '409 Project is readonly!' \u2014 unchanged vs #3.0.2804"
     ],
     "detail": {
-      "investigation": "1 of 10 unmuted failures are new since the prior build (#3.0.2804, 9 fails). Failure types (new-first): (1) 1\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). Hot areas among new fails: AudienceGroup (1). Example new failures: AudienceGroup: Audience group E2E \u2014 quota, template, rename, clone, deleted list, undelete, reorder [assertion Condition not satisfied].",
+      "investigation": "The single new failure (AudienceGroupE2ECloneRestoreReorderTestSteps) is a Spock waitFor(5).untilTrue rename check that timed out because getAudienceGroup(agId).name never matched the special-character name within 5s \u2014 a test/timing issue, not a socket/502/504 infra signature, with no changes[] or qaDeployChanges[] in the window to attribute as a code regression. The remaining 9 failures are all pre-existing QuotaGroup scheduling 409 'Project is readonly!' conflicts (test-data state), identical to prior build #3.0.2804.",
       "bullets": [
-        "1\u00d7 assertion Condition not satisfied"
+        "New: AudienceGroup 'E2E quota/template/rename/clone' \u2014 waitFor(5) on rename-to-special-char never returned non-null; timing/test-data flake, not infra",
+        "9\u00d7 QuotaGroup scheduling \u2014 409 CONFLICT 'Project is readonly!' (pre-existing, newFailure=false)",
+        "Separate lane \u2014 contract drift: 3 endpoints returned 500s undefined in the OpenAPI contract (not a test-failure cause)"
       ],
       "newFailureAreas": [
         {
@@ -1905,8 +1908,8 @@
     "suspectCommits": [],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2026-12-25T03:16Z",
+    "source": "llm",
+    "generatedAt": "2026-12-25T03:16:00Z",
     "buildNumber": "3.0.2805",
     "buildId": "9984081",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9984081",
