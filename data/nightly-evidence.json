@@ -1,34 +1,34 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T03:16Z",
+  "generatedAt": "2026-12-26T03:15Z",
   "build": {
-    "number": "3.0.2805",
-    "buildId": "9984081",
+    "number": "3.0.2806",
+    "buildId": "9984512",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9984081",
-    "durationSec": 2549.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9984512",
+    "durationSec": 2698.0
   },
   "summary": {
     "tests": 1580,
-    "passed": 1505,
-    "failures": 10,
+    "passed": 1506,
+    "failures": 9,
     "errors": 0,
     "skipped": 0,
     "muted": 65,
-    "newFailed": 1,
-    "passRate": 99.3,
-    "timeSec": 2549.0
+    "newFailed": 0,
+    "passRate": 99.4,
+    "timeSec": 2698.0
   },
   "prior": {
-    "buildId": "9982458",
-    "number": "3.0.2804",
+    "buildId": "9984081",
+    "number": "3.0.2805",
     "status": "FAILURE",
-    "statusText": "Tests failed: 9, passed: 1507, muted: 64",
-    "startDate": "20261224T023242+0000",
-    "durationSec": 2489.0,
-    "failed": 9,
-    "passed": 1507,
-    "newFailed": 0
+    "statusText": "Tests failed: 10 (1 new), passed: 1505, muted: 65",
+    "startDate": "20261225T023235+0000",
+    "durationSec": 2549.0,
+    "failed": 10,
+    "passed": 1505,
+    "newFailed": 1
   },
   "changes": [],
   "qaDeployChanges": [],
@@ -38,29 +38,12 @@
       "label": "other",
       "display": "other",
       "count": 9,
-      "newCount": 0,
-      "sample": "",
+      "newCount": 9,
+      "sample": "Project is readonly!",
       "why": "no dominant signature yet \u2014 open TeamCity details"
-    },
-    {
-      "label": "assert_fail",
-      "display": "assertion Condition not satisfied",
-      "count": 1,
-      "newCount": 1,
-      "sample": "",
-      "why": "Spock assertion failed (fixture or response shape)"
     }
   ],
   "failures": [
-    {
-      "name": "Audience group E2E \u2014 quota, template, rename, clone, deleted list, undelete, reorder",
-      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.AudienceGroup.AudienceGroupE2ECloneRestoreReorderTestSteps",
-      "newFailure": true,
-      "area": "AudienceGroup",
-      "cluster": "assert_fail",
-      "message": "Condition failed with Exception:",
-      "detailsExcerpt": "Condition failed with Exception: waitFor(5).untilTrue({ agHelper.getAudienceGroup(agId).name == specialCharName }) | | | java.lang.RuntimeException: Timeout after waiting 5 seconds: Condition never returned a non-null result | at com.dynata.rest.gateway.nexusapi.rest.tests.utils.WaitUtil.until(WaitUtil.java:74) | at com.dynata.rest.gateway.nexusapi.rest.tests.utils.WaitUtil.untilTrue(WaitUtil.jav\u2026"
-    },
     {
       "name": "Start Traffic schedule is saved together with new fieldwork dates",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.QuotaGroup.QuotaGroupSchedulingTestSteps",
@@ -144,22 +127,22 @@
     }
   ],
   "rulesNutshell": {
-    "headline": "1 new failure in AudienceGroup",
+    "headline": "9 continuing failure(s) \u2014 no new unmuted fails",
     "tone": "warn",
     "severity": "low",
     "bullets": [
-      "1\u00d7 assertion Condition not satisfied"
+      "9\u00d7 other \u2014 Project is readonly!"
     ],
-    "investigation": "New fails: 1\u00d7 assertion Condition not satisfied. Vs prior #3.0.2804: up 1 total fails.",
+    "investigation": "Failures: 9\u00d7 other (no dominant signature yet).",
     "detail": {
-      "investigation": "1 of 10 unmuted failures are new since the prior build (#3.0.2804, 9 fails). Failure types (new-first): (1) 1\u00d7 assertion Condition not satisfied \u2014 Spock assertion failed (fixture or response shape). Hot areas among new fails: AudienceGroup (1). Example new failures: AudienceGroup: Audience group E2E \u2014 quota, template, rename, clone, deleted list, undelete, reorder [assertion Condition not satisfied].",
+      "investigation": "No new unmuted failures; 9 continuing from prior runs. Failure types (new-first): (1) 9\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: QuotaGroup (9). Example new failures: QuotaGroup: Start Traffic schedule is saved together with new fieldwork dates [other]; QuotaGroup: Start and Stop Traffic schedules are saved together [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other]; QuotaGroup: A single #operation Traffic schedule can be set on its own: com.dynata.rest.gateway.nexusa [other].",
       "bullets": [
-        "1\u00d7 assertion Condition not satisfied"
+        "9\u00d7 other \u2014 Project is readonly!"
       ],
       "newFailureAreas": [
         {
-          "area": "AudienceGroup",
-          "newCount": 1
+          "area": "QuotaGroup",
+          "newCount": 9
         }
       ],
       "likelyCauses": []

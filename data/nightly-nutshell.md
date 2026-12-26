@@ -1,7 +1,10 @@
-**1 new failure in AudienceGroup — a rename-to-special-character assertion timed out (test/timing, no code changes)**
+**9 continuing failure(s) — no new unmuted fails**
 
-_Likely cause: test/data or timing flakiness — a Spock waitFor(5) rename check timed out; no code or QA-deploy changes in the window._
+_Likely cause: No build changes — likely test/data or environment flakiness._
 
-- 1 new AudienceGroup rename waitFor(5) timeout; the other 9 fails are the ongoing QuotaGroup "Project is readonly!" 409s, unchanged from prior.
+- 9× other — Project is readonly!
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) - [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9984081)
+⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
+- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9984512)
