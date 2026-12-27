@@ -1,7 +1,10 @@
-**9 continuing QuotaGroup scheduling failures — QA project is readonly (HTTP 409); no new failures and no code change implicated.**
+**9 continuing failure(s) — no new unmuted fails**
 
-_Likely cause: locked/stale QA test fixture (quotaGroup 118880140 returns 409 'Project is readonly!') — test/data, not infra and no commit implicated._
+_Likely cause: No build changes — likely test/data or environment flakiness._
 
-- 9× QuotaGroup — HTTP 409 'Project is readonly!'; all continuing, 0 new.
+- 9× other — Project is readonly!
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9984512)
+⚠️ Contract drift: 4 new response-schema violation(s) vs baseline.
+- GET /u1/nexus/urlPools/{} 500 :: Response status 500 not defined for path '/u1/nexus/urlPools/{urlPoolId}'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9984967)
