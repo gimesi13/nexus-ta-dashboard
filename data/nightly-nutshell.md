@@ -1,7 +1,7 @@
-**9 continuing QuotaGroup scheduling failures — HTTP 409 'Project is readonly!', no new fails.**
+**Nightly was healthy — no new unmuted failures**
 
-_Likely cause: shared test project 118880140 is readonly, so schedule saves return 409 — a test-data/environment conflict, not infra or a code change._
 
-- 9× QuotaGroup scheduling — 409 'Project is readonly!'; 0 new failures, all carried over from 3.0.2806
+⚠️ Contract drift: 3 new response-schema violation(s) vs baseline.
+- PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) - [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9984967)
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9985776)
