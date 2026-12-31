@@ -1785,19 +1785,22 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "3 new failures in BOS",
+    "headline": "3 new BOS failures \u2014 QA backend returning 500 on project accept",
     "tone": "warn",
     "severity": "low",
-    "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness.",
-    "investigation": "New fails: 3\u00d7 other (no dominant signature yet). Vs prior #3.0.2810: up 3 total fails.",
+    "cause": "infra",
+    "causeText": "All 3 new BOS fails are the same QA backend 500 on project accept (internal HTTP 403 in the DKMS call chain), and with no test-module or QA-deploy commits in the window there is no code change to blame \u2014 a QA environment/backend issue.",
+    "investigation": "All 3 new fails share one signature: QA /accept returns HTTP 500 (internal 403 auth), with no commits in the window to implicate.",
     "bullets": [
-      "3\u00d7 other \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+      "3\u00d7 BOS 'Project accept failed' \u2014 QA /accept HTTP 500 (INTERNAL_SERVER_ERROR), internal HTTP 403 PUT in the DKMS call chain",
+      "No test-module or QA-deploy commits in the window \u2014 no commit/developer to blame; points to QA backend/env, not a code change"
     ],
     "detail": {
-      "investigation": "3 of 3 unmuted failures are new since the prior build (#3.0.2810, 0 fails). Failure types (new-first): (1) 3\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: BOS (3). Example new failures: BOS: sample creation - simple [other]; BOS: sample creation - CRM fields propagate across QUOTE, ORDER and PROJECT [other]; BOS: sample creation - sales-order linkage stays resolvable across ORDER and accepted PROJECT [other].",
+      "investigation": "All 3 new unmuted failures (prior build #3.0.2810 was green) are the same BOS signature: POST /NexusApi/u1/nexus/projects/{id}/accept returns 500 INTERNAL_SERVER_ERROR with an internal HTTP 403 PUT in the DKMS call chain \u2014 a QA backend/auth error, not a test assertion. With both `changes` (test module) and `qaDeployChanges` (backend\u2192QA) empty, there is no commit or developer to implicate, so this reads as a QA environment/backend issue rather than a code regression.",
       "bullets": [
-        "3\u00d7 other \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+        "3\u00d7 BOS sample-creation tests fail at project accept: QA returns HTTP 500 (INTERNAL_SERVER_ERROR), underlying callChain shows HTTP 403 PUT (DKMS auth)",
+        "No commits in `changes` (test module) or `qaDeployChanges` (backend to QA) this window \u2014 nothing to attribute a regression to",
+        "Separate lane: contract drift newCount=3 (endlinkSecurity, quotaGroups search ids/labels returning undocumented 500s)"
       ],
       "newFailureAreas": [
         {
@@ -1820,8 +1823,8 @@
     "suspectCommits": [],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2026-12-31T03:06Z",
+    "source": "llm",
+    "generatedAt": "2026-12-31T03:06:00Z",
     "buildNumber": "3.0.2811",
     "buildId": "9993675",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9993675",
