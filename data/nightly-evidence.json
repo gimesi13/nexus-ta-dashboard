@@ -1,50 +1,96 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T03:02Z",
+  "generatedAt": "2026-12-31T03:06Z",
   "build": {
-    "number": "3.0.2810",
-    "buildId": "9992680",
-    "status": "SUCCESS",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9992680",
-    "durationSec": 1814.0
+    "number": "3.0.2811",
+    "buildId": "9993675",
+    "status": "FAILURE",
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9993675",
+    "durationSec": 1978.0
   },
   "summary": {
     "tests": 1580,
-    "passed": 1513,
-    "failures": 0,
+    "passed": 1511,
+    "failures": 3,
     "errors": 0,
     "skipped": 0,
-    "muted": 67,
-    "newFailed": 0,
-    "passRate": 100.0,
-    "timeSec": 1814.0
+    "muted": 66,
+    "newFailed": 3,
+    "passRate": 99.8,
+    "timeSec": 1978.0
   },
   "prior": {
-    "buildId": "9991312",
-    "number": "3.0.2809",
+    "buildId": "9992680",
+    "number": "3.0.2810",
     "status": "SUCCESS",
-    "statusText": "Tests passed: 1514, muted: 66",
-    "startDate": "20261229T023028+0000",
-    "durationSec": 1949.0,
+    "statusText": "Tests passed: 1513, muted: 67",
+    "startDate": "20261230T023157+0000",
+    "durationSec": 1814.0,
     "failed": 0,
-    "passed": 1514,
+    "passed": 1513,
     "newFailed": 0
   },
   "changes": [],
   "qaDeployChanges": [],
   "qaDeployServices": [],
-  "clusters": [],
-  "failures": [],
+  "clusters": [
+    {
+      "label": "other",
+      "display": "other",
+      "count": 3,
+      "newCount": 3,
+      "sample": "java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b",
+      "why": "no dominant signature yet \u2014 open TeamCity details"
+    }
+  ],
+  "failures": [
+    {
+      "name": "sample creation - simple",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.BOS.BosSampleCreationTestSteps",
+      "newFailure": true,
+      "area": "BOS",
+      "cluster": "other",
+      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2349672] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2349672/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2349672] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
+    },
+    {
+      "name": "sample creation - CRM fields propagate across QUOTE, ORDER and PROJECT",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.BOS.BosSampleCreationTestSteps",
+      "newFailure": true,
+      "area": "BOS",
+      "cluster": "other",
+      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2349675] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2349675/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2349675] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
+    },
+    {
+      "name": "sample creation - sales-order linkage stays resolvable across ORDER and accepted PROJECT",
+      "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.BOS.BosSampleCreationTestSteps",
+      "newFailure": true,
+      "area": "BOS",
+      "cluster": "other",
+      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2349678] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2349678/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2349678] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
+    }
+  ],
   "rulesNutshell": {
-    "headline": "Nightly was healthy \u2014 no new unmuted failures",
-    "tone": "ok",
-    "severity": "none",
-    "bullets": [],
-    "investigation": "No unmuted failures.",
+    "headline": "3 new failures in BOS",
+    "tone": "warn",
+    "severity": "low",
+    "bullets": [
+      "3\u00d7 other \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+    ],
+    "investigation": "New fails: 3\u00d7 other (no dominant signature yet). Vs prior #3.0.2810: up 3 total fails.",
     "detail": {
-      "investigation": "",
-      "bullets": [],
-      "newFailureAreas": [],
+      "investigation": "3 of 3 unmuted failures are new since the prior build (#3.0.2810, 0 fails). Failure types (new-first): (1) 3\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. Hot areas among new fails: BOS (3). Example new failures: BOS: sample creation - simple [other]; BOS: sample creation - CRM fields propagate across QUOTE, ORDER and PROJECT [other]; BOS: sample creation - sales-order linkage stays resolvable across ORDER and accepted PROJECT [other].",
+      "bullets": [
+        "3\u00d7 other \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+      ],
+      "newFailureAreas": [
+        {
+          "area": "BOS",
+          "newCount": 3
+        }
+      ],
       "likelyCauses": []
     },
     "suspectCommits": [],
