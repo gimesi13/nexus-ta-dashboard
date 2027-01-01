@@ -1785,26 +1785,24 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "3 new failures \u2014 mostly QA infra timeouts/502s",
+    "headline": "3 continuing BOS project-accept failures from a QA backend 500 - no new failures this run",
     "tone": "warn",
     "severity": "low",
     "cause": "infra",
-    "causeText": "QA infrastructure (502/504/read timeouts; dk-project-crm-rest) \u2014 not a code regression.",
-    "investigation": "Failures: 3\u00d7 QA 502 Bad Gateway (QA gateway returned HTML 502). Gateway hits: dk-project-crm-rest.",
+    "causeText": "All 3 failing BOS sample-creation tests hit a QA backend 500 on /projects/{id}/accept (a 403 deep in the dk-project-crm call chain, coarsely labeled 502) with no code changed in the window, so this is a QA-side environment issue rather than a product regression.",
+    "investigation": "All 3 failures continue from build 3.0.2811 (0 new) and share one QA-side 500 on project accept, so there is nothing new to attribute to a commit.",
     "bullets": [
-      "3\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+      "3x BOS project accept - QA 500 INTERNAL_SERVER_ERROR (HTTP 403 in the dk-project-crm call chain), not a literal 502",
+      "0 new failures; all 3 carry over from 3.0.2811, and changes/qaDeployChanges are both empty"
     ],
     "detail": {
-      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 3\u00d7 QA 502 Bad Gateway \u2014 QA gateway returned HTML 502 \u2014 infra during the run, not a product regression. Hot areas among new fails: BOS (3). Infra-dominant among new fails: VCS changes are unlikely to explain 502/504/timeouts. Example new failures: BOS: sample creation - simple [QA 502 Bad Gateway]; BOS: sample creation - CRM fields propagate across QUOTE, ORDER and PROJECT [QA 502 Bad Gateway]; BOS: sample creation - sales-order linkage stays resolvable across ORDER and accepted PROJECT [QA 502 Bad Gateway].",
+      "investigation": "All 3 failures are BOS sample-creation tests (BosSampleCreationTestSteps) calling the QA /u1/nexus/projects/{id}/accept endpoint, which returned HTTP 500 with a DkmsError whose call chain bottoms out in an HTTP 403 PUT - a QA backend/authorization issue, not the 502 the cluster label implies. None are new (newFailed=0; all carry over from 3.0.2811) and no test or QA-deploy commits landed in the window, so no code change can be implicated.",
       "bullets": [
-        "3\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+        "3x BOS (BosSampleCreationTestSteps): project accept returns QA 500, root being an HTTP 403 PUT in the dk-project-crm call chain",
+        "Cluster label 'infra_502' is coarse - the real response is a 500/403, still QA-side rather than a product regression",
+        "No commit to blame: changes=[] and qaDeployChanges=[]; all 3 failures continue from prior build 3.0.2811"
       ],
-      "newFailureAreas": [
-        {
-          "area": "BOS",
-          "newCount": 3
-        }
-      ],
+      "newFailureAreas": [],
       "likelyCauses": []
     },
     "clusters": [
@@ -1820,8 +1818,8 @@
     "suspectCommits": [],
     "qaDeploySuspects": [],
     "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2027-01-01T03:06Z",
+    "source": "llm",
+    "generatedAt": "2027-01-01T03:06:00Z",
     "buildNumber": "3.0.2812",
     "buildId": "9994230",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9994230",
