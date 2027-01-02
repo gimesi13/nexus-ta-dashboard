@@ -1785,28 +1785,24 @@
     "SurveyE2ETestSteps::Survey E2E - fieldwork prep: create through activation, QG link, security and clone": "passed"
   },
   "nutshell": {
-    "headline": "3 continuing failure(s) \u2014 no new unmuted fails",
+    "headline": "3 continuing BOS sample-creation failures from QA project-accept 500s \u2014 no new failures and no code changes in the window.",
     "tone": "warn",
     "severity": "low",
-    "cause": "test",
-    "causeText": "No build changes \u2014 likely test/data or environment flakiness.",
-    "investigation": "Failures: 2\u00d7 other (no dominant signature yet); 1\u00d7 QA 502 Bad Gateway (QA gateway returned HTML 502). Gateway hits: dk-project-crm-rest.",
+    "cause": "infra",
+    "causeText": "All 3 failures are QA backend 500s on the project-accept endpoint (DkmsError wrapping an internal HTTP 403 PUT), continuing from the prior run with zero new fails and empty changes/qaDeployChanges \u2014 an environment/backend condition, not a product regression and with no commit to blame.",
+    "investigation": "Reading the real messages, all three BOS failures are the same project-accept 500 (internal 403 in the call chain) \u2014 not the '502' the cluster label suggests \u2014 all continuing (newFailed=0) with no test-module or QA-deploy commits.",
     "bullets": [
-      "2\u00d7 other \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b",
-      "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+      "3\u00d7 BOS sample-creation \u2014 POST /projects/{id}/accept returns 500 (DkmsError, internal HTTP 403 PUT); all continuing, none new.",
+      "No changes or qaDeployChanges in the window; contract drift is tracked separately (4 endpoints)."
     ],
     "detail": {
-      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 2\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 1\u00d7 QA 502 Bad Gateway \u2014 QA gateway returned HTML 502 \u2014 infra during the run, not a product regression. Hot areas among new fails: BOS (3). Example new failures: BOS: sample creation - simple [other]; BOS: sample creation - CRM fields propagate across QUOTE, ORDER and PROJECT [other]; BOS: sample creation - sales-order linkage stays resolvable across ORDER and accepted PROJECT [QA 502 Bad Gateway].",
+      "investigation": "No new unmuted failures (newFailed=0); the same 3 BOS sample-creation cases continue from build 3.0.2812. All three hit POST https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/{id}/accept and return 500 INTERNAL_SERVER_ERROR with DkmsError{callChain=[HTTP 403 PUT ...]}, so the coarse 'QA 502 Bad Gateway' cluster label is misleading \u2014 they are one backend 500 signature with an internal 403, an environment/backend condition rather than a code regression, and with empty changes and qaDeployChanges there is no commit or developer to implicate.",
       "bullets": [
-        "2\u00d7 other \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b",
-        "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+        "All 3 BOS sample-creation tests fail on project-accept with 500 INTERNAL_SERVER_ERROR (DkmsError, internal HTTP 403 PUT) \u2014 identical signature despite mixed 'other'/'502' cluster labels.",
+        "newFailed=0 and every failure has newFailure=false \u2014 all 3 carry over from prior build 3.0.2812; nothing new tonight.",
+        "changes=[] and qaDeployChanges=[] \u2014 no test-module or backend-to-QA commits in the window, so no code change to blame; contract drift (4 endpoints) is flagged separately."
       ],
-      "newFailureAreas": [
-        {
-          "area": "BOS",
-          "newCount": 3
-        }
-      ],
+      "newFailureAreas": [],
       "likelyCauses": []
     },
     "clusters": [
@@ -1827,17 +1823,11 @@
         "why": "QA gateway returned HTML 502 \u2014 infra during the run, not a product regression"
       }
     ],
-    "suspectCommits": [],
-    "qaDeploySuspects": [],
-    "qaDeployServices": [],
-    "source": "investigator",
-    "generatedAt": "2027-01-02T05:00Z",
+    "source": "llm",
+    "generatedAt": "2027-01-02T05:02:47Z",
     "buildNumber": "3.0.2813",
     "buildId": "9994176",
     "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9994176",
-    "focus": "all_failures",
-    "newFailed": 0,
-    "failed": 3,
     "contractDrift": {
       "newCount": 4,
       "baselineCount": 60,
