@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2027-01-01T03:06Z",
+  "generatedAt": "2027-01-02T05:00Z",
   "build": {
-    "number": "3.0.2812",
-    "buildId": "9994230",
+    "number": "3.0.2813",
+    "buildId": "9994176",
     "status": "FAILURE",
-    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9994230",
-    "durationSec": 1948.0
+    "webUrl": "https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9994176",
+    "durationSec": 1907.0
   },
   "summary": {
     "tests": 1580,
@@ -17,28 +17,36 @@
     "muted": 66,
     "newFailed": 0,
     "passRate": 99.8,
-    "timeSec": 1948.0
+    "timeSec": 1907.0
   },
   "prior": {
-    "buildId": "9993675",
-    "number": "3.0.2811",
+    "buildId": "9994230",
+    "number": "3.0.2812",
     "status": "FAILURE",
-    "statusText": "Tests failed: 3 (3 new), passed: 1511, muted: 66",
-    "startDate": "20261231T023231+0000",
-    "durationSec": 1978.0,
+    "statusText": "Tests failed: 3, passed: 1511, muted: 66",
+    "startDate": "20270101T023233+0000",
+    "durationSec": 1948.0,
     "failed": 3,
     "passed": 1511,
-    "newFailed": 3
+    "newFailed": 0
   },
   "changes": [],
   "qaDeployChanges": [],
   "qaDeployServices": [],
   "clusters": [
     {
+      "label": "other",
+      "display": "other",
+      "count": 2,
+      "newCount": 2,
+      "sample": "java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b",
+      "why": "no dominant signature yet \u2014 open TeamCity details"
+    },
+    {
       "label": "infra_502",
       "display": "QA 502 Bad Gateway",
-      "count": 3,
-      "newCount": 3,
+      "count": 1,
+      "newCount": 1,
       "sample": "java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b",
       "why": "QA gateway returned HTML 502 \u2014 infra during the run, not a product regression"
     }
@@ -49,18 +57,18 @@
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.BOS.BosSampleCreationTestSteps",
       "newFailure": false,
       "area": "BOS",
-      "cluster": "infra_502",
-      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2350205] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2350205/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2350205] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
+      "cluster": "other",
+      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2350658] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2350658/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2350658] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
     },
     {
       "name": "sample creation - CRM fields propagate across QUOTE, ORDER and PROJECT",
       "classname": "com.dynata.rest.gateway.nexusapi.rest.tests.steps.BOS.BosSampleCreationTestSteps",
       "newFailure": false,
       "area": "BOS",
-      "cluster": "infra_502",
-      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2350208] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2350208/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2350208] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
+      "cluster": "other",
+      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2350661] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2350661/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2350661] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
     },
     {
       "name": "sample creation - sales-order linkage stays resolvable across ORDER and accepted PROJECT",
@@ -68,22 +76,24 @@
       "newFailure": false,
       "area": "BOS",
       "cluster": "infra_502",
-      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2350211] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
-      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2350211/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2350211] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
+      "message": "java.lang.RuntimeException:Project accept failed [sourceProjectId=2350664] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[H\u2026",
+      "detailsExcerpt": "java.lang.RuntimeException: https://microservices-qa.dynata.com/NexusApi/u1/nexus/projects/2350664/accept?projectManagerId=7404&projectAssociateId=7404 500{ \"errors\" : [ { \"status\" : \"INTERNAL_SERVER_ERROR\", \"message\" : \"java.lang.RuntimeException:Project accept failed [sourceProjectId=2350664] [salesOrderGuid=abad79b4-4a6d-ef11-94bd-1253f55c3e9d] [error=DkmsError{ callChain=[HTTP 403 PUT http://\u2026"
     }
   ],
   "rulesNutshell": {
-    "headline": "3 new failures \u2014 mostly QA infra timeouts/502s",
+    "headline": "3 continuing failure(s) \u2014 no new unmuted fails",
     "tone": "warn",
     "severity": "low",
     "bullets": [
-      "3\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+      "2\u00d7 other \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b",
+      "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
     ],
-    "investigation": "Failures: 3\u00d7 QA 502 Bad Gateway (QA gateway returned HTML 502). Gateway hits: dk-project-crm-rest.",
+    "investigation": "Failures: 2\u00d7 other (no dominant signature yet); 1\u00d7 QA 502 Bad Gateway (QA gateway returned HTML 502). Gateway hits: dk-project-crm-rest.",
     "detail": {
-      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 3\u00d7 QA 502 Bad Gateway \u2014 QA gateway returned HTML 502 \u2014 infra during the run, not a product regression. Hot areas among new fails: BOS (3). Infra-dominant among new fails: VCS changes are unlikely to explain 502/504/timeouts. Example new failures: BOS: sample creation - simple [QA 502 Bad Gateway]; BOS: sample creation - CRM fields propagate across QUOTE, ORDER and PROJECT [QA 502 Bad Gateway]; BOS: sample creation - sales-order linkage stays resolvable across ORDER and accepted PROJECT [QA 502 Bad Gateway].",
+      "investigation": "No new unmuted failures; 3 continuing from prior runs. Failure types (new-first): (1) 2\u00d7 other \u2014 no dominant signature yet \u2014 open TeamCity details. (2) 1\u00d7 QA 502 Bad Gateway \u2014 QA gateway returned HTML 502 \u2014 infra during the run, not a product regression. Hot areas among new fails: BOS (3). Example new failures: BOS: sample creation - simple [other]; BOS: sample creation - CRM fields propagate across QUOTE, ORDER and PROJECT [other]; BOS: sample creation - sales-order linkage stays resolvable across ORDER and accepted PROJECT [QA 502 Bad Gateway].",
       "bullets": [
-        "3\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
+        "2\u00d7 other \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b",
+        "1\u00d7 QA 502 Bad Gateway \u2014 java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b"
       ],
       "newFailureAreas": [
         {
@@ -97,10 +107,11 @@
     "qaDeploySuspects": []
   },
   "contractDrift": {
-    "newCount": 3,
+    "newCount": 4,
     "baselineCount": 60,
-    "currentCount": 54,
+    "currentCount": 55,
     "examples": [
+      "GET /u1/nexus/urlPools/{} 500 :: Response status 500 not defined for path '/u1/nexus/urlPools/{urlPoolId}'.",
       "PATCH /u1/nexus/projects/{}/endlinkSecurity 500 :: Response status 500 not defined for path '/u1/nexus/projects/{projectId}/endlinkSecurity'.",
       "POST /u1/nexus/quotaGroups/search/ids 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/ids'.",
       "POST /u1/nexus/quotaGroups/search/labels 500 :: Response status 500 not defined for path '/u1/nexus/quotaGroups/search/labels'."

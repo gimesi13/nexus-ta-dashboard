@@ -1,7 +1,10 @@
-**3 continuing BOS project-accept failures from a QA backend 500 — no new failures this run**
+**3 continuing failure(s) — no new unmuted fails**
 
-_Likely cause: QA backend 500 on project accept (HTTP 403 in the dk-project-crm call chain) — not a code regression._
+_Likely cause: No build changes — likely test/data or environment flakiness._
 
-- 3× BOS project accept — QA 500 INTERNAL_SERVER_ERROR, not a literal 502; 0 new failures
+- 2× other — java.lang.RuntimeException:Project accept failed [sourceProjectId=<id>] [salesOrderGuid=abad79b4-4a6d-ef11-94b
 
-[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9994230)
+⚠️ Contract drift: 4 new response-schema violation(s) vs baseline.
+- GET /u1/nexus/urlPools/{} 500 :: Response status 500 not defined for path '/u1/nexus/urlPools/{urlPoolId}'.
+
+[Full investigation](https://gimesi13.github.io/nexus-ta-dashboard/nightly.html) · [TeamCity](https://teamcity.dynata.com/buildConfiguration/Dk_Microservices_Gateways_NexusApi_RegressionTestQa_Nightly/9994176)
